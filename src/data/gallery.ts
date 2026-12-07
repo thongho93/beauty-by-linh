@@ -1,4 +1,5 @@
 import { photos, type PhotoInfo } from "@/data/siteContent";
+import type { AltKey, EyeKey } from "@/i18n/nb";
 
 /**
  * Et bilde eller et kort klipp. For klipp er <src>.mp4 videoen (uten lyd)
@@ -7,55 +8,55 @@ import { photos, type PhotoInfo } from "@/data/siteContent";
  */
 export type GalleryItem = PhotoInfo & {
   /** Øyefargen, brukt som bildetekst. */
-  eyes: string;
+  eyes: EyeKey;
   /** Navnet på miniatyren, /img/studio/<thumb>-t.webp: et kvadrat med ett øye. */
   thumb: string;
   video?: boolean;
   loft?: boolean;
 };
 
-const photo = (name: string, width: number, height: number, alt: string) => ({
+const photo = (name: string, width: number, height: number, altKey: AltKey) => ({
   src: `/img/galleri/${name}`,
   width,
   height,
-  alt,
+  altKey,
 });
 
-const clip = (name: string, width: number, height: number, alt: string) => ({
+const clip = (name: string, width: number, height: number, altKey: AltKey) => ({
   src: `/video/${name}`,
   width,
   height,
-  alt,
+  altKey,
   video: true as const,
 });
 
 export const clips = {
-  volume: clip("volum", 576, 338, "Video: brune øyne med lange, fyldige vippeextensions"),
-  grey: clip("graa", 720, 690, "Video: grå øyne med buede vippeextensions"),
-  dark: clip("mork", 960, 564, "Video: brune øyne med lange vippeextensions"),
-  brown: clip("brun", 800, 668, "Video: brunt øye med fyldige vippeextensions"),
-  lift: clip("loft", 960, 480, "Video: brune øyne etter vippeløft"),
+  volume: clip("volum", 576, 338, "videoVolume"),
+  grey: clip("graa", 720, 690, "videoGrey"),
+  dark: clip("mork", 960, 564, "videoDark"),
+  brown: clip("brun", 800, 668, "videoBrown"),
+  lift: clip("loft", 960, 480, "videoLift"),
 };
 
 export const galleryPhotos = {
-  bothGrey: photo("1215", 1300, 740, "Blågrå øyne med buede vippeextensions"),
+  bothGrey: photo("1215", 1300, 740, "photo1215"),
 };
 
 /**
  * Nærbilde av ett øye. Filene i img/studio er beskåret likt (4:5), så øyet står på
  * samme sted og er like stort i alle.
  */
-const closeUp = (thumb: string, eyes: string, alt: string): GalleryItem => ({
+const closeUp = (thumb: string, eyes: EyeKey, altKey: AltKey): GalleryItem => ({
   src: `/img/studio/${thumb}`,
   width: 880,
   height: 1100,
-  alt,
+  altKey,
   eyes,
   thumb,
 });
 
 /** Begge øyne og klipp vises i sin egen form, så ingenting kuttes. */
-const whole = (media: PhotoInfo, thumb: string, eyes: string): GalleryItem => ({
+const whole = (media: PhotoInfo, thumb: string, eyes: EyeKey): GalleryItem => ({
   ...media,
   thumb,
   eyes,
@@ -65,50 +66,30 @@ const lift = (item: GalleryItem): GalleryItem => ({ ...item, loft: true });
 
 // Rekkefølgen veksler mellom øyefarger, nærbilder, begge øyne og klipp.
 export const galleryItems: GalleryItem[] = [
-  closeUp("3", "Brune øyne", photos.brownFull.alt),
-  closeUp("2", "Blå øyne", photos.blueDense.alt),
-  closeUp("1", "Brune øyne", photos.brownWinged.alt),
-  closeUp("1214", "Grå øyne", "Grått øye med tette, buede vippeextensions"),
-  closeUp("4", "Brune øyne", photos.brownAiry.alt),
-  closeUp("4511", "Grågrønne øyne", "Grågrønt øye med fyldige, buede vippeextensions"),
-  whole(clips.brown, "brun", "Brune øyne"),
-  closeUp("8496", "Nøttebrune øyne", "Nøttebrunt øye med naturlige vippeextensions"),
-  whole(galleryPhotos.bothGrey, "1215", "Blågrå øyne"),
-  closeUp("8499", "Grå øyne", "Grått øye med lange vippeextensions i naturlig stil"),
-  closeUp("8396", "Mørkebrune øyne", "Mørkebrunt øye med svært fyldige vippeextensions"),
-  whole(clips.volume, "volum", "Brune øyne"),
-  whole(
-    photo("4382", 1162, 937, "Grønt øye med lange, spisse vippeextensions"),
-    "4382",
-    "Grønne øyne",
-  ),
-  closeUp("8398", "Brune øyne", "Brunt øye med tette, mørke vippeextensions"),
-  whole(clips.grey, "graa", "Grå øyne"),
-  closeUp("8500", "Grå øyne", "Grått øye med lette, brune vippeextensions"),
-  whole(
-    photo("2528", 1300, 674, "Brune øyne med vippeextensions som er lengst ytterst"),
-    "2528",
-    "Brune øyne",
-  ),
-  lift(closeUp("8417", "Brune øyne", "Brunt øye etter vippeløft, med vippene bøyd oppover")),
-  lift(whole(clips.lift, "loft", "Brune øyne")),
-  lift(whole(photos.naturalCurl, "loft-bilde", "Brune øyne")),
-  whole(clips.dark, "mork", "Brune øyne"),
-  whole(
-    photo("4513", 1300, 553, "Grågrønne øyne med fyldige vippeextensions"),
-    "4513",
-    "Grågrønne øyne",
-  ),
-  whole(
-    photo("1132", 1300, 730, "Blågrå øyne med lange, mørke vippeextensions"),
-    "1132",
-    "Blågrå øyne",
-  ),
-  closeUp("blaa", "Blå øyne", photos.blueLong.alt),
-  whole(
-    photo("8498", 1300, 575, "Grå øyne med myke, naturlige vippeextensions"),
-    "8498",
-    "Grå øyne",
-  ),
-  whole(photos.naturalDark, "naturlig", "Lysebrune øyne"),
+  closeUp("3", "brown", "brownFull"),
+  closeUp("2", "blue", "blueDense"),
+  closeUp("1", "brown", "brownWinged"),
+  closeUp("1214", "grey", "photo1214"),
+  closeUp("4", "brown", "brownAiry"),
+  closeUp("4511", "greyGreen", "photo4511"),
+  whole(clips.brown, "brun", "brown"),
+  closeUp("8496", "hazel", "photo8496"),
+  whole(galleryPhotos.bothGrey, "1215", "blueGrey"),
+  closeUp("8499", "grey", "photo8499"),
+  closeUp("8396", "darkBrown", "photo8396"),
+  whole(clips.volume, "volum", "brown"),
+  whole(photo("4382", 1162, 937, "photo4382"), "4382", "green"),
+  closeUp("8398", "brown", "photo8398"),
+  whole(clips.grey, "graa", "grey"),
+  closeUp("8500", "grey", "photo8500"),
+  whole(photo("2528", 1300, 674, "photo2528"), "2528", "brown"),
+  lift(closeUp("8417", "brown", "photo8417")),
+  lift(whole(clips.lift, "loft", "brown")),
+  lift(whole(photos.naturalCurl, "loft-bilde", "brown")),
+  whole(clips.dark, "mork", "brown"),
+  whole(photo("4513", 1300, 553, "photo4513"), "4513", "greyGreen"),
+  whole(photo("1132", 1300, 730, "photo1132"), "1132", "blueGrey"),
+  closeUp("blaa", "blue", "blueLong"),
+  whole(photo("8498", 1300, 575, "photo8498"), "8498", "grey"),
+  whole(photos.naturalDark, "naturlig", "lightBrown"),
 ];

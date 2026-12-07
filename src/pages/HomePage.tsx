@@ -6,12 +6,13 @@ import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
 import ServiceList from "@/components/ui/ServiceList";
 import { clips, galleryPhotos } from "@/data/gallery";
-import { lowestNewSetPrice, photos } from "@/data/siteContent";
-import { pages } from "@/data/seo";
+import { photos } from "@/data/siteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useI18n } from "@/i18n";
 
 export default function HomePage() {
-  usePageMeta(pages.home);
+  const { t, path } = useI18n();
+  usePageMeta("home");
 
   return (
     <>
@@ -36,14 +37,14 @@ export default function HomePage() {
 
         <div className="flex flex-col justify-center gap-4 px-5 py-6 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
           <h1 className="font-display text-[clamp(2.4rem,1.2rem+4.4vw,4.25rem)] leading-[1.06]">
-            Vipper formet etter øyet ditt
+            {t.home.heading}
           </h1>
           <p className="max-w-md leading-relaxed text-mist min-[950px]:text-lg">
-            Vippeextensions, vippeløft og farging hos Linh på Bryn i Oslo.
-            <span className="hidden min-[950px]:inline"> Nytt sett fra {lowestNewSetPrice}.</span>
+            {t.home.intro}
+            <span className="hidden min-[950px]:inline"> {t.home.newSetFrom}</span>
           </p>
           <BookingLink className="btn-primary hidden self-start min-[950px]:inline-flex">
-            Se ledige timer
+            {t.common.book}
           </BookingLink>
         </div>
       </section>
@@ -52,14 +53,14 @@ export default function HomePage() {
 
       <section className="bg-powder text-ink">
         <div className="mx-auto max-w-3xl px-5 py-14">
-          <h2 className="heading mb-6">Hva vil du gjøre?</h2>
+          <h2 className="heading mb-6">{t.home.whatToDo}</h2>
           <ServiceList />
           <GiftCard />
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <h2 className="heading mb-6">Resultater hos Linh</h2>
+        <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
         {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
         <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
           <div className="relative col-span-2 md:row-span-2">
@@ -82,8 +83,8 @@ export default function HomePage() {
             className="col-span-2 hidden aspect-video w-full object-cover md:block"
           />
         </div>
-        <Link to="/galleri" className="text-link mt-3">
-          Se alle bilder og videoer
+        <Link to={path("galleri")} className="text-link mt-3">
+          {t.home.allMedia}
         </Link>
       </section>
     </>

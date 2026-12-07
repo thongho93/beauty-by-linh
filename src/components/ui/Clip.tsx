@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { PhotoInfo } from "@/data/siteContent";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useI18n } from "@/i18n";
 
 type Props = {
   clip: PhotoInfo;
@@ -14,6 +15,7 @@ type Props = {
  * og starter ikke av seg selv hvis man har bedt om redusert bevegelse.
  */
 export default function Clip({ clip, className = "", wrapperClassName = "" }: Props) {
+  const { t } = useI18n();
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [visible, setVisible] = useState(false);
@@ -62,7 +64,7 @@ export default function Clip({ clip, className = "", wrapperClassName = "" }: Pr
         poster={`${clip.src}.webp`}
         width={clip.width}
         height={clip.height}
-        aria-label={clip.alt}
+        aria-label={t.alt[clip.altKey]}
         muted
         loop
         playsInline
@@ -74,7 +76,7 @@ export default function Clip({ clip, className = "", wrapperClassName = "" }: Pr
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? "Stopp videoen" : "Spill av videoen"}
+        aria-label={playing ? t.gallery.stop : t.gallery.play}
         className="absolute right-2 bottom-2 flex h-11 w-11 items-center justify-center rounded-full bg-night/70 text-ivory"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

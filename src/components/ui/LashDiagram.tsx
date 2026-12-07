@@ -1,4 +1,5 @@
 import type { LashStyle } from "@/data/siteContent";
+import { useI18n } from "@/i18n";
 
 const NATURAL_LASHES = 9;
 
@@ -21,6 +22,7 @@ const roots = Array.from({ length: NATURAL_LASHES }, (_, i) => {
 const naturalPath = roots.map(({ x, y, angle }) => strand(x, y, angle, 62, angle * 0.6)).join("");
 
 export default function LashDiagram({ style }: { style: LashStyle }) {
+  const { t } = useI18n();
   const extensionPath = roots
     .map(({ x, y, angle }, i) => {
       const count = style.fans[i % style.fans.length];
@@ -39,7 +41,7 @@ export default function LashDiagram({ style }: { style: LashStyle }) {
       fill="none"
       strokeLinecap="round"
       role="img"
-      aria-label={`Tegning av ${style.name}: extensions i rosa, egne vipper i hvitt`}
+      aria-label={t.styles.drawing(t.styles[style.key].name)}
     >
       <path d={extensionPath} className="stroke-rose" strokeWidth={style.strokeWidth} />
       <path d={naturalPath} className="stroke-ivory" strokeWidth={2.4} />

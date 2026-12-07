@@ -1,12 +1,18 @@
 import { Link } from "react-router-dom";
 import { services } from "@/data/siteContent";
+import { useI18n } from "@/i18n";
 
 export default function ServiceList({ detailed = false }: { detailed?: boolean }) {
+  const { t, path } = useI18n();
+
   return (
     <ul className="border-b border-powder-line">
       {services.map((service) => (
-        <li key={service.title} className="border-t border-powder-line">
-          <Link to={service.href} className="group flex items-center gap-4 py-4 sm:gap-8 sm:py-6">
+        <li key={service.key} className="border-t border-powder-line">
+          <Link
+            to={path(service.page) + (service.query ?? "")}
+            className="group flex items-center gap-4 py-4 sm:gap-8 sm:py-6"
+          >
             <img
               src={service.thumb}
               alt=""
@@ -17,12 +23,12 @@ export default function ServiceList({ detailed = false }: { detailed?: boolean }
             />
             <span className="flex flex-col gap-1">
               <span className="text-xl font-semibold group-hover:underline sm:text-2xl">
-                {service.title}
+                {t.services[service.key].title}
               </span>
               <span className="leading-snug text-ink-soft">
-                {detailed ? service.description : service.summary}
+                {t.services[service.key][detailed ? "description" : "summary"]}
               </span>
-              <span>{service.priceLabel}</span>
+              <span>{service.from ? t.common.from(service.price) : service.price}</span>
             </span>
           </Link>
         </li>

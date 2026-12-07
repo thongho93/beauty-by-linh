@@ -1,75 +1,49 @@
-// Tittel, beskrivelse og strukturerte data for hver side. Brukes både når sidene
-// forhåndsrendres ved bygg og når man navigerer i nettleseren.
-import {
-  business,
-  highestPrice,
-  lowestLiftPrice,
-  lowestNewSetPrice,
-  lowestPrice,
-  priceCategories,
-} from "./siteContent";
+// Adresser, søketreff og strukturerte data for hver side på hvert språk. Brukes både når
+// sidene forhåndsrendres ved bygg og når man navigerer i nettleseren. Selve tekstene
+// ligger i src/i18n.
+import { dictionaries } from "@/i18n";
+import { defaultLang, langs, languages, type Lang } from "@/i18n/languages";
+import { pageKeys, routes, type PageKey } from "@/i18n/routes";
+import { business, highestPrice, lowestPrice, price, priceCategories } from "./siteContent";
 
 // Bytt til https://lashesbylinh.no når domenet er koblet til, og oppdater vercel.json likt.
 export const siteUrl = "https://lashesbylinh.netlify.app";
 
 const shareImage = "/img/og.jpg";
 
-export type PageMeta = { path: string; title: string; description: string };
-
-export const pages = {
-  home: {
-    path: "/",
-    title: "Lashes by Linh | Vippeextensions og vippeløft på Bryn, Oslo",
-    description: `Vippeextensions fra ${lowestNewSetPrice} og vippeløft fra ${lowestLiftPrice} hos Linh på Fyrstikkbakken 14C, Bryn i Oslo. Se priser og bestill time.`,
-  },
-  tjenester: {
-    path: "/tjenester",
-    title: "Vippebehandlinger på Bryn i Oslo | Lashes by Linh",
-    description:
-      "Vippeextensions, vippeløft og farging av vipper på Bryn i Oslo. Se hva som passer deg.",
-  },
-  vippeextensions: {
-    path: "/vippeextensions",
-    title: `Vippeextensions i Oslo fra ${lowestNewSetPrice} | Lashes by Linh`,
-    description: `Klassisk, volum, mix/wispy eller mega volum. Nytt sett fra ${lowestNewSetPrice} på Bryn i Oslo. Se forskjellen og bestill time.`,
-  },
-  vippeloft: {
-    path: "/vippeloft",
-    title: `Vippeløft i Oslo fra ${lowestLiftPrice} | Lashes by Linh`,
-    description: `Vippeløft med eller uten farging på Bryn i Oslo, fra ${lowestLiftPrice}. Holder omtrent 4–8 uker. Bestill time.`,
-  },
-  priser: {
-    path: "/priser",
-    title: "Priser på vippeextensions og vippeløft i Oslo | Lashes by Linh",
-    description: `Priser på nytt sett, påfyll, vippeløft og farging hos Lashes by Linh i Oslo. Nytt sett fra ${lowestNewSetPrice}.`,
-  },
-  kontakt: {
-    path: "/kontakt",
-    title: "Kontakt og veibeskrivelse på Bryn, Oslo | Lashes by Linh",
-    description:
-      "Fyrstikkbakken 14C, 0667 Oslo. Reisevei med T-bane, buss og tog, og telefon eller SMS til Lashes by Linh.",
-  },
-  galleri: {
-    path: "/galleri",
-    title: "Bilder av vippeextensions og vippeløft | Lashes by Linh",
-    description:
-      "Bilder og korte videoer av vippeextensions og vippeløft utført av Linh på Bryn i Oslo.",
-  },
-} satisfies Record<string, PageMeta>;
-
-/** Skrives til 404.html og skal ikke indekseres. */
-export const notFoundPage: PageMeta = {
-  path: "404",
-  title: "Siden finnes ikke | Lashes by Linh",
-  description: "Siden du lette etter finnes ikke.",
+export type PageMeta = {
+  lang: Lang;
+  /** null er siden som vises når adressen ikke finnes. */
+  page: PageKey | null;
+  path: string;
+  title: string;
+  description: string;
 };
+
+export function pageMeta(page: PageKey | null, lang: Lang): PageMeta {
+  const text = dictionaries[lang].meta[page ?? "notFound"];
+  const path = page ? routes[page][lang] : `${languages[lang].prefix}/404`;
+  return { lang, page, path, ...text };
+}
+
+/** Alle sidene som skrives ved bygg, med én 404-side per språk. */
+export const allPages = () =>
+  langs.flatMap((lang) => [...pageKeys, null].map((page) => pageMeta(page, lang)));
 
 export const canonicalUrl = (page: PageMeta) => `${siteUrl}${page.path}`;
 
-const toNumber = (price: string) => Number(price.replace(/\D/g, ""));
+/** Samme side på alle språk, for hreflang. x-default er hovedspråket. */
+export const alternates = (page: PageKey) =>
+  [...langs.map((lang) => [lang, lang] as const), ["x-default", defaultLang] as const].map(
+    ([hreflang, lang]) => ({ hreflang, href: `${siteUrl}${routes[page][lang]}` }),
+  );
+
+const toNumber = (amount: string) => Number(amount.replace(/\D/g, ""));
 
 // Ingen stjerner her: Google godtar ikke at en bedrift merker opp omtaler om seg selv.
-function structuredData() {
+function structuredData(lang: Lang) {
+  const t = dictionaries[lang];
+
   return {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
@@ -90,16 +64,19 @@ function structuredData() {
     sameAs: [business.instagramUrl, business.timmaUrl],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Behandlinger",
+      name: t.offerCatalog,
       itemListElement: priceCategories.flatMap((category) =>
         category.items
           // Tillegg som «+20 kr» er ikke en egen behandling.
-          .filter((item) => !item.price.startsWith("+"))
+          .filter((item) => !price[item.id].startsWith("+"))
           .map((item) => ({
             "@type": "Offer",
-            price: toNumber(item.price),
+            price: toNumber(price[item.id]),
             priceCurrency: "NOK",
-            itemOffered: { "@type": "Service", name: `${item.name} (${category.title})` },
+            itemOffered: {
+              "@type": "Service",
+              name: `${t.prices.items[item.id].name} (${t.prices.categories[category.key].title})`,
+            },
           })),
       ),
     },
@@ -115,7 +92,7 @@ export function renderHead(page: PageMeta) {
   const description = escapeHtml(page.description);
   const tags = [`<title>${title}</title>`, `<meta name="description" content="${description}" />`];
 
-  if (page === notFoundPage) {
+  if (!page.page) {
     tags.push('<meta name="robots" content="noindex" />');
     return tags.join("\n    ");
   }
@@ -123,8 +100,11 @@ export function renderHead(page: PageMeta) {
   const url = canonicalUrl(page);
   tags.push(
     `<link rel="canonical" href="${url}" />`,
+    ...alternates(page.page).map(
+      ({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
+    ),
     '<meta property="og:type" content="website" />',
-    '<meta property="og:locale" content="nb_NO" />',
+    `<meta property="og:locale" content="${languages[page.lang].ogLocale}" />`,
     `<meta property="og:site_name" content="${escapeHtml(business.name)}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
@@ -135,8 +115,8 @@ export function renderHead(page: PageMeta) {
     '<meta name="twitter:card" content="summary_large_image" />',
   );
 
-  if (page.path === "/") {
-    const json = JSON.stringify(structuredData()).replace(/</g, "\\u003c");
+  if (page.page === "home") {
+    const json = JSON.stringify(structuredData(page.lang)).replace(/</g, "\\u003c");
     tags.push(`<script type="application/ld+json">${json}</script>`);
   }
 

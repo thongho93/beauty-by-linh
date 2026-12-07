@@ -1,18 +1,20 @@
 import { useRef } from "react";
 import Stars from "@/components/ui/Stars";
-import { expectations, rating, reviews, type Review } from "@/data/siteContent";
+import { expectations, ratingCount, reviews } from "@/data/siteContent";
 import { useReviewsUrl } from "@/hooks/useReviewsUrl";
+import { useI18n } from "@/i18n";
 
-function Source({ review }: { review: Review }) {
+function Source({ name, service }: { name: string; service: string }) {
   return (
     <figcaption className="text-sm">
-      <strong>{review.name}</strong>, {review.service}
+      <strong>{name}</strong>, {service}
     </figcaption>
   );
 }
 
 /** Sidelengs rad: man sveiper på mobil og bruker pilene med mus. */
 function ReviewRow() {
+  const { t } = useI18n();
   const list = useRef<HTMLUListElement>(null);
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({ left: direction * list.current.clientWidth * 0.8 });
@@ -22,14 +24,16 @@ function ReviewRow() {
       <ul
         ref={list}
         tabIndex={0}
-        aria-label="Flere omtaler"
+        aria-label={t.reviews.more}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 motion-reduce:scroll-auto"
       >
-        {reviews.map((review) => (
-          <li key={review.text} className="flex w-[82%] shrink-0 snap-start sm:w-80">
+        {reviews.map(({ id, name }) => (
+          <li key={id} className="flex w-[82%] shrink-0 snap-start sm:w-80">
             <figure className="flex flex-1 flex-col justify-between gap-5 rounded-2xl bg-powder-raised p-6 text-ink">
-              <blockquote className="leading-relaxed">«{review.text}»</blockquote>
-              <Source review={review} />
+              <blockquote className="leading-relaxed">
+                {t.reviews.quote(t.reviews.list[id].text)}
+              </blockquote>
+              <Source name={name} service={t.reviews.list[id].service} />
             </figure>
           </li>
         ))}
@@ -41,7 +45,7 @@ function ReviewRow() {
             <button
               key={direction}
               type="button"
-              aria-label={direction < 0 ? "Forrige omtaler" : "Neste omtaler"}
+              aria-label={direction < 0 ? t.reviews.previous : t.reviews.next}
               onClick={() => scroll(direction)}
               className="flex h-12 w-12 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
             >
@@ -65,16 +69,19 @@ function ReviewRow() {
 }
 
 function AllReviewsLink() {
+  const { t } = useI18n();
   const reviewsUrl = useReviewsUrl();
   return (
     <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-      Les alle på Timma
+      {t.reviews.all}
     </a>
   );
 }
 
 export default function Reviews() {
+  const { t } = useI18n();
   const reviewsUrl = useReviewsUrl();
+  const [count, source] = t.reviews.count(ratingCount);
 
   return (
     <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
@@ -84,7 +91,7 @@ export default function Reviews() {
             id="omtaler"
             className="font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] leading-[1.06] md:max-w-md"
           >
-            Dette kan du forvente
+            {t.reviews.heading}
           </h2>
           <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
             <a
@@ -94,20 +101,20 @@ export default function Reviews() {
               className="flex items-center gap-5"
             >
               <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
-                {rating.score}
+                {t.reviews.score}
               </span>
               <span className="flex flex-col gap-2 text-lg leading-tight">
                 <Stars className="h-6 w-[135px] fill-rose-ink" />
                 <span>
-                  {rating.count} omtaler
+                  {count}
                   <br />
-                  på Timma
+                  {source}
                 </span>
               </span>
             </a>
             <img
               src="/img/timma-2026.webp"
-              alt="Toppvurdert på Timma 2026 av våre kunder"
+              alt={t.reviews.badge}
               width={300}
               height={398}
               loading="lazy"
@@ -116,18 +123,23 @@ export default function Reviews() {
           </div>
         </div>
 
+        {t.reviews.translated ? <p className="mt-6 text-sm">{t.reviews.translated}</p> : null}
+
         <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
-          {expectations.map((item) => (
-            <li key={item.title} className="border-t border-rose-ink pt-4 md:pt-5">
-              <h3 className="text-lg font-semibold">{item.title}</h3>
-              <figure className="mt-3 flex flex-col gap-3">
-                <blockquote className="font-display text-xl leading-snug md:text-2xl">
-                  «{item.text}»
-                </blockquote>
-                <Source review={item} />
-              </figure>
-            </li>
-          ))}
+          {expectations.map(({ id, name }) => {
+            const { title, service, text } = t.reviews.expectations[id];
+            return (
+              <li key={id} className="border-t border-rose-ink pt-4 md:pt-5">
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <figure className="mt-3 flex flex-col gap-3">
+                  <blockquote className="font-display text-xl leading-snug md:text-2xl">
+                    {t.reviews.quote(text)}
+                  </blockquote>
+                  <Source name={name} service={service} />
+                </figure>
+              </li>
+            );
+          })}
         </ul>
 
         <ReviewRow />

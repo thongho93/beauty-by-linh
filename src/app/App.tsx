@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, type ReactElement } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import { langs } from "@/i18n/languages";
+import { matchPath, pageKeys, routes, type PageKey } from "@/i18n/routes";
 import Kontakt from "@/pages/Kontakt";
 import Galleri from "@/pages/Galleri";
 import HomePage from "@/pages/HomePage";
@@ -10,8 +12,20 @@ import Tjenester from "@/pages/Tjenester";
 import VippeextensionsPage from "@/pages/VippeextensionsPage";
 import VippeloftPage from "@/pages/VippeloftPage";
 
+const elements: Record<PageKey, ReactElement> = {
+  home: <HomePage />,
+  tjenester: <Tjenester />,
+  vippeextensions: <VippeextensionsPage />,
+  vippeloft: <VippeloftPage />,
+  priser: <Priser />,
+  kontakt: <Kontakt />,
+  galleri: <Galleri />,
+};
+
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
+  // Samme side på et annet språk regnes ikke som ny side, så man blir stående der man var.
+  const page = matchPath(pathname).page ?? pathname;
 
   useEffect(() => {
     if (!hash) {
@@ -23,7 +37,7 @@ function ScrollToHash() {
     document
       .getElementById(hash.slice(1))
       ?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
-  }, [pathname, hash]);
+  }, [page, hash]);
 
   return null;
 }
@@ -35,13 +49,11 @@ export function AppRoutes() {
       <ScrollToHash />
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/tjenester" element={<Tjenester />} />
-          <Route path="/priser" element={<Priser />} />
-          <Route path="/galleri" element={<Galleri />} />
-          <Route path="/vippeextensions" element={<VippeextensionsPage />} />
-          <Route path="/vippeloft" element={<VippeloftPage />} />
-          <Route path="/kontakt" element={<Kontakt />} />
+          {langs.flatMap((lang) =>
+            pageKeys.map((key) => (
+              <Route key={routes[key][lang]} path={routes[key][lang]} element={elements[key]} />
+            )),
+          )}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -1,0 +1,2 @@
+# Ukjente engelske adresser får den engelske 404-siden.
+/en/*  /en/404.html  404

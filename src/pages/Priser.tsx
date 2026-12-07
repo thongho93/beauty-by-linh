@@ -1,13 +1,14 @@
 import { useSearchParams } from "react-router-dom";
 import GiftCard from "@/components/ui/GiftCard";
 import PriceList from "@/components/ui/PriceList";
-import { pages } from "@/data/seo";
-import { giftCard, priceCategories, refillPolicy } from "@/data/siteContent";
+import { priceCategories, timma } from "@/data/siteContent";
 import { useHydrated } from "@/hooks/useHydrated";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useI18n } from "@/i18n";
 import { getStripePaymentLink } from "@/lib/payments";
 
 export default function Priser() {
+  const { t, timmaLanguage } = useI18n();
   const [params, setParams] = useSearchParams();
   // Den forhåndsrendrede siden kjenner ikke ?vis=, så det leses først i nettleseren.
   const hydrated = useHydrated();
@@ -15,16 +16,16 @@ export default function Priser() {
   const category = priceCategories.find((c) => c.key === view) ?? priceCategories[0];
   const paymentLink = getStripePaymentLink(category.key);
 
-  usePageMeta(pages.priser);
+  usePageMeta("priser");
 
   return (
     <section className="min-h-[calc(100svh-4rem)] bg-powder text-ink">
       <div className="mx-auto flex max-w-2xl flex-col gap-5 px-5 py-10">
         <div className="flex items-center justify-between gap-4">
-          <h1 className="heading">Priser</h1>
+          <h1 className="heading">{t.prices.heading}</h1>
           {/* Snarvei, så gavekortet synes uten å rulle forbi hele prislisten. */}
           <a
-            href={giftCard.url}
+            href={timma[timmaLanguage].giftCard}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-11 items-center gap-2 rounded-full border border-ink px-5 font-semibold"
@@ -40,7 +41,7 @@ export default function Priser() {
             >
               <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.5 2.500 12 7c2.500-4.500 5-4 5-2.500S15 7 12 7z" />
             </svg>
-            Gavekort
+            {t.prices.giftCard}
           </a>
         </div>
 
@@ -53,7 +54,7 @@ export default function Priser() {
               onClick={() => setParams({ vis: c.key }, { replace: true })}
               className="min-h-11 rounded-full px-1 text-sm font-semibold aria-pressed:bg-ink aria-pressed:text-ivory sm:text-base"
             >
-              {c.title}
+              {t.prices.categories[c.key].title}
             </button>
           ))}
         </div>
@@ -61,20 +62,22 @@ export default function Priser() {
         {/* Alle kategoriene ligger i HTML-en, slik at søkemotorer ser hver pris. */}
         {priceCategories.map((c) => (
           <div key={c.key} hidden={c.key !== category.key} className="flex flex-col gap-5">
-            <h2 className="sr-only">{c.title}</h2>
-            <p className="text-ink-soft">{c.intro} Trykk på en behandling for å bestille.</p>
+            <h2 className="sr-only">{t.prices.categories[c.key].title}</h2>
+            <p className="text-ink-soft">
+              {t.prices.categories[c.key].intro} {t.common.tapToBook}
+            </p>
             <PriceList items={c.items} />
           </div>
         ))}
 
         <aside className="flex flex-col gap-2 rounded-2xl border border-powder-line p-5 leading-relaxed">
-          <h2 className="text-lg font-semibold">Godt å vite</h2>
+          <h2 className="text-lg font-semibold">{t.prices.goodToKnow}</h2>
           {/* Regelen om påfyll gjelder bare extensions. */}
-          {category.key !== "loft" ? <p>{refillPolicy}</p> : null}
-          <p>Du bestiller og betaler gjennom Timma.</p>
+          {category.key !== "loft" ? <p>{t.prices.refillPolicy}</p> : null}
+          <p>{t.prices.viaTimma}</p>
           {paymentLink ? (
             <a href={paymentLink} target="_blank" rel="noopener noreferrer" className="text-link">
-              Betal depositum
+              {t.prices.deposit}
             </a>
           ) : null}
         </aside>
