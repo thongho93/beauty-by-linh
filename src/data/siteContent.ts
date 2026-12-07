@@ -380,8 +380,8 @@ export type ServiceItem = {
   summary: string;
   description: string;
   priceLabel: string;
-  photo: PhotoInfo;
-  imgPosition: string;
+  /** Kvadratisk utsnitt med øyet midt i, siden det vises som en sirkel. */
+  thumb: string;
   href: string;
 };
 
@@ -392,8 +392,7 @@ export const services: ServiceItem[] = [
     description:
       "Fyldige vipper tilpasset øyet ditt, fra naturlig volumøkning til dramatisk effekt.",
     priceLabel: `fra ${price.classicNew}`,
-    photo: photos.brownFull,
-    imgPosition: "center",
+    thumb: "/img/rund/extensions.webp",
     href: "/vippeextensions",
   },
   {
@@ -402,8 +401,7 @@ export const services: ServiceItem[] = [
     description:
       "Løfter og krummer dine naturlige vipper for en åpen, frisk effekt uten extensions.",
     priceLabel: `fra ${price.lift}`,
-    photo: photos.naturalCurl,
-    imgPosition: "25% center",
+    thumb: "/img/rund/loft.webp",
     href: "/vippeloft",
   },
   {
@@ -411,8 +409,7 @@ export const services: ServiceItem[] = [
     summary: "Definert blikk uten maskara",
     description: "Gir vippene dybde og farge, slik at du slipper maskara til hverdags.",
     priceLabel: price.tint,
-    photo: photos.naturalDark,
-    imgPosition: "25% center",
+    thumb: "/img/rund/farge.webp",
     href: "/priser?vis=loft",
   },
 ];
