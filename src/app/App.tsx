@@ -1,11 +1,14 @@
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import FinnMeg from "@/pages/FinnMeg";
 import Galleri from "@/pages/Galleri";
 import HomePage from "@/pages/HomePage";
+import NotFound from "@/pages/NotFound";
 import Priser from "@/pages/Priser";
 import Tjenester from "@/pages/Tjenester";
 import VippeextensionsPage from "@/pages/VippeextensionsPage";
+import VippeloftPage from "@/pages/VippeloftPage";
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -25,9 +28,10 @@ function ScrollToHash() {
   return null;
 }
 
-export default function App() {
+/** Uten router, slik at forhåndsrendringen kan bruke sin egen. */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToHash />
       <Routes>
         <Route element={<Layout />}>
@@ -36,9 +40,19 @@ export default function App() {
           <Route path="/priser" element={<Priser />} />
           <Route path="/galleri" element={<Galleri />} />
           <Route path="/vippeextensions" element={<VippeextensionsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/vippeloft" element={<VippeloftPage />} />
+          <Route path="/finn-meg" element={<FinnMeg />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

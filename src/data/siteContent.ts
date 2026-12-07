@@ -55,19 +55,88 @@ const link = {
 export const business = {
   name: "Lashes by Linh",
   street: "Fyrstikkbakken 14C",
-  city: "0665 Oslo",
+  postalCode: "0667",
+  locality: "Oslo",
+  city: "0667 Oslo",
+  /** Fra Kartverkets adresseregister. */
+  geo: { latitude: 59.90961, longitude: 10.82474 },
+  timmaUrl: "https://timma.no/salong/lashes-by-linh",
   phone: "92 34 58 17",
   phoneHref: "+4792345817",
   email: "nguyentruclinh.hcm@gmail.com",
-  mapUrl: "https://maps.google.com/?q=Fyrstikkbakken+14C,+0665+Oslo",
+  mapUrl: "https://maps.google.com/?q=Fyrstikkbakken+14C,+0667+Oslo",
   instagramUrl: "https://www.instagram.com/lash_by_lin/",
-  timmaUrl: "https://timma.no/salong/lashes-by-linh",
+  reviewsUrl: {
+    // Timmas egen omtaleside. Den vises tom når skjermen er 768 px eller bredere.
+    narrow: "https://timma.no/salong/lashes-by-linh/ratings?numberOfRatings=100",
+    // Salongsiden rullet til omtalene. Overskriften er norsk eller engelsk etter nettleserens
+    // språk, og tallet er antallet Timma viser i listen, ikke det totale.
+    wide: "https://timma.no/salong/lashes-by-linh#:~:text=Omtaler%20(100)&text=Reviews%20(100)",
+  },
   serviceListUrl: `${timmaPage}#vipper`,
 };
 
 export const rating = { score: "5,0", count: 329 };
 
 export const lowestNewSetPrice = price.classicNew;
+export const lowestLiftPrice = price.lift;
+export const highestPrice = price.megaNew;
+export const lowestPrice = price.tint;
+
+/** Gangtid og linjer hentet fra Entur 7. desember 2026. */
+export const directions = [
+  "T-bane: Hellerud (linje 2 og 3), ca. 6 minutter å gå",
+  "Buss: 66 og 76 til Klosterheim, ca. 8 minutter å gå",
+  "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
+];
+
+/** Bilder finnes som <src>.webp (1300 px bred) og <src>-640.webp. */
+export type PhotoInfo = { src: string; width: number; height: number; alt: string };
+
+export const photos = {
+  brownWinged: {
+    src: "/img/instagram/1",
+    width: 1300,
+    height: 1380,
+    alt: "Brunt øye med vippeextensions som er lengst ytterst, satt av Linh",
+  },
+  blueDense: {
+    src: "/img/instagram/2",
+    width: 1300,
+    height: 1426,
+    alt: "Blått øye med tette, buede vippeextensions",
+  },
+  brownFull: {
+    src: "/img/instagram/3",
+    width: 1300,
+    height: 1372,
+    alt: "Brunt øye med lange, fyldige vippeextensions",
+  },
+  brownAiry: {
+    src: "/img/instagram/4",
+    width: 1300,
+    height: 1555,
+    alt: "Brunt øye med lange, luftige vippeextensions",
+  },
+  naturalCurl: {
+    src: "/img/instagram/5",
+    width: 1300,
+    height: 726,
+    alt: "Brune øyne med naturlige vipper bøyd oppover",
+  },
+  naturalDark: {
+    src: "/img/instagram/6",
+    width: 1300,
+    height: 805,
+    alt: "Lysebrune øyne med mørke, bøyde vipper",
+  },
+  blueLong: {
+    src: "/img/lashes-by-linh-1",
+    width: 1300,
+    height: 1300,
+    alt: "Blått øye med lange vippeextensions",
+  },
+} satisfies Record<string, PhotoInfo>;
 
 export const refillPolicy =
   "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.";
@@ -229,7 +298,7 @@ export type ServiceItem = {
   summary: string;
   description: string;
   priceLabel: string;
-  img: string;
+  photo: PhotoInfo;
   imgPosition: string;
   href: string;
 };
@@ -241,7 +310,7 @@ export const services: ServiceItem[] = [
     description:
       "Fyldige vipper tilpasset øyet ditt, fra naturlig volumøkning til dramatisk effekt.",
     priceLabel: `fra ${price.classicNew}`,
-    img: "/img/instagram/3.jpg",
+    photo: photos.brownFull,
     imgPosition: "center",
     href: "/vippeextensions",
   },
@@ -251,30 +320,30 @@ export const services: ServiceItem[] = [
     description:
       "Løfter og krummer dine naturlige vipper for en åpen, frisk effekt uten extensions.",
     priceLabel: `fra ${price.lift}`,
-    img: "/img/instagram/5.jpg",
+    photo: photos.naturalCurl,
     imgPosition: "25% center",
-    href: "/priser?vis=loft",
+    href: "/vippeloft",
   },
   {
     title: "Farging av vipper",
     summary: "Definert blikk uten maskara",
     description: "Gir vippene dybde og farge, slik at du slipper maskara til hverdags.",
     priceLabel: price.tint,
-    img: "/img/instagram/6.jpg",
+    photo: photos.naturalDark,
     imgPosition: "25% center",
     href: "/priser?vis=loft",
   },
 ];
 
 // Bildene har ingen stilnavn her. De gamle merkelappene stemte ikke med bildene.
-export const galleryPhotos: string[] = [
-  "/img/instagram/1.jpg",
-  "/img/instagram/2.jpg",
-  "/img/instagram/3.jpg",
-  "/img/instagram/4.jpg",
-  "/img/instagram/5.jpg",
-  "/img/instagram/6.jpg",
-  "/img/lashes-by-linh-1.jpg",
+export const galleryPhotos: PhotoInfo[] = [
+  photos.brownWinged,
+  photos.blueDense,
+  photos.brownFull,
+  photos.brownAiry,
+  photos.naturalCurl,
+  photos.naturalDark,
+  photos.blueLong,
 ];
 
 export type Review = { name: string; service: string; text: string };
@@ -363,4 +432,24 @@ export const faqs = [
     a: "Vi anbefaler det ikke, fordi maskara kan bryte ned limet. Settet gir allerede en fylt effekt.",
   },
   { q: "Tar dere påfyll fra andre salonger?", a: refillPolicy },
+];
+
+/** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
+export const liftFaqs = [
+  {
+    q: "Hvor lenge holder et vippeløft?",
+    a: "Omtrent 4–8 uker.",
+  },
+  {
+    q: "Hvor lang tid tar behandlingen?",
+    a: "Sett av omtrent 1 time.",
+  },
+  {
+    q: "Kan jeg få farget vippene samtidig?",
+    a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
+  },
+  {
+    q: "Hva er forskjellen på vippeløft og vippeextensions?",
+    a: "Vippeløft bøyer dine egne vipper oppover. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger påfyll hver 2.–3. uke.",
+  },
 ];
