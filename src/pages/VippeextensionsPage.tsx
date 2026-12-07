@@ -24,7 +24,7 @@ export default function VippeextensionsPage() {
             <h2 className="heading">Før timen</h2>
             <p className="mt-4 leading-relaxed">
               Kom uten maskara og øyesminke, og dropp øyekrem og oljer dagen før. Et nytt sett tar
-              1,5–2,5 timer, og du ligger med øynene lukket hele veien.
+              fra 1 time og 15 minutter til 2 timer, og du ligger med øynene lukket hele veien.
             </p>
           </div>
           <ol className="flex flex-col">

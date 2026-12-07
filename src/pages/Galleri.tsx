@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
 import Photo from "@/components/ui/Photo";
@@ -13,23 +13,53 @@ export default function Galleri() {
 
   usePageMeta(pages.galleri);
 
+  // Sveip til siden blar. To fingre (zoom) og loddrette bevegelser gjør ingenting.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const handleTouchStart = ({ touches }: TouchEvent) => {
+    touchStart.current =
+      touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+  };
+  const handleTouchEnd = ({ changedTouches }: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = changedTouches[0].clientX - start.x;
+    const dy = changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
+
   return (
     <section className="mx-auto max-w-6xl px-5 py-10">
       <h1 className="heading mb-6">Fra stolen hos Linh</h1>
 
-      <ul className="grid grid-cols-2 gap-1 md:grid-cols-3">
-        {galleryPhotos.map((photo, index) => (
-          <li key={photo.src} className="first:col-span-2 md:first:col-span-1 md:last:col-span-3">
-            <button type="button" onClick={() => setActive(index)} className="block w-full">
-              <Photo
-                photo={photo}
-                sizes="(min-width: 768px) 370px, 50vw"
-                loading={index < 3 ? "eager" : "lazy"}
-                className="h-48 w-full object-cover md:h-80"
-              />
-            </button>
-          </li>
-        ))}
+      {/* Bilder av begge øyne får brede felt, så ingen øyne kuttes. */}
+      <ul className="grid grid-flow-row-dense grid-cols-2 gap-1 md:grid-cols-6">
+        {galleryPhotos.map((photo, index) => {
+          const wide = photo.width / photo.height > 1.4;
+          const span = wide ? "col-span-2 md:col-span-4" : "md:col-span-2";
+          return (
+            <li key={photo.src} className={`${span} ${index === 0 ? "col-span-2" : ""}`}>
+              <button
+                type="button"
+                onClick={() => setActive(index)}
+                className="relative block h-full w-full"
+              >
+                <Photo
+                  photo={photo}
+                  sizes={
+                    wide ? "(min-width: 768px) 740px, 100vw" : "(min-width: 768px) 370px, 50vw"
+                  }
+                  loading={index < 3 ? "eager" : "lazy"}
+                  className={
+                    wide
+                      ? "aspect-video w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
+                      : "aspect-square w-full object-cover"
+                  }
+                />
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       <a
@@ -50,6 +80,8 @@ export default function Galleri() {
         {active === null ? null : (
           <div
             className="flex min-h-0 flex-1 flex-col"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             onKeyDown={(event) => {
               if (event.key === "ArrowLeft") step(-1);
               if (event.key === "ArrowRight") step(1);

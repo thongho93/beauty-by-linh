@@ -76,6 +76,19 @@ export const business = {
   serviceListUrl: `${timmaPage}#vipper`,
 };
 
+/** Beløp, levering og gyldighet slik Timmas gavekortbutikk oppgir det. */
+export const giftCard = {
+  url: "https://bestill.timma.no/giftcard/lashesbylinh",
+  text: "Velg beløpet selv. Gavekortet kommer som PDF på e-post og gjelder i 12 måneder.",
+};
+
+/** Det bestillingslinjen nederst viser, etter hva man ser på. */
+export const barOffers = {
+  nytt: { label: "Nytt sett", price: price.classicNew, href: business.serviceListUrl },
+  pafyll: { label: "Påfyll", price: price.quickClassic, href: business.serviceListUrl },
+  loft: { label: "Vippeløft", price: price.lift, href: link.lift },
+};
+
 export const rating = { score: "5,0", count: 329 };
 
 export const lowestNewSetPrice = price.classicNew;
@@ -141,7 +154,14 @@ export const photos = {
 export const refillPolicy =
   "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.";
 
-export type PriceItem = { name: string; note: string; price: string; href: string };
+export type PriceItem = {
+  name: string;
+  note: string;
+  price: string;
+  href: string;
+  /** Omtrentlig varighet slik Timma oppgir den. */
+  duration: string;
+};
 
 export type PriceCategory = {
   id: string;
@@ -158,21 +178,47 @@ export const priceCategories: PriceCategory[] = [
     title: "Nytt sett",
     intro: "Første gang, eller etter at gamle vipper er fjernet.",
     items: [
-      { name: "Klassisk", note: "Naturlig", price: price.classicNew, href: link.classicNew },
+      {
+        name: "Klassisk",
+        note: "Naturlig",
+        price: price.classicNew,
+        href: link.classicNew,
+        duration: "1 t 15 min",
+      },
       {
         name: "Klassisk pluss",
         note: "Litt fyldigere",
         price: price.classicPlusNew,
         href: link.classicPlusNew,
+        duration: "1 t 30 min",
       },
-      { name: "Volum 2D–8D", note: "Fyldig og myk", price: price.volumeNew, href: link.volumeNew },
-      { name: "Mix / wispy", note: "Luftig med spisser", price: price.mixNew, href: link.mixNew },
-      { name: "Mega volum", note: "Mest fylde", price: price.megaNew, href: link.megaNew },
+      {
+        name: "Volum 2D–8D",
+        note: "Fyldig og myk",
+        price: price.volumeNew,
+        href: link.volumeNew,
+        duration: "1 t 30 min",
+      },
+      {
+        name: "Mix / wispy",
+        note: "Luftig med spisser",
+        price: price.mixNew,
+        href: link.mixNew,
+        duration: "1 t 30 min",
+      },
+      {
+        name: "Mega volum",
+        note: "Mest fylde",
+        price: price.megaNew,
+        href: link.megaNew,
+        duration: "2 t",
+      },
       {
         name: "Brune vipper",
         note: "Tillegg til nytt sett",
         price: price.brownAddOn,
         href: link.brownAddOn,
+        duration: "5 min",
       },
     ],
   },
@@ -187,27 +233,49 @@ export const priceCategories: PriceCategory[] = [
         note: "Under 3 uker",
         price: price.classicRefill,
         href: link.classicRefill,
+        duration: "1 t 15 min",
       },
       {
         name: "Klassisk pluss",
         note: "Under 3 uker",
         price: price.classicPlusRefill,
         href: link.classicPlusRefill,
+        duration: "1 t 20 min",
       },
-      { name: "Volum", note: "Under 3 uker", price: price.volumeRefill, href: link.volumeRefill },
-      { name: "Mix / wispy", note: "Under 3 uker", price: price.mixRefill, href: link.mixRefill },
-      { name: "Mega volum", note: "2–3 uker", price: price.megaRefill, href: link.megaRefill },
+      {
+        name: "Volum",
+        note: "Under 3 uker",
+        price: price.volumeRefill,
+        href: link.volumeRefill,
+        duration: "1 t 15 min",
+      },
+      {
+        name: "Mix / wispy",
+        note: "Under 3 uker",
+        price: price.mixRefill,
+        href: link.mixRefill,
+        duration: "1 t 15 min",
+      },
+      {
+        name: "Mega volum",
+        note: "2–3 uker",
+        price: price.megaRefill,
+        href: link.megaRefill,
+        duration: "2 t",
+      },
       {
         name: "Rask påfyll klassisk",
         note: "Under 2 uker",
         price: price.quickClassic,
         href: link.quickClassic,
+        duration: "45 min",
       },
       {
         name: "Rask påfyll volum, mix",
         note: "Under 2 uker",
         price: price.quickVolume,
         href: link.quickVolume,
+        duration: "1 t",
       },
     ],
   },
@@ -217,19 +285,33 @@ export const priceCategories: PriceCategory[] = [
     title: "Løft og farge",
     intro: "For dine egne vipper. Løftet holder omtrent 4–8 uker.",
     items: [
-      { name: "Vippeløft", note: "Bøy uten farge", price: price.lift, href: link.lift },
+      {
+        name: "Vippeløft",
+        note: "Bøy uten farge",
+        price: price.lift,
+        href: link.lift,
+        duration: "1 t",
+      },
       {
         name: "Vippeløft med farging",
         note: "Bøy og farge",
         price: price.liftTint,
         href: link.liftTint,
+        duration: "1 t",
       },
-      { name: "Farging av vipper", note: "Bare farge", price: price.tint, href: link.tint },
+      {
+        name: "Farging av vipper",
+        note: "Bare farge",
+        price: price.tint,
+        href: link.tint,
+        duration: "30 min",
+      },
       {
         name: "Fjerning av extensions",
         note: "Skånsom fjerning",
         price: price.removal,
         href: link.removal,
+        duration: "25 min",
       },
     ],
   },
@@ -342,8 +424,8 @@ export const galleryPhotos: PhotoInfo[] = [
   photos.brownFull,
   photos.brownAiry,
   photos.naturalCurl,
-  photos.naturalDark,
   photos.blueLong,
+  photos.naturalDark,
 ];
 
 export type Review = { name: string; service: string; text: string };

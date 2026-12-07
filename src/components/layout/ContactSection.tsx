@@ -5,6 +5,7 @@ import {
   saveContactMessage,
   type ContactMessageInput,
 } from "@/lib/contactDatabase";
+import { sendToNetlify } from "@/lib/netlifyForms";
 
 const fieldClass =
   "w-full rounded-lg border border-ink-soft bg-powder-raised px-3 py-3 text-base text-ink";
@@ -31,23 +32,21 @@ function ContactForm() {
       return;
     }
 
-    const mailFallback = () => {
-      openMailClient(payload);
-      setFeedback("Meldingen er lagt inn i e-postprogrammet ditt. Trykk send der.");
-    };
-
-    if (!isContactDatabaseConfigured()) {
-      mailFallback();
-      return;
-    }
-
     setIsSubmitting(true);
+    setFeedback("");
     try {
-      await saveContactMessage(payload);
+      if (isContactDatabaseConfigured()) {
+        await saveContactMessage(payload);
+      } else {
+        await sendToNetlify(payload, read("bot-field"));
+      }
       form.reset();
       setFeedback("Takk! Meldingen er sendt.");
     } catch {
-      mailFallback();
+      openMailClient(payload);
+      setFeedback(
+        `Meldingen ble ikke sendt fra nettsiden. Vi prøver å åpne e-postprogrammet ditt. Skjer det ingenting, send SMS til ${business.phone}.`,
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -55,6 +54,10 @@ function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 pt-4">
+      {/* Felle for roboter: skjult for mennesker, så den skal stå tom. */}
+      <div hidden>
+        <input name="bot-field" tabIndex={-1} autoComplete="off" />
+      </div>
       <label className="flex flex-col gap-1">
         Navn
         <input name="name" type="text" autoComplete="name" required className={fieldClass} />

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
+import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import ServiceList from "@/components/ui/ServiceList";
 import {
@@ -95,32 +96,33 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl px-5 py-14">
           <h2 className="heading mb-6">Hva vil du gjøre?</h2>
           <ServiceList />
+          <GiftCard />
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-14">
         <h2 className="heading mb-6">Fra stolen hos Linh</h2>
+        {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
         <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+          <div className="relative col-span-2 md:row-span-2">
+            <Photo
+              photo={photos.brownAiry}
+              sizes="(min-width: 768px) 500px, 100vw"
+              loading="lazy"
+              className="aspect-square w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
+            />
+          </div>
           <Photo
-            photo={photos.blueDense}
+            photo={photos.naturalCurl}
             sizes="(min-width: 768px) 500px, 100vw"
             loading="lazy"
-            className="col-span-2 h-60 w-full object-cover md:row-span-2 md:h-full"
+            className="col-span-2 aspect-video w-full object-cover"
           />
-          {[photos.brownAiry, photos.blueLong].map((photo) => (
-            <Photo
-              key={photo.src}
-              photo={photo}
-              sizes="(min-width: 768px) 250px, 50vw"
-              loading="lazy"
-              className="h-44 w-full object-cover md:h-60"
-            />
-          ))}
           <Photo
             photo={photos.naturalDark}
             sizes="(min-width: 768px) 500px, 1px"
             loading="lazy"
-            className="hidden h-60 w-full object-cover md:col-span-2 md:block"
+            className="col-span-2 hidden aspect-video w-full object-cover md:block"
           />
         </div>
         <Link to="/galleri" className="text-link mt-3">

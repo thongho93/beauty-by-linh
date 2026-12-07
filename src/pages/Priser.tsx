@@ -1,21 +1,15 @@
-import { useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router-dom";
 import PriceList from "@/components/ui/PriceList";
 import { pages } from "@/data/seo";
-import { priceCategories, refillPolicy } from "@/data/siteContent";
+import { giftCard, priceCategories, refillPolicy } from "@/data/siteContent";
+import { useHydrated } from "@/hooks/useHydrated";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { getStripePaymentLink } from "@/lib/payments";
-
-const noSubscription = () => () => {};
 
 export default function Priser() {
   const [params, setParams] = useSearchParams();
   // Den forhåndsrendrede siden kjenner ikke ?vis=, så det leses først i nettleseren.
-  const hydrated = useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
+  const hydrated = useHydrated();
   const view = hydrated ? params.get("vis") : null;
   const category = priceCategories.find((c) => c.key === view) ?? priceCategories[0];
   const paymentLink = getStripePaymentLink(category.key);
@@ -54,6 +48,9 @@ export default function Priser() {
           <h2 className="text-lg font-semibold">Godt å vite</h2>
           <p>{refillPolicy}</p>
           <p>Du bestiller og betaler gjennom Timma.</p>
+          <a href={giftCard.url} target="_blank" rel="noopener noreferrer" className="text-link">
+            Kjøp gavekort
+          </a>
           {paymentLink ? (
             <a href={paymentLink} target="_blank" rel="noopener noreferrer" className="text-link">
               Betal depositum

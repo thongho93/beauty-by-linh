@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import ContactSection from "@/components/layout/ContactSection";
 import { pages } from "@/data/seo";
 import { business } from "@/data/siteContent";
@@ -22,14 +22,17 @@ export default function Footer() {
         <section id="personvern" className="scroll-mt-20">
           <h2 className="text-base font-semibold text-ivory">Personvern</h2>
           <p className="mt-1">
-            Kontaktinformasjon brukes kun for å følge opp henvendelser og deles ikke med
-            tredjeparter.
+            Meldinger fra skjemaet sendes via Netlify, som drifter nettsiden. Opplysningene brukes
+            bare til å svare deg.
           </p>
         </section>
         {/* Årstallet kan ha skiftet siden siden ble bygget. */}
         <p suppressHydrationWarning>
           © {new Date().getFullYear()} {business.name}
         </p>
+        <Link to={pages.tjenester.path} className="text-link justify-self-start">
+          Alle behandlinger
+        </Link>
       </div>
     </footer>
   );

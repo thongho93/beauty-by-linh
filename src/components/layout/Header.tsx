@@ -5,7 +5,8 @@ import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
 
 const navItems = [
-  { label: "Behandlinger", to: "/tjenester" },
+  { label: "Vippeextensions", to: "/vippeextensions" },
+  { label: "Vippeløft", to: "/vippeloft" },
   { label: "Priser", to: "/priser" },
   { label: "Galleri", to: "/galleri" },
   { label: "Finn meg", to: "/finn-meg" },
