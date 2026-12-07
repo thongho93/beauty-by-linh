@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import GiftCard from "@/components/ui/GiftCard";
 import PriceList from "@/components/ui/PriceList";
 import { pages } from "@/data/seo";
 import { giftCard, priceCategories, refillPolicy } from "@/data/siteContent";
@@ -19,7 +20,29 @@ export default function Priser() {
   return (
     <section className="min-h-[calc(100svh-4rem)] bg-powder text-ink">
       <div className="mx-auto flex max-w-2xl flex-col gap-5 px-5 py-10">
-        <h1 className="heading">Priser</h1>
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="heading">Priser</h1>
+          {/* Snarvei, så gavekortet synes uten å rulle forbi hele prislisten. */}
+          <a
+            href={giftCard.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center gap-2 rounded-full border border-ink px-5 font-semibold"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.5 2.500 12 7c2.500-4.500 5-4 5-2.500S15 7 12 7z" />
+            </svg>
+            Gavekort
+          </a>
+        </div>
 
         <div className="grid grid-cols-3 gap-1 rounded-full bg-powder-line/60 p-1">
           {priceCategories.map((c) => (
@@ -44,19 +67,19 @@ export default function Priser() {
           </div>
         ))}
 
-        <div className="flex flex-col gap-2 rounded-2xl bg-powder-raised p-5 leading-relaxed">
+        <aside className="flex flex-col gap-2 rounded-2xl border border-powder-line p-5 leading-relaxed">
           <h2 className="text-lg font-semibold">Godt å vite</h2>
-          <p>{refillPolicy}</p>
+          {/* Regelen om påfyll gjelder bare extensions. */}
+          {category.key !== "loft" ? <p>{refillPolicy}</p> : null}
           <p>Du bestiller og betaler gjennom Timma.</p>
-          <a href={giftCard.url} target="_blank" rel="noopener noreferrer" className="text-link">
-            Kjøp gavekort
-          </a>
           {paymentLink ? (
             <a href={paymentLink} target="_blank" rel="noopener noreferrer" className="text-link">
               Betal depositum
             </a>
           ) : null}
-        </div>
+        </aside>
+
+        <GiftCard heading="h2" />
       </div>
     </section>
   );
