@@ -1,129 +1,89 @@
 import { useState } from "react";
-import Header from "@/components/layout/Header";
-import BookingModal from "@/components/ui/BookingModal";
-import { galleryPhotos } from "@/data/siteContent";
-import { useBookingModal } from "@/hooks/useBookingModal";
+import CloseButton from "@/components/ui/CloseButton";
+import Modal from "@/components/ui/Modal";
+import { business, galleryPhotos } from "@/data/siteContent";
+import { usePageMeta } from "@/hooks/usePageMeta";
+
+const alt = (index: number) => `Vippearbeid av Linh, bilde ${index + 1}`;
 
 export default function Galleri() {
-  const booking = useBookingModal();
-  const [lightbox, setLightbox] = useState<(typeof galleryPhotos)[number] | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const step = (delta: number) =>
+    setActive((i) => (i === null ? i : (i + delta + galleryPhotos.length) % galleryPhotos.length));
+
+  usePageMeta(
+    "Galleri | Lashes by Linh",
+    "Bilder av vippeextensions og vippeløft utført av Linh i Oslo.",
+  );
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070708] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(183,132,113,0.12),transparent_36%),radial-gradient(circle_at_90%_80%,rgba(183,132,113,0.08),transparent_32%)]" />
-      {booking.isOpen && <BookingModal onClose={booking.close} />}
-      <Header onBookClick={booking.open} />
+    <section className="mx-auto max-w-6xl px-5 py-10">
+      <h1 className="heading mb-6">Fra stolen hos Linh</h1>
 
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md"
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Forstørret galleri"
-        >
-          <button
-            type="button"
-            aria-label="Lukk"
-            className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-[color:var(--color-gold)]/40 bg-black/30 text-[color:var(--color-gold)] transition-colors duration-300 hover:border-[color:var(--color-gold)] hover:bg-[color:var(--color-gold)]/10"
-            onClick={() => setLightbox(null)}
-          >
-            <span className="absolute h-[1.5px] w-5 rotate-45 bg-current" />
-            <span className="absolute h-[1.5px] w-5 -rotate-45 bg-current" />
-          </button>
+      <ul className="grid grid-cols-2 gap-1 md:grid-cols-3">
+        {galleryPhotos.map((src, index) => (
+          <li key={src} className="first:col-span-2 md:first:col-span-1 md:last:col-span-3">
+            <button type="button" onClick={() => setActive(index)} className="block w-full">
+              <img
+                src={src}
+                alt={alt(index)}
+                width={1300}
+                height={1300}
+                loading={index < 3 ? "eager" : "lazy"}
+                className="h-48 w-full object-cover md:h-80"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={business.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-link mt-4"
+      >
+        Se flere på Instagram
+      </a>
+
+      <Modal
+        open={active !== null}
+        onClose={() => setActive(null)}
+        label="Forstørret bilde"
+        className="h-dvh w-screen bg-night text-ivory"
+      >
+        {active === null ? null : (
           <div
-            className="relative max-h-[90vh] max-w-[92vw] overflow-hidden rounded-2xl border border-[color:var(--color-gold)]/25 bg-[#0f0f11] shadow-[0_26px_65px_rgba(0,0,0,0.6)]"
-            onClick={(event) => event.stopPropagation()}
+            className="flex min-h-0 flex-1 flex-col"
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") step(-1);
+              if (event.key === "ArrowRight") step(1);
+            }}
           >
-            <img
-              src={lightbox.src}
-              alt={lightbox.alt}
-              className="max-h-[86vh] max-w-[92vw] object-contain"
-              width={960}
-              height={960}
+            <CloseButton
+              onClick={() => setActive(null)}
+              label="Lukk bilde"
+              className="m-2 self-end"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-5 py-4">
-              <p className="text-[0.66rem] tracking-[0.24em] text-white/85">
-                {lightbox.alt.toUpperCase()}
-              </p>
+            <img
+              src={galleryPhotos[active]}
+              alt={alt(active)}
+              className="min-h-0 w-full flex-1 object-contain"
+            />
+            <div className="flex items-center justify-center gap-6 p-4">
+              <button type="button" onClick={() => step(-1)} className="text-link">
+                Forrige
+              </button>
+              <span aria-live="polite">
+                {active + 1} av {galleryPhotos.length}
+              </span>
+              <button type="button" onClick={() => step(1)} className="text-link">
+                Neste
+              </button>
             </div>
           </div>
-        </div>
-      )}
-
-      <section className="relative px-4 pb-10 pt-32 text-center">
-        <div className="mx-auto mb-4 h-px w-16 bg-[color:var(--color-gold)]/60" />
-        <h1
-          className="text-4xl font-light tracking-[0.12em] text-white text-wrap-balance sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          Galleri
-        </h1>
-        <p className="mt-3 text-[0.62rem] tracking-[0.22em] text-white/35 sm:text-[0.7rem]">
-          SIGNATURARBEIDER FRA STUDIOEN
-        </p>
-        <p className="mt-4 text-[10px] tracking-[0.15em] text-white/50 sm:text-sm sm:tracking-[0.25em]">
-          FØLG OSS PÅ{" "}
-          <a
-            href="https://www.instagram.com/lash_by_lin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[color:var(--color-gold)] transition-colors duration-300 hover:text-[#d8aa98]"
-          >
-            @LASH_BY_LIN
-          </a>
-        </p>
-        <div className="mx-auto mt-4 h-px w-16 bg-[color:var(--color-gold)]/60" />
-      </section>
-
-      <section className="relative px-4 pb-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-4 hidden justify-center sm:flex">
-            <div className="h-px w-44 bg-gradient-to-r from-transparent via-[color:var(--color-gold)]/55 to-transparent" />
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {galleryPhotos.map((photo) => (
-              <button
-                key={photo.src}
-                type="button"
-                onClick={() => setLightbox(photo)}
-                className="group relative aspect-square overflow-hidden rounded-[0.85rem] border border-[color:var(--color-gold)]/14 bg-[#0e0e10] shadow-[0_16px_30px_rgba(0,0,0,0.34)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--color-gold)]/42 hover:shadow-[0_22px_42px_rgba(0,0,0,0.5)]"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045]"
-                  style={{ objectPosition: photo.position }}
-                  loading="lazy"
-                  width={960}
-                  height={960}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-transparent to-black/4" />
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(183,132,113,0.25),transparent_48%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 px-3 py-2.5">
-                  <p className="text-[0.58rem] tracking-[0.22em] text-white/82 sm:text-[0.62rem]">
-                    {photo.alt.toUpperCase()}
-                  </p>
-                  <p className="mt-1 text-[0.5rem] tracking-[0.24em] text-[color:var(--color-gold)]/75 sm:text-[0.54rem]">
-                    LASHES BY LINH
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center sm:mt-14">
-            <a
-              href="https://www.instagram.com/lash_by_lin/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-bl-xl rounded-br-none rounded-tl-xl rounded-tr-xl border border-[color:var(--color-gold)]/85 px-10 py-3 text-xs tracking-[0.3em] text-[color:var(--color-gold)] transition-colors duration-300 hover:bg-[color:var(--color-gold)]/12"
-            >
-              Se Flere På Instagram
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+        )}
+      </Modal>
+    </section>
   );
 }
