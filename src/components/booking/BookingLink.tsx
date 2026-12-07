@@ -1,18 +1,20 @@
 import type { ReactNode } from "react";
 import { business } from "@/data/siteContent";
 
-/** Alle bestillingsknapper går rett til Timmas liste over vippebehandlinger. */
+/** Går til Timma: hele listen, eller én behandling når href er satt. */
 export default function BookingLink({
   children,
   className,
   onClick,
+  href = business.serviceListUrl,
 }: {
   children: ReactNode;
   className: string;
   onClick?: () => void;
+  href?: string;
 }) {
   return (
-    <a href={business.serviceListUrl} onClick={onClick} className={className}>
+    <a href={href} onClick={onClick} className={className}>
       {children}
     </a>
   );

@@ -38,7 +38,10 @@ export default function Priser() {
         <ul>
           {category.items.map((item) => (
             <li key={item.name} className="border-b border-powder-line">
-              <BookingLink className="flex min-h-17 w-full items-center gap-3 py-3">
+              <BookingLink
+                href={item.href}
+                className="flex min-h-17 w-full items-center gap-3 py-3"
+              >
                 <span className="flex flex-1 flex-col">
                   <span className="text-lg font-medium">{item.name}</span>
                   <span className="text-sm text-ink-soft">{item.note}</span>

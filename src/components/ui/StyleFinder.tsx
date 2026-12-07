@@ -37,7 +37,9 @@ export default function StyleFinder() {
             <dd className="text-2xl font-semibold">{selected.refillPrice}</dd>
           </div>
         </dl>
-        <BookingLink className="btn-primary">Bestill {selected.name.toLowerCase()}</BookingLink>
+        <BookingLink href={selected.href} className="btn-primary">
+          Bestill {selected.name.toLowerCase()}
+        </BookingLink>
       </div>
     </div>
   );
