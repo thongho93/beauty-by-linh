@@ -43,9 +43,9 @@ export const pages = {
     title: "Priser på vippeextensions og vippeløft i Oslo | Lashes by Linh",
     description: `Priser på nytt sett, påfyll, vippeløft og farging hos Lashes by Linh i Oslo. Nytt sett fra ${lowestNewSetPrice}.`,
   },
-  finnMeg: {
-    path: "/finn-meg",
-    title: "Finn meg på Bryn i Oslo | Lashes by Linh",
+  kontakt: {
+    path: "/kontakt",
+    title: "Kontakt og veibeskrivelse på Bryn, Oslo | Lashes by Linh",
     description:
       "Fyrstikkbakken 14C, 0667 Oslo. Reisevei med T-bane, buss og tog, og telefon eller SMS til Lashes by Linh.",
   },

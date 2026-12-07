@@ -5,8 +5,8 @@ import { business } from "@/data/siteContent";
 
 export default function Footer() {
   const { pathname } = useLocation();
-  // På «Finn meg» er kontaktdelen selve siden, så den gjentas ikke her.
-  const showContact = !pathname.startsWith(pages.finnMeg.path);
+  // På «Kontakt» er kontaktdelen selve siden, så den gjentas ikke her.
+  const showContact = !pathname.startsWith(pages.kontakt.path);
 
   return (
     <footer className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] min-[950px]:pb-0">

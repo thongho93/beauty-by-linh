@@ -9,7 +9,7 @@ const navItems = [
   { label: "Vippeløft", to: "/vippeloft" },
   { label: "Priser", to: "/priser" },
   { label: "Galleri", to: "/galleri" },
-  { label: "Finn meg", to: "/finn-meg" },
+  { label: "Kontakt", to: "/kontakt" },
 ];
 
 function Logo() {

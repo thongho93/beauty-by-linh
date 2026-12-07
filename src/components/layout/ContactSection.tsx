@@ -113,7 +113,7 @@ function MessagePanel() {
   );
 }
 
-/** Adresse, reisevei og kontaktskjema. Egen side på /finn-meg, ellers nederst på hver side. */
+/** Adresse, reisevei og kontaktskjema. Egen side på /kontakt, ellers nederst på hver side. */
 export default function ContactSection({
   heading: Heading = "h2",
   className = "",

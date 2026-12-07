@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
-import FinnMeg from "@/pages/FinnMeg";
+import Kontakt from "@/pages/Kontakt";
 import Galleri from "@/pages/Galleri";
 import HomePage from "@/pages/HomePage";
 import NotFound from "@/pages/NotFound";
@@ -41,7 +41,7 @@ export function AppRoutes() {
           <Route path="/galleri" element={<Galleri />} />
           <Route path="/vippeextensions" element={<VippeextensionsPage />} />
           <Route path="/vippeloft" element={<VippeloftPage />} />
-          <Route path="/finn-meg" element={<FinnMeg />} />
+          <Route path="/kontakt" element={<Kontakt />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
