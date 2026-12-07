@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
+import Clip from "@/components/ui/Clip";
 import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
 import ServiceList from "@/components/ui/ServiceList";
+import { clips, galleryPhotos } from "@/data/gallery";
 import { lowestNewSetPrice, photos } from "@/data/siteContent";
 import { pages } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -68,21 +70,20 @@ export default function HomePage() {
               className="aspect-square w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
             />
           </div>
-          <Photo
-            photo={photos.naturalCurl}
-            sizes="(min-width: 768px) 500px, 100vw"
-            loading="lazy"
-            className="col-span-2 aspect-video w-full object-cover"
+          <Clip
+            clip={clips.dark}
+            wrapperClassName="col-span-2"
+            className="block aspect-video w-full object-cover"
           />
           <Photo
-            photo={photos.naturalDark}
+            photo={galleryPhotos.bothGrey}
             sizes="(min-width: 768px) 500px, 1px"
             loading="lazy"
             className="col-span-2 hidden aspect-video w-full object-cover md:block"
           />
         </div>
         <Link to="/galleri" className="text-link mt-3">
-          Se alle bildene
+          Se alle bilder og videoer
         </Link>
       </section>
     </>

@@ -11,7 +11,7 @@ export default function Photo({ photo, alt = photo.alt, ...props }: Props) {
   return (
     <img
       src={`${photo.src}.webp`}
-      srcSet={`${photo.src}-640.webp 640w, ${photo.src}.webp 1300w`}
+      srcSet={`${photo.src}-640.webp 640w, ${photo.src}.webp ${photo.width}w`}
       width={photo.width}
       height={photo.height}
       alt={alt}

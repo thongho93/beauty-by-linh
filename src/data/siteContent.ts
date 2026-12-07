@@ -103,7 +103,7 @@ export const directions = [
   "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
 ];
 
-/** Bilder finnes som <src>.webp (1300 px bred) og <src>-640.webp. */
+/** Bilder finnes som <src>.webp (`width` piksler bred) og <src>-640.webp. */
 export type PhotoInfo = { src: string; width: number; height: number; alt: string };
 
 export const photos = {
@@ -412,17 +412,6 @@ export const services: ServiceItem[] = [
     thumb: "/img/rund/farge.webp",
     href: "/priser?vis=loft",
   },
-];
-
-// Bildene har ingen stilnavn her. De gamle merkelappene stemte ikke med bildene.
-export const galleryPhotos: PhotoInfo[] = [
-  photos.brownWinged,
-  photos.blueDense,
-  photos.brownFull,
-  photos.brownAiry,
-  photos.naturalCurl,
-  photos.blueLong,
-  photos.naturalDark,
 ];
 
 export type Review = { name: string; service: string; text: string };

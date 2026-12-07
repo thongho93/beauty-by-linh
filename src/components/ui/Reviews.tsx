@@ -86,24 +86,34 @@ export default function Reviews() {
           >
             Dette kan du forvente
           </h2>
-          <a
-            href={reviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-5 self-start md:self-auto"
-          >
-            <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
-              {rating.score}
-            </span>
-            <span className="flex flex-col gap-2 text-lg leading-tight">
-              <Stars className="h-6 w-[135px] fill-rose-ink" />
-              <span>
-                {rating.count} omtaler
-                <br />
-                på Timma
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+            <a
+              href={reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-5"
+            >
+              <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
+                {rating.score}
               </span>
-            </span>
-          </a>
+              <span className="flex flex-col gap-2 text-lg leading-tight">
+                <Stars className="h-6 w-[135px] fill-rose-ink" />
+                <span>
+                  {rating.count} omtaler
+                  <br />
+                  på Timma
+                </span>
+              </span>
+            </a>
+            <img
+              src="/img/timma-2026.webp"
+              alt="Toppvurdert på Timma 2026 av våre kunder"
+              width={300}
+              height={398}
+              loading="lazy"
+              className="h-32 w-auto md:h-40"
+            />
+          </div>
         </div>
 
         <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">

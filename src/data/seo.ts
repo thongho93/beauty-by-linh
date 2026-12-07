@@ -52,7 +52,8 @@ export const pages = {
   galleri: {
     path: "/galleri",
     title: "Bilder av vippeextensions og vippeløft | Lashes by Linh",
-    description: "Bilder av vippeextensions og vippeløft utført av Linh på Bryn i Oslo.",
+    description:
+      "Bilder og korte videoer av vippeextensions og vippeløft utført av Linh på Bryn i Oslo.",
   },
 } satisfies Record<string, PageMeta>;
 
