@@ -1,0 +1,127 @@
+import { useRef } from "react";
+import Stars from "@/components/ui/Stars";
+import { expectations, rating, reviews, type Review } from "@/data/siteContent";
+import { useReviewsUrl } from "@/hooks/useReviewsUrl";
+
+function Source({ review }: { review: Review }) {
+  return (
+    <figcaption className="text-sm">
+      <strong>{review.name}</strong>, {review.service}
+    </figcaption>
+  );
+}
+
+/** Sidelengs rad: man sveiper på mobil og bruker pilene med mus. */
+function ReviewRow() {
+  const list = useRef<HTMLUListElement>(null);
+  const scroll = (direction: 1 | -1) =>
+    list.current?.scrollBy({ left: direction * list.current.clientWidth * 0.8 });
+
+  return (
+    <div className="mt-8 md:mt-12">
+      <ul
+        ref={list}
+        tabIndex={0}
+        aria-label="Flere omtaler"
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 motion-reduce:scroll-auto"
+      >
+        {reviews.map((review) => (
+          <li key={review.text} className="flex w-[82%] shrink-0 snap-start sm:w-80">
+            <figure className="flex flex-1 flex-col justify-between gap-5 rounded-2xl bg-powder-raised p-6 text-ink">
+              <blockquote className="leading-relaxed">«{review.text}»</blockquote>
+              <Source review={review} />
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <AllReviewsLink />
+        <div className="hidden gap-2 sm:flex">
+          {([-1, 1] as const).map((direction) => (
+            <button
+              key={direction}
+              type="button"
+              aria-label={direction < 0 ? "Forrige omtaler" : "Neste omtaler"}
+              onClick={() => scroll(direction)}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                aria-hidden="true"
+              >
+                <path d={direction < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AllReviewsLink() {
+  const reviewsUrl = useReviewsUrl();
+  return (
+    <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+      Les alle på Timma
+    </a>
+  );
+}
+
+export default function Reviews() {
+  const reviewsUrl = useReviewsUrl();
+
+  return (
+    <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
+      <div className="mx-auto max-w-6xl px-5 py-12 md:py-20 lg:px-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <h2
+            id="omtaler"
+            className="font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] leading-[1.06] md:max-w-md"
+          >
+            Dette kan du forvente
+          </h2>
+          <a
+            href={reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-5 self-start md:self-auto"
+          >
+            <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
+              {rating.score}
+            </span>
+            <span className="flex flex-col gap-2 text-lg leading-tight">
+              <Stars className="h-6 w-[135px] fill-rose-ink" />
+              <span>
+                {rating.count} omtaler
+                <br />
+                på Timma
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
+          {expectations.map((item) => (
+            <li key={item.title} className="border-t border-rose-ink pt-4 md:pt-5">
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <figure className="mt-3 flex flex-col gap-3">
+                <blockquote className="font-display text-xl leading-snug md:text-2xl">
+                  «{item.text}»
+                </blockquote>
+                <Source review={item} />
+              </figure>
+            </li>
+          ))}
+        </ul>
+
+        <ReviewRow />
+      </div>
+    </section>
+  );
+}

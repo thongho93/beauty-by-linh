@@ -427,39 +427,33 @@ export const galleryPhotos: PhotoInfo[] = [
 
 export type Review = { name: string; service: string; text: string };
 
-export const featuredReviews: Review[] = [
+/** Hva en ny kunde kan vente seg, hver med en omtale fra Timma som viser det. */
+export const expectations: (Review & { title: string })[] = [
   {
-    name: "Anniken B",
-    service: "vippeløft og farging",
-    text: "Alltid 10/10. Vil ikke dra noe annet sted.",
-  },
-  {
-    name: "Veronica",
-    service: "volum påfyll",
-    text: "Har prøvd mange i Oslo, men ikke vært fornøyd. Heldigvis fant jeg Linh som var utrolig flink.",
-  },
-  {
+    title: "Skånsom behandling",
     name: "Tina M",
     service: "volum, nytt sett",
     text: "Lin var så forsiktig og bevegde seg rolig at jeg ikke merket noe til napping i vippene.",
   },
-];
-
-export const moreReviews: Review[] = [
   {
+    title: "Alt forklart på forhånd",
     name: "Jullia",
     service: "mega volum, nytt sett",
-    text: "Hun er veldig nøye og forklarer alt grundig på forhånd, noe som gjør at man føler seg trygg. Resultatet ble helt fantastisk, mye bedre enn jeg hadde forventet. Jeg fikk også en ekstra vippbørste i gave, og hun er alltid smilende og hyggelig. Linh er virkelig til å stole på.",
+    text: "Hun er veldig nøye og forklarer alt grundig på forhånd, noe som gjør at man føler seg trygg.",
   },
   {
-    name: "Hanne K",
-    service: "påfyll wispy/mix",
-    text: "Linh er en veldig behagelig og dyktig vippedesigner, jeg er alltid fornøyd når jeg har vært hos henne.",
+    title: "Vipper som varer",
+    name: "Tanja C",
+    service: "påfyll volum eller mix",
+    text: "… hun er super fleksibel med timene, utøver en kjempenøye jobb og vippene varer lenge!",
   },
+];
+
+export const reviews: Review[] = [
   {
-    name: "Tien T",
-    service: "klassisk, nytt sett",
-    text: "Mitt favoritt sted å dra til når jeg skal ta vipper. Lin er kjempe flink å klare og alltid å ordne vippene mine selv om de er kjempe svake og gi meg gode råd!",
+    name: "Veronica",
+    service: "volum påfyll",
+    text: "Har prøvd mange i Oslo, men ikke vært fornøyd. Heldigvis fant jeg Linh som var utrolig flink.",
   },
   {
     name: "Katie H",
@@ -467,14 +461,24 @@ export const moreReviews: Review[] = [
     text: "Har vært fast kunde her nesten et år og like fornøyd hver gang. Like serviceinnstilt og hyggelig prat.. ikke minst fine vipper når man går ut av døra.. Vi sees!",
   },
   {
+    name: "Anniken B",
+    service: "vippeløft og farging",
+    text: "Alltid 10/10. Vil ikke dra noe annet sted.",
+  },
+  {
     name: "Tanja C",
     service: "volum påfyll",
     text: "Min faste vippeteknikker i ett år nå, utrolig nøye, rask, og kvalitets levering på vippene som varer lenge og ser nydelig ut fortsatt når det nærmer seg påfyll! Alltid superflink med å levere akkurat det jeg ønsker.",
   },
   {
-    name: "Tanja C",
-    service: "påfyll volum eller mix",
-    text: "Linh er seriøst den flinkeste vippeteknikeren jeg har vært hos, hun er super fleksibel med timene, utøver en kjempenøye jobb og vippene varer lenge! Alltid super fornøyd med resultatet.",
+    name: "Tien T",
+    service: "klassisk, nytt sett",
+    text: "Mitt favoritt sted å dra til når jeg skal ta vipper. Lin er kjempe flink å klare og alltid å ordne vippene mine selv om de er kjempe svake og gi meg gode råd!",
+  },
+  {
+    name: "Hanne K",
+    service: "påfyll wispy/mix",
+    text: "Linh er en veldig behagelig og dyktig vippedesigner, jeg er alltid fornøyd når jeg har vært hos henne.",
   },
 ];
 

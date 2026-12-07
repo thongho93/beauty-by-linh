@@ -2,46 +2,13 @@ import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
 import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
+import Reviews from "@/components/ui/Reviews";
 import ServiceList from "@/components/ui/ServiceList";
-import {
-  featuredReviews,
-  lowestNewSetPrice,
-  moreReviews,
-  photos,
-  rating,
-  type Review,
-} from "@/data/siteContent";
+import { lowestNewSetPrice, photos } from "@/data/siteContent";
 import { pages } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useReviewsUrl } from "@/hooks/useReviewsUrl";
-
-function Stars() {
-  return (
-    <svg width="88" height="16" viewBox="0 0 90 16" className="fill-rose" aria-hidden="true">
-      {[0, 18, 36, 54, 72].map((x) => (
-        <path
-          key={x}
-          transform={`translate(${x})`}
-          d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.7l-4.3 2.6 1.1-4.9L1 6.1l5-.5z"
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Quote({ review }: { review: Review }) {
-  return (
-    <figure className="flex flex-col gap-2 border-t border-line pt-6">
-      <blockquote className="font-display text-xl leading-normal">«{review.text}»</blockquote>
-      <figcaption className="text-sm text-mist">
-        {review.name}, {review.service}
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function HomePage() {
-  const reviewsUrl = useReviewsUrl();
   usePageMeta(pages.home);
 
   return (
@@ -73,24 +40,13 @@ export default function HomePage() {
             Vippeextensions, vippeløft og farging hos Linh på Bryn i Oslo.
             <span className="hidden min-[950px]:inline"> Nytt sett fra {lowestNewSetPrice}.</span>
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <BookingLink className="btn-primary hidden min-[950px]:inline-flex">
-              Se ledige timer
-            </BookingLink>
-            <a
-              href={reviewsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 flex-wrap items-center gap-2"
-            >
-              <Stars />
-              <span>
-                <strong>{rating.score}</strong> fra {rating.count} omtaler på Timma
-              </span>
-            </a>
-          </div>
+          <BookingLink className="btn-primary hidden self-start min-[950px]:inline-flex">
+            Se ledige timer
+          </BookingLink>
         </div>
       </section>
+
+      <Reviews />
 
       <section className="bg-powder text-ink">
         <div className="mx-auto max-w-3xl px-5 py-14">
@@ -128,28 +84,6 @@ export default function HomePage() {
         <Link to="/galleri" className="text-link mt-3">
           Se alle bildene
         </Link>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-5 pb-14">
-        <h2 className="heading mb-6">
-          {rating.score} av {rating.count} omtaler
-        </h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          {featuredReviews.map((review) => (
-            <Quote key={review.name} review={review} />
-          ))}
-        </div>
-        <details className="mt-6">
-          <summary className="text-link">Vis flere omtaler</summary>
-          <div className="grid gap-6 pt-4 md:grid-cols-3">
-            {moreReviews.map((review) => (
-              <Quote key={review.text} review={review} />
-            ))}
-          </div>
-        </details>
-        <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-          Les alle på Timma
-        </a>
       </section>
     </>
   );
