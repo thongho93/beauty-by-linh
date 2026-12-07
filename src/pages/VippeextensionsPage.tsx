@@ -13,7 +13,7 @@ export default function VippeextensionsPage() {
         <h1 className="heading">Vippeextensions i Oslo</h1>
         <p className="mb-8 mt-3 max-w-xl leading-relaxed text-mist">
           Hvor fyldig vil du ha det? Trykk på en stil for å se forskjellen. Usikker? Vi finner den
-          riktige sammen i stolen.
+          riktige sammen når du kommer.
         </p>
         <StyleFinder />
       </section>

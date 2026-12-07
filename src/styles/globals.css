@@ -84,3 +84,16 @@
     text-underline-offset: 4px;
   }
 }
+
+/* Rolig overgang når man bytter bilde i galleriet. */
+@media (prefers-reduced-motion: no-preference) {
+  .studio-fade {
+    animation: studio-fade 450ms ease-out;
+  }
+}
+
+@keyframes studio-fade {
+  from {
+    opacity: 0.3;
+  }
+}

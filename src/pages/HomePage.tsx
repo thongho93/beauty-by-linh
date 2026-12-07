@@ -59,7 +59,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <h2 className="heading mb-6">Fra stolen hos Linh</h2>
+        <h2 className="heading mb-6">Resultater hos Linh</h2>
         {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
         <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
           <div className="relative col-span-2 md:row-span-2">

@@ -6,10 +6,6 @@ type Props = {
   clip: PhotoInfo;
   /** Klasser på selve videoen. */
   className?: string;
-  /** Gjør videoen til en knapp, for eksempel for å vise den stor. */
-  onOpen?: () => void;
-  /** Stopper avspillingen mens noe annet dekker klippet. */
-  suspended?: boolean;
   wrapperClassName?: string;
 };
 
@@ -17,20 +13,14 @@ type Props = {
  * Kort klipp uten lyd. Spiller bare mens det synes på skjermen, kan alltid stoppes,
  * og starter ikke av seg selv hvis man har bedt om redusert bevegelse.
  */
-export default function Clip({
-  clip,
-  className = "",
-  onOpen,
-  suspended = false,
-  wrapperClassName = "",
-}: Props) {
+export default function Clip({ clip, className = "", wrapperClassName = "" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   /** Det man selv har valgt med knappen. null betyr ikke valgt. */
   const [choice, setChoice] = useState<boolean | null>(null);
-  const shouldPlay = visible && !suspended && (choice ?? !reducedMotion);
+  const shouldPlay = visible && (choice ?? !reducedMotion);
 
   useEffect(() => {
     const video = ref.current;
@@ -55,24 +45,6 @@ export default function Clip({
     video.play().catch(() => {});
   }, [shouldPlay]);
 
-  const video = (
-    <video
-      ref={ref}
-      src={`${clip.src}.mp4`}
-      poster={`${clip.src}.webp`}
-      width={clip.width}
-      height={clip.height}
-      aria-label={clip.alt}
-      muted
-      loop
-      playsInline
-      preload="none"
-      onPlay={() => setPlaying(true)}
-      onPause={() => setPlaying(false)}
-      className={className}
-    />
-  );
-
   // Spiller eller stopper direkte, siden nettleseren selv kan ha pauset videoen.
   const toggle = () => {
     const video = ref.current;
@@ -84,13 +56,21 @@ export default function Clip({
 
   return (
     <div className={`relative ${wrapperClassName}`}>
-      {onOpen ? (
-        <button type="button" onClick={onOpen} className="block h-full w-full">
-          {video}
-        </button>
-      ) : (
-        video
-      )}
+      <video
+        ref={ref}
+        src={`${clip.src}.mp4`}
+        poster={`${clip.src}.webp`}
+        width={clip.width}
+        height={clip.height}
+        aria-label={clip.alt}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className={className}
+      />
       <button
         type="button"
         onClick={toggle}
