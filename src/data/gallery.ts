@@ -40,6 +40,7 @@ export const clips = {
 
 export const galleryPhotos = {
   bothGrey: photo("1215", 1300, 740, "photo1215"),
+  bothBrown: photo("2528", 1300, 674, "photo2528"),
 };
 
 /**
@@ -82,7 +83,7 @@ export const galleryItems: GalleryItem[] = [
   closeUp("8398", "brown", "photo8398"),
   whole(clips.grey, "graa", "grey"),
   closeUp("8500", "grey", "photo8500"),
-  whole(photo("2528", 1300, 674, "photo2528"), "2528", "brown"),
+  whole(galleryPhotos.bothBrown, "2528", "brown"),
   lift(closeUp("8417", "brown", "photo8417")),
   lift(whole(clips.lift, "loft", "brown")),
   lift(whole(photos.naturalCurl, "loft-bilde", "brown")),
