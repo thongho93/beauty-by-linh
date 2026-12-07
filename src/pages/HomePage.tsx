@@ -1,149 +1,162 @@
-import { useCallback } from "react";
-import Header from "@/components/layout/Header";
-import BookingModal from "@/components/ui/BookingModal";
-import TjenesterSection from "@/components/sections/TjenesterSection";
-import GalleriSection from "@/components/sections/GalleriSection";
-import ReviewsSection from "@/components/sections/ReviewsSection";
-import { useBookingModal } from "@/hooks/useBookingModal";
+import { Link } from "react-router-dom";
+import BookingLink from "@/components/booking/BookingLink";
+import ServiceList from "@/components/ui/ServiceList";
+import {
+  business,
+  featuredReviews,
+  lowestNewSetPrice,
+  moreReviews,
+  rating,
+  type Review,
+} from "@/data/siteContent";
+import { usePageMeta } from "@/hooks/usePageMeta";
+
+function Stars() {
+  return (
+    <svg width="88" height="16" viewBox="0 0 90 16" className="fill-rose" aria-hidden="true">
+      {[0, 18, 36, 54, 72].map((x) => (
+        <path
+          key={x}
+          transform={`translate(${x})`}
+          d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.7l-4.3 2.6 1.1-4.9L1 6.1l5-.5z"
+        />
+      ))}
+    </svg>
+  );
+}
+
+function Quote({ review }: { review: Review }) {
+  return (
+    <figure className="flex flex-col gap-2 border-t border-line pt-6">
+      <blockquote className="font-display text-xl leading-normal">«{review.text}»</blockquote>
+      <figcaption className="text-sm text-mist">
+        {review.name}, {review.service}
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage() {
-  const booking = useBookingModal();
-
-  const scrollToServices = useCallback(() => {
-    const target = document.getElementById("tjenester");
-    if (!target) {
-      return;
-    }
-
-    const header = document.querySelector("header");
-    const headerHeight = header instanceof HTMLElement ? header.getBoundingClientRect().height : 0;
-    const sectionTopOffset = 18;
-
-    const startY = window.scrollY;
-    const targetY = Math.max(
-      0,
-      target.getBoundingClientRect().top + window.scrollY - headerHeight - sectionTopOffset,
-    );
-    const distance = targetY - startY;
-    const duration = 1200;
-
-    let startTime: number | null = null;
-
-    const easeInOut = (value: number) =>
-      value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2;
-
-    const step = (timestamp: number) => {
-      if (!startTime) {
-        startTime = timestamp;
-      }
-
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const easedProgress = easeInOut(progress);
-
-      window.scrollTo(0, startY + distance * easedProgress);
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
-  }, []);
+  usePageMeta(
+    "Lashes by Linh | Vippeextensions i Oslo",
+    "Vippeextensions, vippeløft og farging hos Linh på Fyrstikkbakken 14C i Oslo. Se priser og bestill time.",
+  );
 
   return (
-    <main>
-      {booking.isOpen ? <BookingModal onClose={booking.close} /> : null}
-      <Header onBookClick={booking.open} />
-
-      <section
-        id="home"
-        className="relative cursor-pointer overflow-hidden bg-black"
-        style={{ minHeight: "100svh" }}
-        role="button"
-        tabIndex={0}
-        onClick={scrollToServices}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            scrollToServices();
-          }
-        }}
-      >
-        <div
-          aria-hidden="true"
-          className="hero-img absolute inset-0"
-          style={{
-            backgroundImage: "url('/img/Page cover/freepik-to-use-in-homepage.jpg')",
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "auto 100%",
-            backgroundPosition: "right center",
-          }}
-        />
-
-        <div className="absolute inset-0 bg-black/25" />
-        <div className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black to-transparent sm:block" />
-        <div
-          className="hero-gradient-lr absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, #000 0%, #000 15%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,0.65) 38%, rgba(0,0,0,0.35) 52%, rgba(0,0,0,0.1) 65%, transparent 76%)",
-          }}
-        />
-
-        <div
-          className="relative z-10 flex min-h-[100svh] items-end px-8 pb-16 sm:items-center sm:px-16 sm:pb-0 lg:pl-16"
-          onClick={(event) => event.stopPropagation()}
-          onKeyDown={(event) => event.stopPropagation()}
-        >
-          <div className="flex w-full max-w-lg flex-col items-center text-white sm:items-start lg:-mt-[12vh]">
+    <>
+      <section className="mx-auto flex max-w-7xl flex-col min-[950px]:flex-row min-[950px]:gap-12 min-[950px]:px-12 min-[950px]:py-8">
+        <div className="min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
+          <img
+            src="/img/instagram/1.jpg"
+            alt="Nærbilde av øye med vippeextensions satt av Linh"
+            width={1300}
+            height={1380}
+            fetchPriority="high"
+            className="h-[44svh] w-full object-cover object-[50%_55%] min-[950px]:col-span-2 min-[950px]:h-[min(48vh,420px)]"
+          />
+          {["/img/instagram/2.jpg", "/img/instagram/3.jpg"].map((src) => (
             <img
-              src="/img/logo-transparent.png"
-              alt="Lashes by Linh Oslo"
-              className="mb-5 w-52 sm:mb-6 sm:w-[300px]"
-              style={{
-                filter:
-                  "drop-shadow(0 0 12px rgba(183,107,80,0.4)) drop-shadow(0 0 30px rgba(183,107,80,0.2))",
-              }}
-              width={300}
-              height={300}
-              fetchPriority="high"
+              key={src}
+              src={src}
+              alt="Vippearbeid av Linh"
+              width={1300}
+              height={1400}
+              className="hidden h-[min(24vh,210px)] w-full object-cover min-[950px]:block"
             />
-
-            <div className="flex flex-row justify-center gap-3 sm:justify-start sm:gap-4">
-              <button
-                type="button"
-                onClick={booking.open}
-                className="w-[150px] whitespace-nowrap rounded-bl-lg rounded-br-lg rounded-tl-lg rounded-tr-none border border-[color:var(--color-gold)] px-4 py-3 text-[11px] tracking-[0.28em] text-[color:var(--color-gold)] transition-colors duration-300 hover:bg-[color:var(--color-gold)]/10 active:scale-[0.98] sm:w-[155px] sm:text-[11px] sm:tracking-[0.3em] lg:w-[175px]"
-              >
-                Bestill Time
-              </button>
-              <button
-                type="button"
-                onClick={scrollToServices}
-                className="w-[150px] whitespace-nowrap rounded-bl-none rounded-br-lg rounded-tl-lg rounded-tr-lg border border-white/35 px-4 py-3 text-center text-[11px] tracking-[0.28em] text-white/70 transition-colors duration-300 hover:border-white/70 hover:text-white active:scale-[0.98] sm:w-[155px] sm:text-[11px] sm:tracking-[0.3em] lg:w-[175px]"
-              >
-                Tjenester
-              </button>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <button
-          type="button"
-          aria-label="Scroll til neste seksjon"
-          onClick={(event) => {
-            event.stopPropagation();
-            scrollToServices();
-          }}
-          className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 border-none bg-transparent text-2xl text-[color:var(--color-gold)]/80 transition-colors duration-300 hover:text-white active:scale-95 sm:block"
-        >
-          <span className="animate-float-y inline-block">↓</span>
-        </button>
+        <div className="flex flex-col justify-center gap-4 px-5 py-6 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
+          <h1 className="font-display text-[clamp(2.4rem,1.2rem+4.4vw,4.25rem)] leading-[1.06]">
+            Vipper formet etter øyet ditt
+          </h1>
+          <p className="max-w-md leading-relaxed text-mist min-[950px]:text-lg">
+            Vippeextensions, løft og farging hos Linh på Fyrstikkbakken i Oslo.
+            <span className="hidden min-[950px]:inline"> Nytt sett fra {lowestNewSetPrice}.</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <BookingLink className="btn-primary hidden min-[950px]:inline-flex">
+              Se ledige timer
+            </BookingLink>
+            <a
+              href={business.timmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 flex-wrap items-center gap-2"
+            >
+              <Stars />
+              <span>
+                <strong>{rating.score}</strong> fra {rating.count} omtaler på Timma
+              </span>
+            </a>
+          </div>
+        </div>
       </section>
 
-      <TjenesterSection />
-      <GalleriSection />
-      <ReviewsSection />
-    </main>
+      <section className="bg-powder text-ink">
+        <div className="mx-auto max-w-3xl px-5 py-14">
+          <h2 className="heading mb-6">Hva vil du gjøre?</h2>
+          <ServiceList />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 py-14">
+        <h2 className="heading mb-6">Fra stolen hos Linh</h2>
+        <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+          <img
+            src="/img/instagram/2.jpg"
+            alt="Vippearbeid av Linh"
+            width={1300}
+            height={1426}
+            loading="lazy"
+            className="col-span-2 h-60 w-full object-cover md:row-span-2 md:h-full"
+          />
+          {["/img/instagram/4.jpg", "/img/lashes-by-linh-1.jpg"].map((src) => (
+            <img
+              key={src}
+              src={src}
+              alt="Vippearbeid av Linh"
+              width={1300}
+              height={1300}
+              loading="lazy"
+              className="h-44 w-full object-cover md:h-60"
+            />
+          ))}
+          <img
+            src="/img/instagram/6.jpg"
+            alt="Vippearbeid av Linh"
+            width={1300}
+            height={805}
+            loading="lazy"
+            className="hidden h-60 w-full object-cover md:col-span-2 md:block"
+          />
+        </div>
+        <Link to="/galleri" className="text-link mt-3">
+          Se alle bildene
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-14">
+        <h2 className="heading mb-6">
+          {rating.score} av {rating.count} omtaler
+        </h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {featuredReviews.map((review) => (
+            <Quote key={review.name} review={review} />
+          ))}
+        </div>
+        <details className="mt-6">
+          <summary className="text-link">Vis flere omtaler</summary>
+          <div className="grid gap-6 pt-4 md:grid-cols-3">
+            {moreReviews.map((review) => (
+              <Quote key={review.text} review={review} />
+            ))}
+          </div>
+        </details>
+        <a href={business.timmaUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+          Les alle på Timma
+        </a>
+      </section>
+    </>
   );
 }

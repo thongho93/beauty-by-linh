@@ -5,7 +5,7 @@ Lashes studio website built with React + Vite + TypeScript.
 ## What is included
 
 - Multi-page SPA experience with React Router (`/`, `/tjenester`, `/priser`, `/galleri`, `/vippeextensions`)
-- Booking modal (Timma iframe)
+- Booking buttons that link straight to the Timma service list
 - Stripe Payment Link support on the pricing page (optional)
 - Supabase contact capture from footer form (optional)
 - Deployment-ready SPA rewrites for Vercel (`vercel.json`)

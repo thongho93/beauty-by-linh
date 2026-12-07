@@ -1,64 +1,28 @@
-import { useEffect, type ReactNode } from "react";
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-  useLocation,
-  type RouteProps,
-} from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Layout from "@/components/layout/Layout";
+import Galleri from "@/pages/Galleri";
 import HomePage from "@/pages/HomePage";
 import Priser from "@/pages/Priser";
 import Tjenester from "@/pages/Tjenester";
-import Galleri from "@/pages/Galleri";
 import VippeextensionsPage from "@/pages/VippeextensionsPage";
-import Footer from "@/components/layout/Footer";
-
-const pageRoutes: RouteProps[] = [
-  { path: "/", element: <HomePage /> },
-  { path: "/tjenester", element: <Tjenester /> },
-  { path: "/priser", element: <Priser /> },
-  { path: "/galleri", element: <Galleri /> },
-  { path: "/vippeextensions", element: <VippeextensionsPage /> },
-];
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
 
-    const id = hash.replace("#", "");
-
-    const attemptScroll = (remainingTries: number) => {
-      const target = document.getElementById(id);
-
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-
-      if (remainingTries > 0) {
-        window.setTimeout(() => attemptScroll(remainingTries - 1), 100);
-      }
-    };
-
-    attemptScroll(10);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById(hash.slice(1))
+      ?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
   }, [pathname, hash]);
 
   return null;
-}
-
-function PageWithFooter({ children }: { children: ReactNode }) {
-  return (
-    <>
-      {children}
-      <Footer />
-    </>
-  );
 }
 
 export default function App() {
@@ -66,14 +30,14 @@ export default function App() {
     <BrowserRouter>
       <ScrollToHash />
       <Routes>
-        {pageRoutes.map((pageRoute) => (
-          <Route
-            key={pageRoute.path}
-            path={pageRoute.path}
-            element={<PageWithFooter>{pageRoute.element}</PageWithFooter>}
-          />
-        ))}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/tjenester" element={<Tjenester />} />
+          <Route path="/priser" element={<Priser />} />
+          <Route path="/galleri" element={<Galleri />} />
+          <Route path="/vippeextensions" element={<VippeextensionsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
