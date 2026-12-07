@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Photo from "@/components/ui/Photo";
 import { services } from "@/data/siteContent";
 
 export default function ServiceList({ detailed = false }: { detailed?: boolean }) {
@@ -7,11 +8,10 @@ export default function ServiceList({ detailed = false }: { detailed?: boolean }
       {services.map((service) => (
         <li key={service.title} className="border-t border-powder-line">
           <Link to={service.href} className="group flex items-center gap-4 py-4 sm:gap-8 sm:py-6">
-            <img
-              src={service.img}
+            <Photo
+              photo={service.photo}
+              sizes="144px"
               alt=""
-              width={144}
-              height={144}
               loading="lazy"
               className="h-22 w-22 shrink-0 rounded-full object-cover sm:h-36 sm:w-36"
               style={{ objectPosition: service.imgPosition }}

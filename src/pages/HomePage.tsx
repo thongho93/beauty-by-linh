@@ -1,15 +1,18 @@
 import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
+import Photo from "@/components/ui/Photo";
 import ServiceList from "@/components/ui/ServiceList";
 import {
-  business,
   featuredReviews,
   lowestNewSetPrice,
   moreReviews,
+  photos,
   rating,
   type Review,
 } from "@/data/siteContent";
+import { pages } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useReviewsUrl } from "@/hooks/useReviewsUrl";
 
 function Stars() {
   return (
@@ -37,30 +40,25 @@ function Quote({ review }: { review: Review }) {
 }
 
 export default function HomePage() {
-  usePageMeta(
-    "Lashes by Linh | Vippeextensions i Oslo",
-    "Vippeextensions, vippeløft og farging hos Linh på Fyrstikkbakken 14C i Oslo. Se priser og bestill time.",
-  );
+  const reviewsUrl = useReviewsUrl();
+  usePageMeta(pages.home);
 
   return (
     <>
       <section className="mx-auto flex max-w-7xl flex-col min-[950px]:flex-row min-[950px]:gap-12 min-[950px]:px-12 min-[950px]:py-8">
         <div className="min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
-          <img
-            src="/img/instagram/1.jpg"
-            alt="Nærbilde av øye med vippeextensions satt av Linh"
-            width={1300}
-            height={1380}
+          <Photo
+            photo={photos.brownWinged}
+            sizes="(min-width: 950px) 58vw, 100vw"
             fetchPriority="high"
             className="h-[44svh] w-full object-cover object-[50%_55%] min-[950px]:col-span-2 min-[950px]:h-[min(48vh,420px)]"
           />
-          {["/img/instagram/2.jpg", "/img/instagram/3.jpg"].map((src) => (
-            <img
-              key={src}
-              src={src}
-              alt="Vippearbeid av Linh"
-              width={1300}
-              height={1400}
+          {[photos.blueDense, photos.brownFull].map((photo) => (
+            <Photo
+              key={photo.src}
+              photo={photo}
+              sizes="(min-width: 950px) 29vw, 1px"
+              loading="lazy"
               className="hidden h-[min(24vh,210px)] w-full object-cover min-[950px]:block"
             />
           ))}
@@ -71,7 +69,7 @@ export default function HomePage() {
             Vipper formet etter øyet ditt
           </h1>
           <p className="max-w-md leading-relaxed text-mist min-[950px]:text-lg">
-            Vippeextensions, løft og farging hos Linh på Fyrstikkbakken i Oslo.
+            Vippeextensions, vippeløft og farging hos Linh på Bryn i Oslo.
             <span className="hidden min-[950px]:inline"> Nytt sett fra {lowestNewSetPrice}.</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -79,7 +77,7 @@ export default function HomePage() {
               Se ledige timer
             </BookingLink>
             <a
-              href={business.timmaUrl}
+              href={reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-11 flex-wrap items-center gap-2"
@@ -103,30 +101,24 @@ export default function HomePage() {
       <section className="mx-auto max-w-5xl px-5 py-14">
         <h2 className="heading mb-6">Fra stolen hos Linh</h2>
         <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
-          <img
-            src="/img/instagram/2.jpg"
-            alt="Vippearbeid av Linh"
-            width={1300}
-            height={1426}
+          <Photo
+            photo={photos.blueDense}
+            sizes="(min-width: 768px) 500px, 100vw"
             loading="lazy"
             className="col-span-2 h-60 w-full object-cover md:row-span-2 md:h-full"
           />
-          {["/img/instagram/4.jpg", "/img/lashes-by-linh-1.jpg"].map((src) => (
-            <img
-              key={src}
-              src={src}
-              alt="Vippearbeid av Linh"
-              width={1300}
-              height={1300}
+          {[photos.brownAiry, photos.blueLong].map((photo) => (
+            <Photo
+              key={photo.src}
+              photo={photo}
+              sizes="(min-width: 768px) 250px, 50vw"
               loading="lazy"
               className="h-44 w-full object-cover md:h-60"
             />
           ))}
-          <img
-            src="/img/instagram/6.jpg"
-            alt="Vippearbeid av Linh"
-            width={1300}
-            height={805}
+          <Photo
+            photo={photos.naturalDark}
+            sizes="(min-width: 768px) 500px, 1px"
             loading="lazy"
             className="hidden h-60 w-full object-cover md:col-span-2 md:block"
           />
@@ -153,7 +145,7 @@ export default function HomePage() {
             ))}
           </div>
         </details>
-        <a href={business.timmaUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+        <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
           Les alle på Timma
         </a>
       </section>
