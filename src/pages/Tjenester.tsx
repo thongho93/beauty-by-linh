@@ -1,18 +1,19 @@
 import { Link } from "react-router-dom";
 import ServiceList from "@/components/ui/ServiceList";
-import { pages } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useI18n } from "@/i18n";
 
 export default function Tjenester() {
-  usePageMeta(pages.tjenester);
+  const { t, path } = useI18n();
+  usePageMeta("tjenester");
 
   return (
     <section className="bg-powder text-ink">
       <div className="mx-auto max-w-3xl px-5 py-12">
-        <h1 className="heading mb-6">Behandlinger</h1>
+        <h1 className="heading mb-6">{t.services.heading}</h1>
         <ServiceList detailed />
-        <Link to="/priser" className="text-link mt-4">
-          Se alle priser
+        <Link to={path("priser")} className="text-link mt-4">
+          {t.services.allPrices}
         </Link>
       </div>
     </section>

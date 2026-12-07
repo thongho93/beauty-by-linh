@@ -2,32 +2,33 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from
 import BookingLink from "@/components/booking/BookingLink";
 import Clip from "@/components/ui/Clip";
 import Photo from "@/components/ui/Photo";
-import { pages } from "@/data/seo";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 import { business } from "@/data/siteContent";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useI18n } from "@/i18n";
 
 const filters = [
-  { key: "alle", label: "Alle", shows: () => true },
-  { key: "extensions", label: "Vippeextensions", shows: (item: GalleryItem) => !item.loft },
-  { key: "loft", label: "Vippeløft", shows: (item: GalleryItem) => Boolean(item.loft) },
-];
+  { key: "alle", shows: () => true },
+  { key: "extensions", shows: (item: GalleryItem) => !item.loft },
+  { key: "loft", shows: (item: GalleryItem) => Boolean(item.loft) },
+] as const;
 
 /**
  * Studioet: ett bilde stort om gangen, og alle de andre som små utsnitt ved siden av
  * (laptop) eller under (mobil og nettbrett).
  */
 export default function Galleri() {
-  const [filter, setFilter] = useState(filters[0]);
+  const { t } = useI18n();
+  const [filter, setFilter] = useState<(typeof filters)[number]>(filters[0]);
   const [index, setIndex] = useState(0);
   const items = galleryItems.filter(filter.shows);
   const current = items[index];
-  const treatment = current.loft ? "Vippeløft" : "Vippeextensions";
+  const treatment = current.loft ? t.gallery.filters.loft : t.gallery.filters.extensions;
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const strip = useRef<HTMLUListElement>(null);
 
-  usePageMeta(pages.galleri);
+  usePageMeta("galleri");
 
   const step = (delta: number) => {
     const next = (index + delta + items.length) % items.length;
@@ -79,8 +80,8 @@ export default function Galleri() {
     >
       <div className="min-[950px]:col-start-2 min-[950px]:row-start-1">
         <h1 className="heading text-[1.75rem] min-[950px]:text-[3.25rem]">
-          Resultater <br className="hidden min-[950px]:inline" />
-          hos Linh
+          {t.gallery.heading[0]} <br className="hidden min-[950px]:inline" />
+          {t.gallery.heading[1]}
         </h1>
         <div className="mt-1 flex gap-6 min-[950px]:mt-3">
           {filters.map((option) => (
@@ -95,7 +96,7 @@ export default function Galleri() {
               className="group min-h-11 text-sm text-mist hover:text-ivory aria-pressed:text-ivory"
             >
               <span className="border-b border-transparent pb-1.5 group-aria-pressed:border-rose">
-                {option.label}
+                {t.gallery.filters[option.key]}
               </span>
             </button>
           ))}
@@ -142,13 +143,17 @@ export default function Galleri() {
           aria-live="polite"
           className="flex items-baseline justify-between gap-4 min-[950px]:block"
         >
-          <p className="font-display text-2xl min-[950px]:text-[1.75rem]">{current.eyes}</p>
-          <p className="text-sm text-mist">{current.video ? `${treatment}, video` : treatment}</p>
+          <p className="font-display text-2xl min-[950px]:text-[1.75rem]">
+            {t.gallery.eyes[current.eyes]}
+          </p>
+          <p className="text-sm text-mist">
+            {current.video ? t.gallery.video(treatment) : treatment}
+          </p>
         </div>
 
         <ul
           ref={strip}
-          aria-label="Velg bilde"
+          aria-label={t.gallery.choose}
           className="relative -mx-5 mt-2 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] min-[950px]:mx-0 min-[950px]:mt-5 min-[950px]:grid min-[950px]:grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] min-[950px]:overflow-visible min-[950px]:p-0"
         >
           {items.map((item, i) => (
@@ -157,7 +162,7 @@ export default function Galleri() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? "true" : undefined}
-                aria-label={item.alt}
+                aria-label={t.alt[item.altKey]}
                 className="relative block w-16 border border-transparent p-0.5 opacity-75 transition-[opacity,border-color] hover:opacity-100 focus-visible:opacity-100 aria-current:border-rose aria-current:opacity-100 min-[950px]:w-full"
               >
                 <img
@@ -183,7 +188,7 @@ export default function Galleri() {
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 min-[950px]:mt-6">
           {/* Mobil og nettbrett har allerede bestillingslinjen nederst. */}
           <BookingLink className="btn-primary hidden min-[950px]:inline-flex">
-            Se ledige timer
+            {t.common.book}
           </BookingLink>
           <a
             href={business.instagramUrl}
@@ -191,7 +196,7 @@ export default function Galleri() {
             rel="noopener noreferrer"
             className="text-link"
           >
-            Se mer på Instagram
+            {t.common.instagram}
           </a>
         </div>
       </div>

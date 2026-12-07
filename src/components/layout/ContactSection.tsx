@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { business, directions } from "@/data/siteContent";
+import { business } from "@/data/siteContent";
+import { useI18n } from "@/i18n";
+import type { Dictionary } from "@/i18n/nb";
 import {
   isContactDatabaseConfigured,
   saveContactMessage,
@@ -10,15 +12,21 @@ import { sendToNetlify } from "@/lib/netlifyForms";
 const fieldClass =
   "w-full rounded-lg border border-ink-soft bg-powder-raised px-3 py-3 text-base text-ink";
 
-function openMailClient({ name, email, message }: ContactMessageInput) {
-  const subject = encodeURIComponent(`Henvendelse fra ${name}`);
-  const body = encodeURIComponent(`Fra: ${name}\nE-post: ${email}\n\n${message}`);
+function openMailClient(
+  { name, email, message }: ContactMessageInput,
+  text: Dictionary["contact"],
+) {
+  const subject = encodeURIComponent(text.mailSubject(name));
+  const body = encodeURIComponent(text.mailBody(name, email, message));
   window.location.href = `mailto:${business.email}?subject=${subject}&body=${body}`;
 }
 
 function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState("");
+  // Hva som skjedde, ikke selve teksten, så meldingen følger med når man bytter språk.
+  const [feedback, setFeedback] = useState<"missing" | "sent" | "failed" | null>(null);
+  const { t } = useI18n();
+  const text = t.contact;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -28,12 +36,12 @@ function ContactForm() {
     const payload = { name: read("name"), email: read("email"), message: read("message") };
 
     if (!payload.name || !payload.email || !payload.message) {
-      setFeedback("Fyll ut navn, e-post og melding.");
+      setFeedback("missing");
       return;
     }
 
     setIsSubmitting(true);
-    setFeedback("");
+    setFeedback(null);
     try {
       if (isContactDatabaseConfigured()) {
         await saveContactMessage(payload);
@@ -41,12 +49,10 @@ function ContactForm() {
         await sendToNetlify(payload, read("bot-field"));
       }
       form.reset();
-      setFeedback("Takk! Meldingen er sendt.");
+      setFeedback("sent");
     } catch {
-      openMailClient(payload);
-      setFeedback(
-        `Meldingen ble ikke sendt fra nettsiden. Vi prøver å åpne e-postprogrammet ditt. Skjer det ingenting, send SMS til ${business.phone}.`,
-      );
+      openMailClient(payload, text);
+      setFeedback("failed");
     } finally {
       setIsSubmitting(false);
     }
@@ -59,15 +65,15 @@ function ContactForm() {
         <input name="bot-field" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="flex flex-col gap-1">
-        Navn
+        {text.name}
         <input name="name" type="text" autoComplete="name" required className={fieldClass} />
       </label>
       <label className="flex flex-col gap-1">
-        E-post
+        {text.email}
         <input name="email" type="email" autoComplete="email" required className={fieldClass} />
       </label>
       <label className="flex flex-col gap-1">
-        Melding
+        {text.message}
         <textarea name="message" rows={4} required className={fieldClass} />
       </label>
       <button
@@ -75,10 +81,10 @@ function ContactForm() {
         disabled={isSubmitting}
         className="min-h-12 self-start rounded-full bg-ink px-8 font-semibold text-ivory disabled:opacity-60"
       >
-        {isSubmitting ? "Sender…" : "Send melding"}
+        {isSubmitting ? text.sending : text.send}
       </button>
       <p aria-live="polite" className="text-ink-soft">
-        {feedback}
+        {feedback === "failed" ? text.failed(business.phone) : feedback ? text[feedback] : ""}
       </p>
     </form>
   );
@@ -90,7 +96,7 @@ function ContactForm() {
  */
 function MessagePanel() {
   const [open, setOpen] = useState(false);
-  const title = "Send en melding";
+  const title = useI18n().t.contact.formTitle;
 
   return (
     <div className="border-y border-powder-line py-2">
@@ -121,25 +127,27 @@ export default function ContactSection({
   heading?: "h1" | "h2";
   className?: string;
 }) {
+  const text = useI18n().t.contact;
+
   return (
     <section id="kontakt" className={`scroll-mt-16 bg-powder text-ink ${className}`}>
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 lg:px-12">
         <div>
-          <Heading className="heading">Her finner du meg</Heading>
+          <Heading className="heading">{text.heading}</Heading>
           <address className="mt-4 text-lg not-italic leading-relaxed">
             {business.street}
             <br />
             {business.city}
           </address>
           <ul className="mt-3 leading-relaxed text-ink-soft">
-            {directions.map((direction) => (
+            {text.directions.map((direction) => (
               <li key={direction}>{direction}</li>
             ))}
           </ul>
           <div className="mt-5 grid max-w-sm grid-cols-2 gap-2">
             {[
-              { label: "Veibeskrivelse", href: business.mapUrl, external: true },
-              { label: "Send SMS", href: `sms:${business.phoneHref}` },
+              { label: text.route, href: business.mapUrl, external: true },
+              { label: text.sms, href: `sms:${business.phoneHref}` },
             ].map((link) => (
               <a
                 key={link.label}
@@ -155,7 +163,7 @@ export default function ContactSection({
           <ul className="mt-4 flex flex-col">
             <li>
               <a href={`tel:${business.phoneHref}`} className="text-link">
-                Ring {business.phone}
+                {text.call(business.phone)}
               </a>
             </li>
             <li>

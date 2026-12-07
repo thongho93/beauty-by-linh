@@ -1,20 +1,21 @@
 import { Link } from "react-router-dom";
-import { notFoundPage } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useI18n } from "@/i18n";
 
 export default function NotFound() {
-  usePageMeta(notFoundPage);
+  const { t, path } = useI18n();
+  usePageMeta(null);
 
   return (
     <section className="mx-auto flex min-h-[60svh] max-w-3xl flex-col justify-center gap-4 px-5 py-14">
-      <h1 className="heading">Siden finnes ikke</h1>
-      <p className="text-mist">Adressen kan være skrevet feil, eller siden er flyttet.</p>
+      <h1 className="heading">{t.notFound.heading}</h1>
+      <p className="text-mist">{t.notFound.text}</p>
       <div className="flex flex-wrap gap-x-6">
-        <Link to="/" className="text-link">
-          Til forsiden
+        <Link to={path("home")} className="text-link">
+          {t.notFound.home}
         </Link>
-        <Link to="/priser" className="text-link">
-          Se prisene
+        <Link to={path("priser")} className="text-link">
+          {t.notFound.prices}
         </Link>
       </div>
     </section>

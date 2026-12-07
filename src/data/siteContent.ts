@@ -1,6 +1,10 @@
+// Det som er likt på alle språk: priser, lenker, adresser og bilder. All tekst ligger i src/i18n.
+import type { AltKey } from "@/i18n/nb";
+import type { PageKey } from "@/i18n/routes";
+
 // Prisene er hentet fra Timma (bestill.timma.no/lashesbylinh) 7. desember 2026.
 // Timma er der kundene bestiller, så endringer der må også gjøres her.
-const price = {
+export const price = {
   classicNew: "799 kr",
   classicPlusNew: "899 kr",
   volumeNew: "999 kr",
@@ -20,37 +24,80 @@ const price = {
   removal: "199 kr",
 };
 
+export type ServiceId = keyof typeof price;
+
+/** Språkene Timmas bestillingsside finnes på. */
+export type TimmaLanguage = "nb" | "en";
+
 const timmaPage = "https://bestill.timma.no/lashesbylinh";
+const giftCardPage = "https://bestill.timma.no/giftcard/lashesbylinh";
+
+export const timma: Record<TimmaLanguage, { serviceList: string; giftCard: string }> = {
+  nb: { serviceList: `${timmaPage}#vipper`, giftCard: giftCardPage },
+  en: {
+    serviceList: `${timmaPage}?lang=en#lashes%2Feyebrows`,
+    giftCard: `${giftCardPage}?lang=en`,
+  },
+};
+
+// Navnene må være skrevet som hos Timma på det språket. En liste betyr «navnet, fulgt av».
+const timmaNames: Record<ServiceId, Record<TimmaLanguage, string | [string, string]>> = {
+  classicNew: {
+    nb: "Vippe extensions, nytt sett (klassisk)",
+    en: "Lash Extensions (Classical)",
+  },
+  classicPlusNew: {
+    nb: "Vippe extensions, nytt sett klassisk pluss",
+    en: "Eyelash extensions, new Classic Plus set",
+  },
+  volumeNew: {
+    nb: "Vippe extensions, nytt sett Volum 2D-8D",
+    en: "Vippe extensions, nytt sett Volum",
+  },
+  mixNew: { nb: "Vippe extensions, nytt sett mix - wispy", en: "Lash Extensions (mix, wispy)" },
+  megaNew: { nb: "Vippe extensions, Nytt sett Mega Volum", en: "Nytt sett Mega Volume" },
+  brownAddOn: {
+    nb: "Vipper Extensions nytt sett klassisk/volum/mix med brune vipper",
+    en: "Choose brown laáhes (add-on service)",
+  },
+  classicRefill: {
+    nb: "Vippe extensions påfyll (klassisk) under 3uker",
+    en: "Infill (Classical)",
+  },
+  classicPlusRefill: {
+    nb: "Vippe extensions påfyll klassisk pluss",
+    en: "Eyelash extensions, refill Classic Plus set",
+  },
+  volumeRefill: {
+    nb: "Vippe extensions påfyll volum under 3uker",
+    en: "Lash extensions refill volume",
+  },
+  mixRefill: {
+    nb: "Vippe extensions påfyll wispy eller mix under 3uker",
+    en: "Infill (whispy or Mix)",
+  },
+  megaRefill: { nb: "Vippe extensions påfyll, Mega Volum", en: "Refill Mega Volume" },
+  quickClassic: { nb: "Rask påfyll under 2uker (klassisk)", en: "Quick Infill (Classical)" },
+  quickVolume: { nb: "Rask påfyll under 2uker (volum, mix, wispy)", en: "Quick Infill (Volume)" },
+  lift: { nb: "Vippeløft", en: "Permanent lift of lashes" },
+  liftTint: {
+    nb: "Permanent vippeløft og farging av vipper",
+    en: "Permanent lift & colouring of lashes",
+  },
+  // Navnet står også inne i løft-tjenesten over, så varigheten skiller dem.
+  tint: { nb: ["Farging av vipper", "~30 min"], en: "Lash Tint" },
+  removal: { nb: "Fjerning av vippe extensions", en: "Removal of Lash Extensions" },
+};
 
 // Tekstlenke: nettleseren ruller til og markerer navnet i Timma-listen.
-// Navnene må være skrevet som hos Timma. Finnes ikke navnet, vises toppen av listen.
-// Ikke legg til #vipper her, da overstyrer Timma rullingen.
-function timmaService(name: string, followedBy?: string) {
+// Finnes ikke navnet, vises toppen av listen. Ikke legg til #vipper her, da overstyrer Timma rullingen.
+export function timmaService(id: ServiceId, language: TimmaLanguage) {
   const encode = (text: string) => encodeURIComponent(text).replace(/-/g, "%2D");
+  const [name, followedBy] = [timmaNames[id][language]].flat();
   const suffix = followedBy ? `,-${encode(followedBy)}` : "";
-  return `${timmaPage}#:~:text=${encode(name)}${suffix}`;
+  const query = language === "en" ? "?lang=en" : "";
+  return `${timmaPage}${query}#:~:text=${encode(name)}${suffix}`;
 }
-
-const link = {
-  classicNew: timmaService("Vippe extensions, nytt sett (klassisk)"),
-  classicPlusNew: timmaService("Vippe extensions, nytt sett klassisk pluss"),
-  volumeNew: timmaService("Vippe extensions, nytt sett Volum 2D-8D"),
-  mixNew: timmaService("Vippe extensions, nytt sett mix - wispy"),
-  megaNew: timmaService("Vippe extensions, Nytt sett Mega Volum"),
-  brownAddOn: timmaService("Vipper Extensions nytt sett klassisk/volum/mix med brune vipper"),
-  classicRefill: timmaService("Vippe extensions påfyll (klassisk) under 3uker"),
-  classicPlusRefill: timmaService("Vippe extensions påfyll klassisk pluss"),
-  volumeRefill: timmaService("Vippe extensions påfyll volum under 3uker"),
-  mixRefill: timmaService("Vippe extensions påfyll wispy eller mix under 3uker"),
-  megaRefill: timmaService("Vippe extensions påfyll, Mega Volum"),
-  quickClassic: timmaService("Rask påfyll under 2uker (klassisk)"),
-  quickVolume: timmaService("Rask påfyll under 2uker (volum, mix, wispy)"),
-  lift: timmaService("Vippeløft"),
-  liftTint: timmaService("Permanent vippeløft og farging av vipper"),
-  // Navnet står også inne i løft-tjenesten over, så varigheten skiller dem.
-  tint: timmaService("Farging av vipper", "~30 min"),
-  removal: timmaService("Fjerning av vippe extensions"),
-};
 
 export const business = {
   name: "Lashes by Linh",
@@ -73,455 +120,140 @@ export const business = {
     // språk, og tallet er antallet Timma viser i listen, ikke det totale.
     wide: "https://timma.no/salong/lashes-by-linh#:~:text=Omtaler%20(100)&text=Reviews%20(100)",
   },
-  serviceListUrl: `${timmaPage}#vipper`,
 };
 
-/** Beløp, levering og gyldighet slik Timmas gavekortbutikk oppgir det. */
-export const giftCard = {
-  url: "https://bestill.timma.no/giftcard/lashesbylinh",
-  text: "Velg beløpet selv. Gavekortet kommer som PDF på e-post og gjelder i 12 måneder.",
-};
+/** Det bestillingslinjen nederst viser, etter hva man ser på. Uten service går den til hele listen. */
+export const barOffers: Record<"nytt" | "pafyll" | "loft", { price: string; service?: ServiceId }> =
+  {
+    nytt: { price: price.classicNew },
+    pafyll: { price: price.quickClassic },
+    loft: { price: price.lift, service: "lift" },
+  };
 
-/** Det bestillingslinjen nederst viser, etter hva man ser på. */
-export const barOffers = {
-  nytt: { label: "Nytt sett", price: price.classicNew, href: business.serviceListUrl },
-  pafyll: { label: "Påfyll", price: price.quickClassic, href: business.serviceListUrl },
-  loft: { label: "Vippeløft", price: price.lift, href: link.lift },
-};
-
-export const rating = { score: "5,0", count: 329 };
+export const ratingCount = 329;
 
 export const lowestNewSetPrice = price.classicNew;
 export const lowestLiftPrice = price.lift;
 export const highestPrice = price.megaNew;
 export const lowestPrice = price.tint;
 
-/** Gangtid og linjer hentet fra Entur 7. desember 2026. */
-export const directions = [
-  "T-bane: Hellerud (linje 2 og 3), ca. 6 minutter å gå",
-  "Buss: 66 og 76 til Klosterheim, ca. 8 minutter å gå",
-  "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
-];
-
 /** Bilder finnes som <src>.webp (`width` piksler bred) og <src>-640.webp. */
-export type PhotoInfo = { src: string; width: number; height: number; alt: string };
+export type PhotoInfo = { src: string; width: number; height: number; altKey: AltKey };
 
 export const photos = {
-  brownWinged: {
-    src: "/img/instagram/1",
-    width: 1300,
-    height: 1380,
-    alt: "Brunt øye med vippeextensions som er lengst ytterst, satt av Linh",
-  },
-  blueDense: {
-    src: "/img/instagram/2",
-    width: 1300,
-    height: 1426,
-    alt: "Blått øye med tette, buede vippeextensions",
-  },
-  brownFull: {
-    src: "/img/instagram/3",
-    width: 1300,
-    height: 1372,
-    alt: "Brunt øye med lange, fyldige vippeextensions",
-  },
-  brownAiry: {
-    src: "/img/instagram/4",
-    width: 1300,
-    height: 1555,
-    alt: "Brunt øye med lange, luftige vippeextensions",
-  },
-  naturalCurl: {
-    src: "/img/instagram/5",
-    width: 1300,
-    height: 726,
-    alt: "Brune øyne med naturlige vipper bøyd oppover",
-  },
-  naturalDark: {
-    src: "/img/instagram/6",
-    width: 1300,
-    height: 805,
-    alt: "Lysebrune øyne med mørke, bøyde vipper",
-  },
-  blueLong: {
-    src: "/img/lashes-by-linh-1",
-    width: 1300,
-    height: 1300,
-    alt: "Blått øye med lange vippeextensions",
-  },
+  brownWinged: { src: "/img/instagram/1", width: 1300, height: 1380, altKey: "brownWinged" },
+  blueDense: { src: "/img/instagram/2", width: 1300, height: 1426, altKey: "blueDense" },
+  brownFull: { src: "/img/instagram/3", width: 1300, height: 1372, altKey: "brownFull" },
+  brownAiry: { src: "/img/instagram/4", width: 1300, height: 1555, altKey: "brownAiry" },
+  naturalCurl: { src: "/img/instagram/5", width: 1300, height: 726, altKey: "naturalCurl" },
+  naturalDark: { src: "/img/instagram/6", width: 1300, height: 805, altKey: "naturalDark" },
+  blueLong: { src: "/img/lashes-by-linh-1", width: 1300, height: 1300, altKey: "blueLong" },
 } satisfies Record<string, PhotoInfo>;
 
-export const refillPolicy =
-  "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.";
-
 export type PriceItem = {
-  name: string;
-  note: string;
-  price: string;
-  href: string;
+  id: ServiceId;
   /** Omtrentlig varighet slik Timma oppgir den. */
-  duration: string;
+  minutes: number;
 };
 
 export type PriceCategory = {
-  id: string;
   key: "nytt" | "pafyll" | "loft";
-  title: string;
-  intro: string;
   items: PriceItem[];
 };
 
 export const priceCategories: PriceCategory[] = [
   {
-    id: "vipperextensions-nytt-sett",
     key: "nytt",
-    title: "Nytt sett",
-    intro: "Første gang, eller etter at gamle vipper er fjernet.",
     items: [
-      {
-        name: "Klassisk",
-        note: "Naturlig",
-        price: price.classicNew,
-        href: link.classicNew,
-        duration: "1 t 15 min",
-      },
-      {
-        name: "Klassisk pluss",
-        note: "Litt fyldigere",
-        price: price.classicPlusNew,
-        href: link.classicPlusNew,
-        duration: "1 t 30 min",
-      },
-      {
-        name: "Volum 2D–8D",
-        note: "Fyldig og myk",
-        price: price.volumeNew,
-        href: link.volumeNew,
-        duration: "1 t 30 min",
-      },
-      {
-        name: "Mix / wispy",
-        note: "Luftig med spisser",
-        price: price.mixNew,
-        href: link.mixNew,
-        duration: "1 t 30 min",
-      },
-      {
-        name: "Mega volum",
-        note: "Mest fylde",
-        price: price.megaNew,
-        href: link.megaNew,
-        duration: "2 t",
-      },
-      {
-        name: "Brune vipper",
-        note: "Tillegg til nytt sett",
-        price: price.brownAddOn,
-        href: link.brownAddOn,
-        duration: "5 min",
-      },
+      { id: "classicNew", minutes: 75 },
+      { id: "classicPlusNew", minutes: 90 },
+      { id: "volumeNew", minutes: 90 },
+      { id: "mixNew", minutes: 90 },
+      { id: "megaNew", minutes: 120 },
+      { id: "brownAddOn", minutes: 5 },
     ],
   },
   {
-    id: "pafyll-og-vedlikehold",
     key: "pafyll",
-    title: "Påfyll",
-    intro: "Kom tilbake innen 2–3 uker for å holde settet fyldig.",
     items: [
-      {
-        name: "Klassisk",
-        note: "Under 3 uker",
-        price: price.classicRefill,
-        href: link.classicRefill,
-        duration: "1 t 15 min",
-      },
-      {
-        name: "Klassisk pluss",
-        note: "Under 3 uker",
-        price: price.classicPlusRefill,
-        href: link.classicPlusRefill,
-        duration: "1 t 20 min",
-      },
-      {
-        name: "Volum",
-        note: "Under 3 uker",
-        price: price.volumeRefill,
-        href: link.volumeRefill,
-        duration: "1 t 15 min",
-      },
-      {
-        name: "Mix / wispy",
-        note: "Under 3 uker",
-        price: price.mixRefill,
-        href: link.mixRefill,
-        duration: "1 t 15 min",
-      },
-      {
-        name: "Mega volum",
-        note: "2–3 uker",
-        price: price.megaRefill,
-        href: link.megaRefill,
-        duration: "2 t",
-      },
-      {
-        name: "Rask påfyll klassisk",
-        note: "Under 2 uker",
-        price: price.quickClassic,
-        href: link.quickClassic,
-        duration: "45 min",
-      },
-      {
-        name: "Rask påfyll volum, mix",
-        note: "Under 2 uker",
-        price: price.quickVolume,
-        href: link.quickVolume,
-        duration: "1 t",
-      },
+      { id: "classicRefill", minutes: 75 },
+      { id: "classicPlusRefill", minutes: 80 },
+      { id: "volumeRefill", minutes: 75 },
+      { id: "mixRefill", minutes: 75 },
+      { id: "megaRefill", minutes: 120 },
+      { id: "quickClassic", minutes: 45 },
+      { id: "quickVolume", minutes: 60 },
     ],
   },
   {
-    id: "vippeloft-og-tillegg",
     key: "loft",
-    title: "Løft og farge",
-    intro: "For dine egne vipper. Løftet holder omtrent 4–8 uker.",
     items: [
-      {
-        name: "Vippeløft",
-        note: "Bøy uten farge",
-        price: price.lift,
-        href: link.lift,
-        duration: "1 t",
-      },
-      {
-        name: "Vippeløft med farging",
-        note: "Bøy og farge",
-        price: price.liftTint,
-        href: link.liftTint,
-        duration: "1 t",
-      },
-      {
-        name: "Farging av vipper",
-        note: "Bare farge",
-        price: price.tint,
-        href: link.tint,
-        duration: "30 min",
-      },
-      {
-        name: "Fjerning av extensions",
-        note: "Skånsom fjerning",
-        price: price.removal,
-        href: link.removal,
-        duration: "25 min",
-      },
+      { id: "lift", minutes: 60 },
+      { id: "liftTint", minutes: 60 },
+      { id: "tint", minutes: 30 },
+      { id: "removal", minutes: 25 },
     ],
   },
 ];
 
 export type LashStyle = {
-  key: string;
-  name: string;
-  description: string;
-  newPrice: string;
-  refillPrice: string;
-  /** Nytt sett i denne stilen hos Timma. */
-  href: string;
+  key: "klassisk" | "volum" | "mix" | "mega";
+  newId: ServiceId;
+  refillId: ServiceId;
   /** Antall extensions per egen vippe, gjentatt langs øyelokket. Brukes i tegningen. */
   fans: number[];
   strokeWidth: number;
 };
 
 export const lashStyles: LashStyle[] = [
-  {
-    key: "klassisk",
-    name: "Klassisk",
-    description:
-      "Én extension på hver av dine egne vipper. Gir lengde og definisjon uten å se pyntet ut.",
-    newPrice: price.classicNew,
-    href: link.classicNew,
-    refillPrice: price.classicRefill,
-    fans: [1],
-    strokeWidth: 3.2,
-  },
-  {
-    key: "volum",
-    name: "Volum",
-    description: "En tynn vifte på 2–8 extensions per vippe. Fyldigere, men fortsatt mykt.",
-    newPrice: price.volumeNew,
-    href: link.volumeNew,
-    refillPrice: price.volumeRefill,
-    fans: [5],
-    strokeWidth: 1.5,
-  },
-  {
-    key: "mix",
-    name: "Mix / wispy",
-    description:
-      "Vi veksler mellom enkle vipper og vifter. Gir et luftig uttrykk med tydelige spisser.",
-    newPrice: price.mixNew,
-    href: link.mixNew,
-    refillPrice: price.mixRefill,
-    fans: [1, 5],
-    strokeWidth: 1.9,
-  },
-  {
-    key: "mega",
-    name: "Mega volum",
-    description: "Opptil 20 ultratynne extensions per vippe. Det fyldigste uttrykket.",
-    newPrice: price.megaNew,
-    href: link.megaNew,
-    refillPrice: price.megaRefill,
-    fans: [12],
-    strokeWidth: 1,
-  },
+  { key: "klassisk", newId: "classicNew", refillId: "classicRefill", fans: [1], strokeWidth: 3.2 },
+  { key: "volum", newId: "volumeNew", refillId: "volumeRefill", fans: [5], strokeWidth: 1.5 },
+  { key: "mix", newId: "mixNew", refillId: "mixRefill", fans: [1, 5], strokeWidth: 1.9 },
+  { key: "mega", newId: "megaNew", refillId: "megaRefill", fans: [12], strokeWidth: 1 },
 ];
 
 export type ServiceItem = {
-  title: string;
-  summary: string;
-  description: string;
-  priceLabel: string;
+  key: "extensions" | "lift" | "tint";
+  price: string;
+  /** Vis «fra» foran prisen. */
+  from: boolean;
   /** Kvadratisk utsnitt med øyet midt i, siden det vises som en sirkel. */
   thumb: string;
-  href: string;
+  page: PageKey;
+  query?: string;
 };
 
 export const services: ServiceItem[] = [
   {
-    title: "Vippeextensions",
-    summary: "Fire stiler, fra naturlig til fyldig",
-    description:
-      "Fyldige vipper tilpasset øyet ditt, fra naturlig volumøkning til dramatisk effekt.",
-    priceLabel: `fra ${price.classicNew}`,
+    key: "extensions",
+    price: price.classicNew,
+    from: true,
     thumb: "/img/rund/extensions.webp",
-    href: "/vippeextensions",
+    page: "vippeextensions",
   },
+  { key: "lift", price: price.lift, from: true, thumb: "/img/rund/loft.webp", page: "vippeloft" },
   {
-    title: "Vippeløft",
-    summary: "Løfter dine egne vipper i 4–8 uker",
-    description:
-      "Løfter og krummer dine naturlige vipper for en åpen, frisk effekt uten extensions.",
-    priceLabel: `fra ${price.lift}`,
-    thumb: "/img/rund/loft.webp",
-    href: "/vippeloft",
-  },
-  {
-    title: "Farging av vipper",
-    summary: "Definert blikk uten maskara",
-    description: "Gir vippene dybde og farge, slik at du slipper maskara til hverdags.",
-    priceLabel: price.tint,
+    key: "tint",
+    price: price.tint,
+    from: false,
     thumb: "/img/rund/farge.webp",
-    href: "/priser?vis=loft",
+    page: "priser",
+    query: "?vis=loft",
   },
 ];
 
-export type Review = { name: string; service: string; text: string };
+/** Omtalene fra Timma. Selve teksten (og oversettelsen) ligger i src/i18n. */
+export const expectations = [
+  { id: "gentle", name: "Tina M" },
+  { id: "explained", name: "Jullia" },
+  { id: "lasting", name: "Tanja C" },
+] as const;
 
-/** Hva en ny kunde kan vente seg, hver med en omtale fra Timma som viser det. */
-export const expectations: (Review & { title: string })[] = [
-  {
-    title: "Skånsom behandling",
-    name: "Tina M",
-    service: "volum, nytt sett",
-    text: "Lin var så forsiktig og bevegde seg rolig at jeg ikke merket noe til napping i vippene.",
-  },
-  {
-    title: "Alt forklart på forhånd",
-    name: "Jullia",
-    service: "mega volum, nytt sett",
-    text: "Hun er veldig nøye og forklarer alt grundig på forhånd, noe som gjør at man føler seg trygg.",
-  },
-  {
-    title: "Vipper som varer",
-    name: "Tanja C",
-    service: "påfyll volum eller mix",
-    text: "… hun er super fleksibel med timene, utøver en kjempenøye jobb og vippene varer lenge!",
-  },
-];
-
-export const reviews: Review[] = [
-  {
-    name: "Veronica",
-    service: "volum påfyll",
-    text: "Har prøvd mange i Oslo, men ikke vært fornøyd. Heldigvis fant jeg Linh som var utrolig flink.",
-  },
-  {
-    name: "Katie H",
-    service: "klassisk, nytt sett",
-    text: "Har vært fast kunde her nesten et år og like fornøyd hver gang. Like serviceinnstilt og hyggelig prat.. ikke minst fine vipper når man går ut av døra.. Vi sees!",
-  },
-  {
-    name: "Anniken B",
-    service: "vippeløft og farging",
-    text: "Alltid 10/10. Vil ikke dra noe annet sted.",
-  },
-  {
-    name: "Tanja C",
-    service: "volum påfyll",
-    text: "Min faste vippeteknikker i ett år nå, utrolig nøye, rask, og kvalitets levering på vippene som varer lenge og ser nydelig ut fortsatt når det nærmer seg påfyll! Alltid superflink med å levere akkurat det jeg ønsker.",
-  },
-  {
-    name: "Tien T",
-    service: "klassisk, nytt sett",
-    text: "Mitt favoritt sted å dra til når jeg skal ta vipper. Lin er kjempe flink å klare og alltid å ordne vippene mine selv om de er kjempe svake og gi meg gode råd!",
-  },
-  {
-    name: "Hanne K",
-    service: "påfyll wispy/mix",
-    text: "Linh er en veldig behagelig og dyktig vippedesigner, jeg er alltid fornøyd når jeg har vært hos henne.",
-  },
-];
-
-export const treatmentSteps = [
-  {
-    title: "Konsultasjon",
-    text: "Vi kartlegger ønskene dine og vippenes tilstand, og anbefaler stil og lengde.",
-  },
-  {
-    title: "Forberedelse",
-    text: "Øynene renses, og de nedre vippene tapes forsiktig for å holde dem unna.",
-  },
-  {
-    title: "Påsetting",
-    text: "Extensions festes én og én på dine egne vipper med medisinsk godkjent lim.",
-  },
-  {
-    title: "Tørking og avslutning",
-    text: "Limet tørker, du ser resultatet og får tips til stell hjemme.",
-  },
-];
-
-export const faqs = [
-  {
-    q: "Hvor lenge varer vippeextensions?",
-    a: "Vanligvis 3–5 uker, avhengig av vippenes vekstsyklus og stell. Vi anbefaler påfyll hver 2.–3. uke.",
-  },
-  {
-    q: "Skader extensions mine egne vipper?",
-    a: "Nei. Utført med riktige produkter og riktig teknikk er vippeextensions trygge for dine egne vipper.",
-  },
-  {
-    q: "Kan jeg bruke maskara på extensions?",
-    a: "Vi anbefaler det ikke, fordi maskara kan bryte ned limet. Settet gir allerede en fylt effekt.",
-  },
-  { q: "Tar dere påfyll fra andre salonger?", a: refillPolicy },
-];
-
-/** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
-export const liftFaqs = [
-  {
-    q: "Hvor lenge holder et vippeløft?",
-    a: "Omtrent 4–8 uker.",
-  },
-  {
-    q: "Hvor lang tid tar behandlingen?",
-    a: "Sett av omtrent 1 time.",
-  },
-  {
-    q: "Kan jeg få farget vippene samtidig?",
-    a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
-  },
-  {
-    q: "Hva er forskjellen på vippeløft og vippeextensions?",
-    a: "Vippeløft bøyer dine egne vipper oppover. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger påfyll hver 2.–3. uke.",
-  },
-];
+export const reviews = [
+  { id: "veronica", name: "Veronica" },
+  { id: "katie", name: "Katie H" },
+  { id: "anniken", name: "Anniken B" },
+  { id: "tanja", name: "Tanja C" },
+  { id: "tien", name: "Tien T" },
+  { id: "hanne", name: "Hanne K" },
+] as const;

@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import { AppRoutes } from "@/app/App";
 
-export { notFoundPage, pages, renderHead, siteUrl } from "@/data/seo";
+export { allPages, alternates, canonicalUrl, renderHead, siteUrl } from "@/data/seo";
 
 export function render(path: string) {
   return renderToString(
