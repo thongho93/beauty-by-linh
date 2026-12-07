@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { business, refillPolicy } from "@/data/siteContent";
+import { business } from "@/data/siteContent";
 import {
   isContactDatabaseConfigured,
   saveContactMessage,
@@ -131,7 +131,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="mt-4 max-w-md leading-relaxed text-ink-soft">{refillPolicy}</p>
           </div>
 
           <div>
