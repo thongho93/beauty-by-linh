@@ -1,89 +1,200 @@
-import { useState } from "react";
-import CloseButton from "@/components/ui/CloseButton";
-import Modal from "@/components/ui/Modal";
-import { business, galleryPhotos } from "@/data/siteContent";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import BookingLink from "@/components/booking/BookingLink";
+import Clip from "@/components/ui/Clip";
+import Photo from "@/components/ui/Photo";
+import { pages } from "@/data/seo";
+import { galleryItems, type GalleryItem } from "@/data/gallery";
+import { business } from "@/data/siteContent";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-const alt = (index: number) => `Vippearbeid av Linh, bilde ${index + 1}`;
+const filters = [
+  { key: "alle", label: "Alle", shows: () => true },
+  { key: "extensions", label: "Vippeextensions", shows: (item: GalleryItem) => !item.loft },
+  { key: "loft", label: "Vippeløft", shows: (item: GalleryItem) => Boolean(item.loft) },
+];
 
+/**
+ * Studioet: ett bilde stort om gangen, og alle de andre som små utsnitt ved siden av
+ * (laptop) eller under (mobil og nettbrett).
+ */
 export default function Galleri() {
-  const [active, setActive] = useState<number | null>(null);
-  const step = (delta: number) =>
-    setActive((i) => (i === null ? i : (i + delta + galleryPhotos.length) % galleryPhotos.length));
+  const [filter, setFilter] = useState(filters[0]);
+  const [index, setIndex] = useState(0);
+  const items = galleryItems.filter(filter.shows);
+  const current = items[index];
+  const treatment = current.loft ? "Vippeløft" : "Vippeextensions";
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const strip = useRef<HTMLUListElement>(null);
 
-  usePageMeta(
-    "Galleri | Lashes by Linh",
-    "Bilder av vippeextensions og vippeløft utført av Linh i Oslo.",
-  );
+  usePageMeta(pages.galleri);
+
+  const step = (delta: number) => {
+    const next = (index + delta + items.length) % items.length;
+    setIndex(next);
+    return next;
+  };
+
+  // Holder den valgte miniatyren midt i raden på mobil. På laptop er det ingenting å rulle.
+  useEffect(() => {
+    const list = strip.current;
+    const thumb = list?.children[index] as HTMLElement | undefined;
+    if (!list || !thumb) return;
+    list.scrollTo({
+      left: thumb.offsetLeft - (list.clientWidth - thumb.offsetWidth) / 2,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }, [index, filter, reducedMotion]);
+
+  // Piltastene blar. Står man på en miniatyr, følger markeringen med.
+  const handleKeyDown = (event: KeyboardEvent) => {
+    const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!delta || event.altKey || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    const next = step(delta);
+    if (strip.current?.contains(event.target as Node)) {
+      strip.current.children[next].querySelector("button")?.focus({ preventScroll: true });
+    }
+  };
+
+  // Sveip til siden blar. To fingre (zoom) og loddrette bevegelser gjør ingenting.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const handleTouchStart = ({ touches }: TouchEvent) => {
+    touchStart.current =
+      touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+  };
+  const handleTouchEnd = ({ changedTouches }: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = changedTouches[0].clientX - start.x;
+    const dy = changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-10">
-      <h1 className="heading mb-6">Fra stolen hos Linh</h1>
-
-      <ul className="grid grid-cols-2 gap-1 md:grid-cols-3">
-        {galleryPhotos.map((src, index) => (
-          <li key={src} className="first:col-span-2 md:first:col-span-1 md:last:col-span-3">
-            <button type="button" onClick={() => setActive(index)} className="block w-full">
-              <img
-                src={src}
-                alt={alt(index)}
-                width={1300}
-                height={1300}
-                loading={index < 3 ? "eager" : "lazy"}
-                className="h-48 w-full object-cover md:h-80"
-              />
+    <section
+      onKeyDown={handleKeyDown}
+      className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-y-3 px-5 py-4 min-[950px]:grid-cols-[auto_minmax(0,27.5rem)] min-[950px]:grid-rows-[auto_1fr] min-[950px]:justify-center min-[950px]:gap-x-10 min-[950px]:gap-y-6 min-[950px]:py-10"
+    >
+      <div className="min-[950px]:col-start-2 min-[950px]:row-start-1">
+        <h1 className="heading text-[1.75rem] min-[950px]:text-[3.25rem]">
+          Resultater <br className="hidden min-[950px]:inline" />
+          hos Linh
+        </h1>
+        <div className="mt-1 flex gap-6 min-[950px]:mt-3">
+          {filters.map((option) => (
+            <button
+              key={option.key}
+              type="button"
+              aria-pressed={option.key === filter.key}
+              onClick={() => {
+                setFilter(option);
+                setIndex(0);
+              }}
+              className="group min-h-11 text-sm text-mist hover:text-ivory aria-pressed:text-ivory"
+            >
+              <span className="border-b border-transparent pb-1.5 group-aria-pressed:border-rose">
+                {option.label}
+              </span>
             </button>
-          </li>
-        ))}
+          ))}
+        </div>
+      </div>
+
+      {/* Alle ligger i siden (for søk og skjermlesere), men bare det valgte vises. */}
+      <ul
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="-mx-5 h-[clamp(18rem,100svh-23.5rem,125vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/5] md:max-[950px]:h-[min(60svh,45rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/5] min-[950px]:h-auto min-[950px]:w-[min(36rem,52vw,(100svh-10rem)*0.8)] min-[950px]:min-w-96 min-[950px]:self-start"
+      >
+        {items.map((item, i) => {
+          const fit = item.height > item.width ? "object-cover" : "object-contain";
+          const near = Math.abs(i - index) <= 1 || Math.abs(i - index) === items.length - 1;
+          return (
+            // Klipp midtstilles i egen høyde, så spillknappen havner på selve videoen.
+            <li
+              key={item.src}
+              hidden={i !== index}
+              className="studio-fade flex h-full flex-col justify-center"
+            >
+              {item.video ? (
+                <Clip
+                  clip={item}
+                  wrapperClassName="flex min-h-0 flex-col"
+                  className="min-h-0 w-full object-contain"
+                />
+              ) : (
+                <Photo
+                  photo={item}
+                  sizes="(min-width: 950px) 576px, 100vw"
+                  loading={near ? "eager" : "lazy"}
+                  className={`h-full w-full ${fit}`}
+                />
+              )}
+            </li>
+          );
+        })}
       </ul>
 
-      <a
-        href={business.instagramUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link mt-4"
-      >
-        Se flere på Instagram
-      </a>
+      <div className="min-w-0 min-[950px]:col-start-2 min-[950px]:row-start-2">
+        <div
+          aria-live="polite"
+          className="flex items-baseline justify-between gap-4 min-[950px]:block"
+        >
+          <p className="font-display text-2xl min-[950px]:text-[1.75rem]">{current.eyes}</p>
+          <p className="text-sm text-mist">{current.video ? `${treatment}, video` : treatment}</p>
+        </div>
 
-      <Modal
-        open={active !== null}
-        onClose={() => setActive(null)}
-        label="Forstørret bilde"
-        className="h-dvh w-screen bg-night text-ivory"
-      >
-        {active === null ? null : (
-          <div
-            className="flex min-h-0 flex-1 flex-col"
-            onKeyDown={(event) => {
-              if (event.key === "ArrowLeft") step(-1);
-              if (event.key === "ArrowRight") step(1);
-            }}
+        <ul
+          ref={strip}
+          aria-label="Velg bilde"
+          className="relative -mx-5 mt-2 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] min-[950px]:mx-0 min-[950px]:mt-5 min-[950px]:grid min-[950px]:grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] min-[950px]:overflow-visible min-[950px]:p-0"
+        >
+          {items.map((item, i) => (
+            <li key={item.src} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-current={i === index ? "true" : undefined}
+                aria-label={item.alt}
+                className="relative block w-16 border border-transparent p-0.5 opacity-75 transition-[opacity,border-color] hover:opacity-100 focus-visible:opacity-100 aria-current:border-rose aria-current:opacity-100 min-[950px]:w-full"
+              >
+                <img
+                  src={`/img/studio/${item.thumb}-t.webp`}
+                  alt=""
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+                {item.video ? (
+                  <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-night/70">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                      <path d="M7 4l14 8-14 8z" />
+                    </svg>
+                  </span>
+                ) : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 min-[950px]:mt-6">
+          {/* Mobil og nettbrett har allerede bestillingslinjen nederst. */}
+          <BookingLink className="btn-primary hidden min-[950px]:inline-flex">
+            Se ledige timer
+          </BookingLink>
+          <a
+            href={business.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
           >
-            <CloseButton
-              onClick={() => setActive(null)}
-              label="Lukk bilde"
-              className="m-2 self-end"
-            />
-            <img
-              src={galleryPhotos[active]}
-              alt={alt(active)}
-              className="min-h-0 w-full flex-1 object-contain"
-            />
-            <div className="flex items-center justify-center gap-6 p-4">
-              <button type="button" onClick={() => step(-1)} className="text-link">
-                Forrige
-              </button>
-              <span aria-live="polite">
-                {active + 1} av {galleryPhotos.length}
-              </span>
-              <button type="button" onClick={() => step(1)} className="text-link">
-                Neste
-              </button>
-            </div>
-          </div>
-        )}
-      </Modal>
+            Se mer på Instagram
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

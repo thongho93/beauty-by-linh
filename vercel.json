@@ -1,3 +1,11 @@
 {
-  "routes": [{ "handle": "filesystem" }, { "src": "/.*", "dest": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "beauty-by-linh.vercel.app" }],
+      "destination": "https://lashesbylinh.netlify.app/:path*",
+      "permanent": false
+    }
+  ],
+  "cleanUrls": true
 }

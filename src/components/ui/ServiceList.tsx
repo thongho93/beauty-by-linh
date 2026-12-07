@@ -8,13 +8,12 @@ export default function ServiceList({ detailed = false }: { detailed?: boolean }
         <li key={service.title} className="border-t border-powder-line">
           <Link to={service.href} className="group flex items-center gap-4 py-4 sm:gap-8 sm:py-6">
             <img
-              src={service.img}
+              src={service.thumb}
               alt=""
-              width={144}
-              height={144}
+              width={432}
+              height={432}
               loading="lazy"
-              className="h-22 w-22 shrink-0 rounded-full object-cover sm:h-36 sm:w-36"
-              style={{ objectPosition: service.imgPosition }}
+              className="h-22 w-22 shrink-0 rounded-full sm:h-36 sm:w-36"
             />
             <span className="flex flex-col gap-1">
               <span className="text-xl font-semibold group-hover:underline sm:text-2xl">

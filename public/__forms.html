@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Skjema</title>
+  </head>
+  <body>
+    <!-- Netlify finner skjemaet her. Selve skjemaet vises av ContactSection.tsx,
+         og navn og felter må være like begge steder. -->
+    <form name="kontakt" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="kontakt" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

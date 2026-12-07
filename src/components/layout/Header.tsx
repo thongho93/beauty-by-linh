@@ -5,10 +5,11 @@ import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
 
 const navItems = [
-  { label: "Behandlinger", to: "/tjenester" },
+  { label: "Vippeextensions", to: "/vippeextensions" },
+  { label: "Vippeløft", to: "/vippeloft" },
   { label: "Priser", to: "/priser" },
   { label: "Galleri", to: "/galleri" },
-  { label: "Finn meg", to: "/#kontakt" },
+  { label: "Kontakt", to: "/kontakt" },
 ];
 
 function Logo() {
@@ -35,21 +36,15 @@ export default function Header() {
         <Logo />
 
         <nav aria-label="Hovedmeny" className="hidden items-center gap-8 min-[950px]:flex">
-          {navItems.map((item) =>
-            item.to.includes("#") ? (
-              <Link key={item.to} to={item.to} className="py-3 hover:text-rose">
-                {item.label}
-              </Link>
-            ) : (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) => `py-3 hover:text-rose ${isActive ? "text-rose" : ""}`}
-              >
-                {item.label}
-              </NavLink>
-            ),
-          )}
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) => `py-3 hover:text-rose ${isActive ? "text-rose" : ""}`}
+            >
+              {item.label}
+            </NavLink>
+          ))}
           <BookingLink className="btn-primary min-h-11 px-6">Se ledige timer</BookingLink>
         </nav>
 

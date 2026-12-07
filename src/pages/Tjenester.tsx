@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import ServiceList from "@/components/ui/ServiceList";
+import { pages } from "@/data/seo";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Tjenester() {
-  usePageMeta(
-    "Behandlinger | Lashes by Linh",
-    "Vippeextensions, vippeløft og farging av vipper i Oslo. Se hva som passer deg.",
-  );
+  usePageMeta(pages.tjenester);
 
   return (
     <section className="bg-powder text-ink">
