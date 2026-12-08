@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
+import InstallGuide from "@/components/layout/InstallGuide";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
 import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
@@ -105,6 +106,7 @@ export default function Header() {
           <BookingLink onClick={close} className="btn-primary mt-8">
             {t.common.book}
           </BookingLink>
+          <InstallGuide />
         </nav>
       </Modal>
     </header>
