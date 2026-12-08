@@ -48,15 +48,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Reviews />
+      {/* Mobil og nettbrett: behandlingene først. Laptop: omtalene først. */}
+      <div className="flex flex-col">
+        <section className="bg-powder text-ink">
+          <div className="mx-auto max-w-3xl px-5 py-14">
+            <h2 className="heading mb-6">{t.home.whatToDo}</h2>
+            <ServiceList />
+            <GiftCard />
+          </div>
+        </section>
 
-      <section className="bg-powder text-ink">
-        <div className="mx-auto max-w-3xl px-5 py-14">
-          <h2 className="heading mb-6">{t.home.whatToDo}</h2>
-          <ServiceList />
-          <GiftCard />
+        <div className="min-[950px]:order-first">
+          <Reviews />
         </div>
-      </section>
+      </div>
 
       <section className="mx-auto max-w-5xl px-5 py-14">
         <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
