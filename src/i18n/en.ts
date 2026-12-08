@@ -29,6 +29,23 @@ export const en: Dictionary = {
     language: "Language",
   },
 
+  install: {
+    title: "Add to your home screen",
+    summary: "Booking is then one tap away",
+    openInBrowser: "Tap ⋯ and open the page in your browser",
+    ios: [
+      "Tap the Share button in your browser (it may be behind ⋯)",
+      "Choose “Add to Home Screen”",
+      "Tap “Add”",
+    ],
+    android: [
+      "Tap ⋮ at the top of your browser",
+      "Choose “Add to Home screen” or “Install app”",
+      "Confirm",
+    ],
+    button: "Add now",
+  },
+
   meta: {
     home: {
       title: "Lashes by Linh | Lash extensions and lash lift in Bryn, Oslo",

@@ -50,6 +50,23 @@ export const nb = {
     language: "Språk",
   },
 
+  install: {
+    title: "Legg til på hjemskjermen",
+    summary: "Så er timebestillingen ett trykk unna",
+    openInBrowser: "Trykk ⋯ og åpne siden i nettleseren din",
+    ios: [
+      "Trykk del-knappen i nettleseren (den kan ligge bak ⋯)",
+      "Velg «Legg til på Hjem-skjerm»",
+      "Trykk «Legg til»",
+    ],
+    android: [
+      "Trykk ⋮ øverst i nettleseren",
+      "Velg «Legg til på startskjermen» eller «Installer app»",
+      "Bekreft",
+    ],
+    button: "Legg til nå",
+  },
+
   /** Tittel og beskrivelse i søketreff og når siden deles. */
   meta: {
     home: {
