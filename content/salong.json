@@ -1,0 +1,31 @@
+{
+  "adresse": {
+    "gate": "Fyrstikkbakken 14C",
+    "postnummer": "0667",
+    "sted": "Oslo",
+    "breddegrad": 59.90961,
+    "lengdegrad": 10.82474
+  },
+  "telefon": "92 34 58 17",
+  "instagram": "https://www.instagram.com/lash_by_lin/",
+  "apningstider": {
+    "hverdager": {
+      "stengt": false,
+      "fra": "10:00",
+      "til": "20:00"
+    },
+    "lordag": {
+      "stengt": false,
+      "fra": "10:00",
+      "til": "20:00"
+    },
+    "sondag": {
+      "stengt": true
+    }
+  },
+  "antallOmtaler": 329,
+  "avbestilling": {
+    "norsk": "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
+    "engelsk": "Please cancel well before your appointment. A fee may apply to late cancellations."
+  }
+}

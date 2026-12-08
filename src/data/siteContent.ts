@@ -1,30 +1,63 @@
 // Det som er likt på alle språk: priser, lenker, adresser og bilder. All tekst ligger i src/i18n.
+// Priser, behandlingsnavn, adresse, telefon og åpningstider ligger i content/ og endres i
+// skjemaene (.pages.yml). Prisene bør være de samme som hos Timma, der kundene bestiller.
 import type { AltKey } from "@/i18n/nb";
 import type { PageKey } from "@/i18n/routes";
+import liftContent from "../../content/priser/loft-og-farge.json";
+import newSetContent from "../../content/priser/nytt-sett.json";
+import refillContent from "../../content/priser/pafyll.json";
+import salon from "../../content/salong.json";
 
-// Prisene er hentet fra Timma (bestill.timma.no/lashesbylinh) 7. desember 2026.
-// Timma er der kundene bestiller, så endringer der må også gjøres her.
-export const price = {
-  classicNew: "799 kr",
-  classicPlusNew: "899 kr",
-  volumeNew: "999 kr",
-  mixNew: "999 kr",
-  megaNew: "1 499 kr",
-  brownAddOn: "+20 kr",
-  classicRefill: "699 kr",
-  classicPlusRefill: "799 kr",
-  volumeRefill: "899 kr",
-  mixRefill: "899 kr",
-  megaRefill: "1 299 kr",
-  quickClassic: "599 kr",
-  quickVolume: "799 kr",
-  lift: "699 kr",
-  liftTint: "799 kr",
-  tint: "199 kr",
-  removal: "199 kr",
+export type ServiceId =
+  | keyof typeof newSetContent
+  | keyof typeof refillContent
+  | keyof typeof liftContent;
+
+type Treatment = {
+  pris: number;
+  minutter: number;
+  navn: string;
+  forklaring: string;
+  navnEngelsk: string;
+  forklaringEngelsk: string;
+  skjult?: boolean;
+  /** Navnet slik det står hos Timma på norsk og engelsk. Brukes i bestillingslenken. */
+  timma: string;
+  timmaEngelsk: string;
 };
 
-export type ServiceId = keyof typeof price;
+const treatments = { ...newSetContent, ...refillContent, ...liftContent } as Record<
+  ServiceId,
+  Treatment
+>;
+const idsIn = (group: object) => Object.keys(group) as ServiceId[];
+const ids = idsIn(treatments);
+
+/** Tillegg til en annen behandling. Prisen vises med + foran og teller ikke i «fra»-priser. */
+const addOns: ServiceId[] = ["brownAddOn"];
+
+export const isVisible = (id: ServiceId) => !treatments[id].skjult;
+
+/** 1499 blir «1 499 kr». */
+const formatPrice = (amount: number) => `${String(amount).replace(/\B(?=(\d{3})+$)/g, " ")} kr`;
+
+export const price = Object.fromEntries(
+  ids.map((id) => [id, (addOns.includes(id) ? "+" : "") + formatPrice(treatments[id].pris)]),
+) as Record<ServiceId, string>;
+
+/** Navn og kort forklaring til prislisten. */
+export const priceTexts = (language: TimmaLanguage) =>
+  Object.fromEntries(
+    ids.map((id) => {
+      const { navn, forklaring, navnEngelsk, forklaringEngelsk } = treatments[id];
+      return [
+        id,
+        language === "en"
+          ? { name: navnEngelsk, note: forklaringEngelsk }
+          : { name: navn, note: forklaring },
+      ];
+    }),
+  ) as Record<ServiceId, { name: string; note: string }>;
 
 /** Språkene Timmas bestillingsside finnes på. */
 export type TimmaLanguage = "nb" | "en";
@@ -40,85 +73,39 @@ export const timma: Record<TimmaLanguage, { serviceList: string; giftCard: strin
   },
 };
 
-// Navnene må være skrevet som hos Timma på det språket. En liste betyr «navnet, fulgt av».
-const timmaNames: Record<ServiceId, Record<TimmaLanguage, string | [string, string]>> = {
-  classicNew: {
-    nb: "Vippe extensions, nytt sett (klassisk)",
-    en: "Lash Extensions (Classical)",
-  },
-  classicPlusNew: {
-    nb: "Vippe extensions, nytt sett klassisk pluss",
-    en: "Eyelash extensions, new Classic Plus set",
-  },
-  volumeNew: {
-    nb: "Vippe extensions, nytt sett Volum 2D-8D",
-    en: "Vippe extensions, nytt sett Volum",
-  },
-  mixNew: { nb: "Vippe extensions, nytt sett mix - wispy", en: "Lash Extensions (mix, wispy)" },
-  megaNew: { nb: "Vippe extensions, Nytt sett Mega Volum", en: "Nytt sett Mega Volume" },
-  brownAddOn: {
-    nb: "Vipper Extensions nytt sett klassisk/volum/mix med brune vipper",
-    en: "Choose brown laáhes (add-on service)",
-  },
-  classicRefill: {
-    nb: "Vippe extensions påfyll (klassisk) under 3uker",
-    en: "Infill (Classical)",
-  },
-  classicPlusRefill: {
-    nb: "Vippe extensions påfyll klassisk pluss",
-    en: "Eyelash extensions, refill Classic Plus set",
-  },
-  volumeRefill: {
-    nb: "Vippe extensions påfyll volum under 3uker",
-    en: "Lash extensions refill volume",
-  },
-  mixRefill: {
-    nb: "Vippe extensions påfyll wispy eller mix under 3uker",
-    en: "Infill (whispy or Mix)",
-  },
-  megaRefill: { nb: "Vippe extensions påfyll, Mega Volum", en: "Refill Mega Volume" },
-  quickClassic: { nb: "Rask påfyll under 2uker (klassisk)", en: "Quick Infill (Classical)" },
-  quickVolume: { nb: "Rask påfyll under 2uker (volum, mix, wispy)", en: "Quick Infill (Volume)" },
-  lift: { nb: "Vippeløft", en: "Permanent lift of lashes" },
-  liftTint: {
-    nb: "Permanent vippeløft og farging av vipper",
-    en: "Permanent lift & colouring of lashes",
-  },
-  // Navnet står også inne i løft-tjenesten over, så varigheten skiller dem.
-  tint: { nb: ["Farging av vipper", "~30 min"], en: "Lash Tint" },
-  removal: { nb: "Fjerning av vippe extensions", en: "Removal of Lash Extensions" },
-};
-
 // Tekstlenke: nettleseren ruller til og markerer navnet i Timma-listen.
 // Finnes ikke navnet, vises toppen av listen. Ikke legg til #vipper her, da overstyrer Timma rullingen.
 export function timmaService(id: ServiceId, language: TimmaLanguage) {
   const encode = (text: string) => encodeURIComponent(text).replace(/-/g, "%2D");
-  const [name, followedBy] = [timmaNames[id][language]].flat();
+  const { timma: norwegian, timmaEngelsk, minutter } = treatments[id];
+  const name = language === "en" ? timmaEngelsk : norwegian;
+  // Det norske navnet på farging står også inne i løft-tjenesten, så varigheten skiller dem.
+  const followedBy = id === "tint" && language === "nb" ? `~${minutter} min` : "";
   const suffix = followedBy ? `,-${encode(followedBy)}` : "";
   const query = language === "en" ? "?lang=en" : "";
   return `${timmaPage}${query}#:~:text=${encode(name)}${suffix}`;
 }
 
+const { gate, postnummer, sted, breddegrad, lengdegrad } = salon.adresse;
+const city = `${postnummer} ${sted}`;
+const phoneDigits = salon.telefon.replace(/ /g, "");
+
 export const business = {
   name: "Lashes by Linh",
-  street: "Fyrstikkbakken 14C",
-  postalCode: "0667",
-  locality: "Oslo",
-  city: "0667 Oslo",
-  /** Fra Kartverkets adresseregister. */
-  geo: { latitude: 59.90961, longitude: 10.82474 },
+  street: gate,
+  postalCode: postnummer,
+  locality: sted,
+  city,
+  /** Opprinnelig fra Kartverkets adresseregister. */
+  geo: { latitude: breddegrad, longitude: lengdegrad },
   timmaUrl: "https://timma.no/salong/lashes-by-linh",
-  /** Samme tider som i Googles bedriftsprofil. Søndag er stengt. */
-  openingHours: {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    opens: "10:00",
-    closes: "20:00",
-  },
-  phone: "92 34 58 17",
-  phoneHref: "+4792345817",
+  phone: salon.telefon,
+  phoneHref: phoneDigits.startsWith("+") ? phoneDigits : `+47${phoneDigits}`,
   email: "nguyentruclinh.hcm@gmail.com",
-  mapUrl: "https://maps.google.com/?q=Fyrstikkbakken+14C,+0667+Oslo",
-  instagramUrl: "https://www.instagram.com/lash_by_lin/",
+  mapUrl: `https://maps.google.com/?q=${encodeURIComponent(`${gate}, ${city}`)
+    .replace(/%20/g, "+")
+    .replace(/%2C/g, ",")}`,
+  instagramUrl: salon.instagram,
   reviewsUrl: {
     // Timmas egen omtaleside. Den vises tom når skjermen er 768 px eller bredere.
     narrow: "https://timma.no/salong/lashes-by-linh/ratings?numberOfRatings=100",
@@ -128,20 +115,30 @@ export const business = {
   },
 };
 
+export const ratingCount = salon.antallOmtaler;
+
+export const cancellation: Record<TimmaLanguage, string> = {
+  nb: salon.avbestilling.norsk,
+  en: salon.avbestilling.engelsk,
+};
+
+/** Laveste og høyeste pris teller bare det som vises, uten tillegg. */
+const amounts = (from: ServiceId[]) =>
+  from.filter((id) => isVisible(id) && !addOns.includes(id)).map((id) => treatments[id].pris);
+const lowest = (from: ServiceId[]) => formatPrice(Math.min(...amounts(from)));
+
+export const lowestNewSetPrice = lowest(idsIn(newSetContent));
+export const lowestLiftPrice = lowest(["lift", "liftTint"]);
+export const highestPrice = formatPrice(Math.max(...amounts(ids)));
+export const lowestPrice = lowest(ids);
+
 /** Det bestillingslinjen nederst viser, etter hva man ser på. Uten service går den til hele listen. */
 export const barOffers: Record<"nytt" | "pafyll" | "loft", { price: string; service?: ServiceId }> =
   {
-    nytt: { price: price.classicNew },
-    pafyll: { price: price.quickClassic },
-    loft: { price: price.lift, service: "lift" },
+    nytt: { price: lowestNewSetPrice },
+    pafyll: { price: lowest(idsIn(refillContent)) },
+    loft: { price: lowestLiftPrice, service: isVisible("lift") ? "lift" : "liftTint" },
   };
-
-export const ratingCount = 329;
-
-export const lowestNewSetPrice = price.classicNew;
-export const lowestLiftPrice = price.lift;
-export const highestPrice = price.megaNew;
-export const lowestPrice = price.tint;
 
 /** Bilder finnes som <src>.webp (`width` piksler bred) og <src>-640.webp. */
 export type PhotoInfo = { src: string; width: number; height: number; altKey: AltKey };
@@ -167,56 +164,43 @@ export type PriceCategory = {
   items: PriceItem[];
 };
 
+const category = (key: PriceCategory["key"], group: object): PriceCategory => ({
+  key,
+  items: idsIn(group)
+    .filter(isVisible)
+    .map((id) => ({ id, minutes: treatments[id].minutter })),
+});
+
+/** Behandlingene som vises, i samme rekkefølge som i filene. */
 export const priceCategories: PriceCategory[] = [
-  {
-    key: "nytt",
-    items: [
-      { id: "classicNew", minutes: 75 },
-      { id: "classicPlusNew", minutes: 90 },
-      { id: "volumeNew", minutes: 90 },
-      { id: "mixNew", minutes: 90 },
-      { id: "megaNew", minutes: 120 },
-      { id: "brownAddOn", minutes: 5 },
-    ],
-  },
-  {
-    key: "pafyll",
-    items: [
-      { id: "classicRefill", minutes: 75 },
-      { id: "classicPlusRefill", minutes: 80 },
-      { id: "volumeRefill", minutes: 75 },
-      { id: "mixRefill", minutes: 75 },
-      { id: "megaRefill", minutes: 120 },
-      { id: "quickClassic", minutes: 45 },
-      { id: "quickVolume", minutes: 60 },
-    ],
-  },
-  {
-    key: "loft",
-    items: [
-      { id: "lift", minutes: 60 },
-      { id: "liftTint", minutes: 60 },
-      { id: "tint", minutes: 30 },
-      { id: "removal", minutes: 25 },
-    ],
-  },
+  category("nytt", newSetContent),
+  category("pafyll", refillContent),
+  category("loft", liftContent),
 ];
 
 export type LashStyle = {
   key: "klassisk" | "volum" | "mix" | "mega";
   newId: ServiceId;
-  refillId: ServiceId;
+  /** Utelatt når påfyllet er skjult. */
+  refillId?: ServiceId;
   /** Antall extensions per egen vippe, gjentatt langs øyelokket. Brukes i tegningen. */
   fans: number[];
   strokeWidth: number;
 };
 
-export const lashStyles: LashStyle[] = [
+const allStyles: LashStyle[] = [
   { key: "klassisk", newId: "classicNew", refillId: "classicRefill", fans: [1], strokeWidth: 3.2 },
   { key: "volum", newId: "volumeNew", refillId: "volumeRefill", fans: [5], strokeWidth: 1.5 },
   { key: "mix", newId: "mixNew", refillId: "mixRefill", fans: [1, 5], strokeWidth: 1.9 },
   { key: "mega", newId: "megaNew", refillId: "megaRefill", fans: [12], strokeWidth: 1 },
 ];
+
+export const lashStyles = allStyles
+  .filter((style) => isVisible(style.newId))
+  .map((style) => ({
+    ...style,
+    refillId: style.refillId && isVisible(style.refillId) ? style.refillId : undefined,
+  }));
 
 export type ServiceItem = {
   key: "extensions" | "lift" | "tint";
@@ -229,15 +213,21 @@ export type ServiceItem = {
   query?: string;
 };
 
-export const services: ServiceItem[] = [
+const allServices: ServiceItem[] = [
   {
     key: "extensions",
-    price: price.classicNew,
+    price: lowestNewSetPrice,
     from: true,
     thumb: "/img/rund/extensions.webp",
     page: "vippeextensions",
   },
-  { key: "lift", price: price.lift, from: true, thumb: "/img/rund/loft.webp", page: "vippeloft" },
+  {
+    key: "lift",
+    price: lowestLiftPrice,
+    from: true,
+    thumb: "/img/rund/loft.webp",
+    page: "vippeloft",
+  },
   {
     key: "tint",
     price: price.tint,
@@ -247,6 +237,10 @@ export const services: ServiceItem[] = [
     query: "?vis=loft",
   },
 ];
+
+export const services = allServices.filter(
+  (service) => service.key !== "tint" || isVisible("tint"),
+);
 
 /** Omtalene fra Timma. Selve teksten (og oversettelsen) ligger i src/i18n. */
 export const expectations = [

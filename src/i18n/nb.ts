@@ -1,30 +1,16 @@
 // All norsk tekst. Denne filen er malen: de andre språkene må ha nøyaktig de samme feltene.
-import { lowestLiftPrice, lowestNewSetPrice, price, type ServiceId } from "@/data/siteContent";
+import {
+  business,
+  cancellation,
+  isVisible,
+  lowestLiftPrice,
+  lowestNewSetPrice,
+  price,
+  priceTexts,
+} from "@/data/siteContent";
 
 const refillPolicy =
   "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.";
-
-type PriceText = { name: string; note: string };
-
-const priceItems: Record<ServiceId, PriceText> = {
-  classicNew: { name: "Klassisk", note: "Naturlig" },
-  classicPlusNew: { name: "Klassisk pluss", note: "Litt fyldigere" },
-  volumeNew: { name: "Volum 2D–8D", note: "Fyldig og myk" },
-  mixNew: { name: "Mix / wispy", note: "Luftig med spisser" },
-  megaNew: { name: "Mega volum", note: "Mest fylde" },
-  brownAddOn: { name: "Brune vipper", note: "Tillegg til nytt sett" },
-  classicRefill: { name: "Klassisk", note: "Under 3 uker" },
-  classicPlusRefill: { name: "Klassisk pluss", note: "Under 3 uker" },
-  volumeRefill: { name: "Volum", note: "Under 3 uker" },
-  mixRefill: { name: "Mix / wispy", note: "Under 3 uker" },
-  megaRefill: { name: "Mega volum", note: "2–3 uker" },
-  quickClassic: { name: "Rask påfyll klassisk", note: "Under 2 uker" },
-  quickVolume: { name: "Rask påfyll volum, mix", note: "Under 2 uker" },
-  lift: { name: "Vippeløft", note: "Bøy uten farge" },
-  liftTint: { name: "Vippeløft med farging", note: "Bøy og farge" },
-  tint: { name: "Farging av vipper", note: "Bare farge" },
-  removal: { name: "Fjerning av extensions", note: "Skånsom fjerning" },
-};
 
 export const nb = {
   common: {
@@ -71,7 +57,7 @@ export const nb = {
   meta: {
     home: {
       title: "Lashes by Linh | Vippeextensions og vippeløft på Bryn, Oslo",
-      description: `Vippeextensions fra ${lowestNewSetPrice} og vippeløft fra ${lowestLiftPrice} hos Linh på Fyrstikkbakken 14C, Bryn i Oslo. Se priser og bestill time.`,
+      description: `Vippeextensions fra ${lowestNewSetPrice} og vippeløft fra ${lowestLiftPrice} hos Linh på ${business.street}, Bryn i Oslo. Se priser og bestill time.`,
     },
     tjenester: {
       title: "Vippebehandlinger på Bryn i Oslo | Lashes by Linh",
@@ -92,8 +78,7 @@ export const nb = {
     },
     kontakt: {
       title: "Kontakt og veibeskrivelse på Bryn, Oslo | Lashes by Linh",
-      description:
-        "Fyrstikkbakken 14C, 0667 Oslo. Reisevei med T-bane, buss og tog, og telefon eller SMS til Lashes by Linh.",
+      description: `${business.street}, ${business.city}. Reisevei med T-bane, buss og tog, og telefon eller SMS til Lashes by Linh.`,
     },
     galleri: {
       title: "Bilder av vippeextensions og vippeløft | Lashes by Linh",
@@ -140,8 +125,7 @@ export const nb = {
     heading: "Priser",
     giftCard: "Gavekort",
     goodToKnow: "Godt å vite",
-    cancellation:
-      "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
+    cancellation: cancellation.nb,
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
     refillPolicy,
@@ -153,7 +137,7 @@ export const nb = {
         intro: "For dine egne vipper. Løftet holder omtrent 4–8 uker.",
       },
     },
-    items: priceItems,
+    items: priceTexts("nb"),
     /** For eksempel «1 t 15 min». */
     duration: (minutes: number) =>
       [
@@ -241,10 +225,14 @@ export const nb = {
     faqs: [
       { q: "Hvor lenge holder et vippeløft?", a: "Omtrent 4–8 uker." },
       { q: "Hvor lang tid tar behandlingen?", a: "Sett av omtrent 1 time." },
-      {
-        q: "Kan jeg få farget vippene samtidig?",
-        a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
-      },
+      ...(isVisible("lift") && isVisible("liftTint")
+        ? [
+            {
+              q: "Kan jeg få farget vippene samtidig?",
+              a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
+            },
+          ]
+        : []),
       {
         q: "Hva er forskjellen på vippeløft og vippeextensions?",
         a: "Vippeløft bøyer dine egne vipper oppover. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger påfyll hver 2.–3. uke.",
@@ -376,10 +364,10 @@ export const nb = {
     hoursTitle: "Åpningstider",
     travelTitle: "Reisevei",
     contactTitle: "Kontakt",
-    openingHours: (opens: string, closes: string) => [
-      { days: "Mandag–lørdag", hours: `${opens}–${closes}` },
-      { days: "Søndag", hours: "Stengt" },
-    ],
+    days: { mon: "Mandag", fri: "Fredag", sat: "Lørdag", sun: "Søndag" },
+    /** For eksempel «Mandag–lørdag». */
+    dayRange: (from: string, to: string) => (from === to ? from : `${from}–${to.toLowerCase()}`),
+    closed: "Stengt",
     openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
     openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */

@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import BookingLink from "@/components/booking/BookingLink";
 import SalonMap from "@/components/layout/SalonMap";
+import { openingRows } from "@/data/openingHours";
 import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
 import type { Dictionary } from "@/i18n/nb";
@@ -182,14 +183,12 @@ export default function ContactSection({
 
             <Row title={text.hoursTitle}>
               <ul>
-                {text
-                  .openingHours(business.openingHours.opens, business.openingHours.closes)
-                  .map((line) => (
-                    <li key={line.days} className="flex justify-between gap-4">
-                      <span>{line.days}</span>
-                      <span className="tabular-nums">{line.hours}</span>
-                    </li>
-                  ))}
+                {openingRows.map((row) => (
+                  <li key={row.from} className="flex justify-between gap-4">
+                    <span>{text.dayRange(text.days[row.from], text.days[row.to])}</span>
+                    <span className="tabular-nums">{row.hours ?? text.closed}</span>
+                  </li>
+                ))}
               </ul>
               <p className="mt-2 text-sm text-ink-soft">{text.openingHoursNote}</p>
               <BookingLink className="text-link text-sm">{text.openingHoursLink}</BookingLink>
