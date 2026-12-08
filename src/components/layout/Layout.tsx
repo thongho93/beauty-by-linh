@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import BookingBar from "@/components/booking/BookingBar";
+import ConsentBanner from "@/components/layout/ConsentBanner";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 
@@ -12,6 +13,7 @@ export default function Layout() {
       </main>
       <Footer />
       <BookingBar />
+      <ConsentBanner />
     </>
   );
 }
