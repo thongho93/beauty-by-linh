@@ -61,6 +61,12 @@ function structuredData(lang: Lang) {
       addressCountry: "NO",
     },
     geo: { "@type": "GeoCoordinates", ...business.geo },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: business.openingHours.days,
+      opens: business.openingHours.opens,
+      closes: business.openingHours.closes,
+    },
     sameAs: [business.instagramUrl, business.timmaUrl],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

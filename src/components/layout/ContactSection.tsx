@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import BookingLink from "@/components/booking/BookingLink";
 import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
 import type { Dictionary } from "@/i18n/nb";
@@ -139,6 +140,15 @@ export default function ContactSection({
             <br />
             {business.city}
           </address>
+          <ul className="mt-3 leading-relaxed">
+            {text
+              .openingHours(business.openingHours.opens, business.openingHours.closes)
+              .map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+          </ul>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text.openingHoursNote}</p>
+          <BookingLink className="text-link text-sm">{text.openingHoursLink}</BookingLink>
           <ul className="mt-3 leading-relaxed text-ink-soft">
             {text.directions.map((direction) => (
               <li key={direction}>{direction}</li>
