@@ -2,17 +2,10 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import { navItems } from "@/components/layout/navItems";
 import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
 import { useI18n } from "@/i18n";
-
-const navItems = [
-  { label: "extensions", page: "vippeextensions" },
-  { label: "lift", page: "vippeloft" },
-  { label: "prices", page: "priser" },
-  { label: "gallery", page: "galleri" },
-  { label: "contact", page: "kontakt" },
-] as const;
 
 function Logo() {
   const { t, path } = useI18n();

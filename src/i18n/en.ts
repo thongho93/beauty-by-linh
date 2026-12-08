@@ -100,6 +100,8 @@ export const en: Dictionary = {
     heading: "Prices",
     giftCard: "Gift card",
     goodToKnow: "Good to know",
+    cancellation:
+      "Please cancel well before your appointment. A fee may apply to late cancellations.",
     viaTimma: "You book and pay through Timma.",
     deposit: "Pay deposit",
     refillPolicy,
@@ -372,8 +374,8 @@ export const en: Dictionary = {
   },
 
   footer: {
-    terms: "Terms",
-    termsText: "Please cancel well before your appointment. A fee may apply to late cancellations.",
+    tagline: "Lash extensions and lash lift with Linh in Bryn, Oslo.",
+    menu: "Footer menu",
     privacy: "Privacy",
     privacyText:
       "Messages from the form are sent through Netlify, which hosts the website. Your details are only used to reply to you.",

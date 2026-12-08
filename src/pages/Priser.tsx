@@ -75,6 +75,7 @@ export default function Priser() {
           {/* Regelen om påfyll gjelder bare extensions. */}
           {category.key !== "loft" ? <p>{t.prices.refillPolicy}</p> : null}
           <p>{t.prices.viaTimma}</p>
+          <p>{t.prices.cancellation}</p>
           {paymentLink ? (
             <a href={paymentLink} target="_blank" rel="noopener noreferrer" className="text-link">
               {t.prices.deposit}

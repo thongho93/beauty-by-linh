@@ -123,6 +123,8 @@ export const nb = {
     heading: "Priser",
     giftCard: "Gavekort",
     goodToKnow: "Godt å vite",
+    cancellation:
+      "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
     refillPolicy,
@@ -389,9 +391,8 @@ export const nb = {
   },
 
   footer: {
-    terms: "Vilkår",
-    termsText:
-      "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
+    tagline: "Vippeextensions og vippeløft hos Linh på Bryn i Oslo.",
+    menu: "Meny nederst",
     privacy: "Personvern",
     privacyText:
       "Meldinger fra skjemaet sendes via Netlify, som drifter nettsiden. Opplysningene brukes bare til å svare deg.",
