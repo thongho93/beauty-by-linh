@@ -1,2 +1,5 @@
+# Den gamle adressen sendes til domenet, så det bare finnes én utgave av siden.
+https://lashesbylinh.netlify.app/*  https://www.lashesbylinh.no/:splat  301!
+
 # Ukjente engelske adresser får den engelske 404-siden.
 /en/*  /en/404.html  404

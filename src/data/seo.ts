@@ -6,8 +6,9 @@ import { defaultLang, langs, languages, type Lang } from "@/i18n/languages";
 import { pageKeys, routes, type PageKey } from "@/i18n/routes";
 import { business, highestPrice, lowestPrice, price, priceCategories } from "./siteContent";
 
-// Bytt til https://lashesbylinh.no når domenet er koblet til, og oppdater vercel.json likt.
-export const siteUrl = "https://lashesbylinh.netlify.app";
+// Hovedadressen i Netlify. Endres den, oppdater også vercel.json og public/_redirects.
+// Google Analytics teller bare besøk på dette vertsnavnet.
+export const siteUrl = "https://www.lashesbylinh.no";
 
 const shareImage = "/img/og.jpg";
 
