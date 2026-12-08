@@ -140,6 +140,8 @@ export const nb = {
     heading: "Priser",
     giftCard: "Gavekort",
     goodToKnow: "Godt å vite",
+    cancellation:
+      "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
     refillPolicy,
@@ -370,19 +372,29 @@ export const nb = {
 
   contact: {
     heading: "Her finner du meg",
+    addressTitle: "Adresse",
+    hoursTitle: "Åpningstider",
+    travelTitle: "Reisevei",
+    contactTitle: "Kontakt",
     openingHours: (opens: string, closes: string) => [
-      `Mandag–lørdag: ${opens}–${closes}`,
-      "Søndag: stengt",
+      { days: "Mandag–lørdag", hours: `${opens}–${closes}` },
+      { days: "Søndag", hours: "Stengt" },
     ],
     openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
     openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */
     directions: [
-      "T-bane: Hellerud (linje 2 og 3), ca. 6 minutter å gå",
-      "Buss: 66 og 76 til Klosterheim, ca. 8 minutter å gå",
-      "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
+      { mode: "T-bane", stop: "Hellerud, linje 2 og 3", walk: "6 min" },
+      { mode: "Buss", stop: "Klosterheim, 66 og 76", walk: "8 min" },
+      { mode: "Tog", stop: "Bryn stasjon, L1", walk: "11 min" },
     ],
+    walkNote: "Tidene er omtrentlig gangtid til salongen.",
     route: "Veibeskrivelse",
+    map: {
+      title: "Kart over hvor salongen ligger",
+      show: "Vis kart",
+      note: "Kartet kommer fra Google, som da får opplysninger om besøket ditt og kan lagre informasjonskapsler.",
+    },
     sms: "Send SMS",
     call: (phone: string) => `Ring ${phone}`,
     formTitle: "Send en melding",
@@ -401,14 +413,13 @@ export const nb = {
   },
 
   footer: {
-    terms: "Vilkår",
-    termsText:
-      "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
+    tagline: "Vippeextensions og vippeløft hos Linh på Bryn i Oslo.",
+    menu: "Meny nederst",
     privacy: "Personvern",
     privacyText:
       "Meldinger fra skjemaet sendes via Netlify, som drifter nettsiden. Opplysningene brukes bare til å svare deg.",
     privacyAnalytics:
-      "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på. Google lagrer da informasjonskapsler på enheten din i opptil to år, og kan behandle opplysningene utenfor EU/EØS. Du kan når som helst endre eller trekke tilbake samtykket.",
+      "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på, og vi viser et kart fra Google Maps. Google lagrer da informasjonskapsler på enheten din (Analytics i opptil to år), og kan behandle opplysningene utenfor EU/EØS. Uten samtykke lastes kartet bare dersom du trykker «Vis kart». Du kan når som helst endre eller trekke tilbake samtykket.",
     privacyRights: (email: string) =>
       `Lashes by Linh er ansvarlig for opplysningene. Be om innsyn eller sletting på ${email}. Du kan også klage til Datatilsynet.`,
     changeConsent: "Endre samtykke",
@@ -418,7 +429,7 @@ export const nb = {
   consent: {
     label: "Samtykke til informasjonskapsler",
     title: "Samtykke til informasjonskapsler",
-    text: "Vi ønsker å bruke informasjonskapsler fra Google Analytics for å analysere trafikken på nettsiden og forbedre den. Disse lagres kun dersom du samtykker.",
+    text: "Vi ønsker å bruke informasjonskapsler fra Google for å analysere trafikken på nettsiden (Google Analytics) og vise kart til salongen (Google Maps). Disse lagres kun dersom du samtykker.",
     more: "Les mer om personvern",
     accept: "Godta",
     reject: "Avslå",

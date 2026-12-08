@@ -117,6 +117,8 @@ export const en: Dictionary = {
     heading: "Prices",
     giftCard: "Gift card",
     goodToKnow: "Good to know",
+    cancellation:
+      "Please cancel well before your appointment. A fee may apply to late cancellations.",
     viaTimma: "You book and pay through Timma.",
     deposit: "Pay deposit",
     refillPolicy,
@@ -358,15 +360,28 @@ export const en: Dictionary = {
 
   contact: {
     heading: "Where to find me",
-    openingHours: (opens, closes) => [`Monday–Saturday: ${opens}–${closes}`, "Sunday: closed"],
+    addressTitle: "Address",
+    hoursTitle: "Opening hours",
+    travelTitle: "Getting here",
+    contactTitle: "Contact",
+    openingHours: (opens, closes) => [
+      { days: "Monday–Saturday", hours: `${opens}–${closes}` },
+      { days: "Sunday", hours: "Closed" },
+    ],
     openingHoursNote: "Opening hours are a guide only and may vary.",
     openingHoursLink: "See available times on Timma",
     directions: [
-      "Metro: Hellerud (lines 2 and 3), about 6 minutes' walk",
-      "Bus: 66 and 76 to Klosterheim, about 8 minutes' walk",
-      "Train: L1 to Bryn station, about 11 minutes' walk",
+      { mode: "Metro", stop: "Hellerud, lines 2 and 3", walk: "6 min" },
+      { mode: "Bus", stop: "Klosterheim, 66 and 76", walk: "8 min" },
+      { mode: "Train", stop: "Bryn station, L1", walk: "11 min" },
     ],
+    walkNote: "Times are approximate walking time to the salon.",
     route: "Directions",
+    map: {
+      title: "Map showing where the salon is",
+      show: "Show map",
+      note: "The map comes from Google, which then receives information about your visit and may store cookies.",
+    },
     sms: "Send a text",
     call: (phone) => `Call ${phone}`,
     formTitle: "Send a message",
@@ -384,13 +399,13 @@ export const en: Dictionary = {
   },
 
   footer: {
-    terms: "Terms",
-    termsText: "Please cancel well before your appointment. A fee may apply to late cancellations.",
+    tagline: "Lash extensions and lash lift with Linh in Bryn, Oslo.",
+    menu: "Footer menu",
     privacy: "Privacy",
     privacyText:
       "Messages from the form are sent through Netlify, which hosts the website. Your details are only used to reply to you.",
     privacyAnalytics:
-      "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on. Google then stores cookies on your device for up to two years, and may process the data outside the EU/EEA. You can change or withdraw your consent at any time.",
+      "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on, and we show a map from Google Maps. Google then stores cookies on your device (Analytics for up to two years), and may process the data outside the EU/EEA. Without consent, the map is only loaded if you tap “Show map”. You can change or withdraw your consent at any time.",
     privacyRights: (email) =>
       `Lashes by Linh is responsible for your data. Ask to see or delete it at ${email}. You can also complain to the Norwegian Data Protection Authority.`,
     changeConsent: "Change consent",
@@ -400,7 +415,7 @@ export const en: Dictionary = {
   consent: {
     label: "Cookie consent",
     title: "Cookie consent",
-    text: "We would like to use Google Analytics cookies to analyse website traffic and improve the site. They are only stored if you give your consent.",
+    text: "We would like to use cookies from Google to analyse website traffic (Google Analytics) and to show a map to the salon (Google Maps). They are only stored if you give your consent.",
     more: "Read more about privacy",
     accept: "Accept",
     reject: "Decline",
