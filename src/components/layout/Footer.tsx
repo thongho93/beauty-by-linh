@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContactSection from "@/components/layout/ContactSection";
 import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
+import { askAgain } from "@/lib/analytics";
 
 export default function Footer() {
   const { t, page, path } = useI18n();
@@ -20,6 +21,11 @@ export default function Footer() {
         <section id="personvern" className="scroll-mt-20">
           <h2 className="text-base font-semibold text-ivory">{t.footer.privacy}</h2>
           <p className="mt-1">{t.footer.privacyText}</p>
+          <p className="mt-3">{t.footer.privacyAnalytics}</p>
+          <p className="mt-3">{t.footer.privacyRights(business.email)}</p>
+          <button type="button" onClick={askAgain} className="text-link">
+            {t.footer.changeConsent}
+          </button>
         </section>
         {/* Årstallet kan ha skiftet siden siden ble bygget. */}
         <p suppressHydrationWarning>

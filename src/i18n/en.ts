@@ -369,7 +369,21 @@ export const en: Dictionary = {
     privacy: "Privacy",
     privacyText:
       "Messages from the form are sent through Netlify, which hosts the website. Your details are only used to reply to you.",
+    privacyAnalytics:
+      "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on. Google then stores cookies on your device for up to two years, and may process the data outside the EU/EEA. You can change or withdraw your consent at any time.",
+    privacyRights: (email) =>
+      `Lashes by Linh is responsible for your data. Ask to see or delete it at ${email}. You can also complain to the Norwegian Data Protection Authority.`,
+    changeConsent: "Change consent",
     allServices: "All treatments",
+  },
+
+  consent: {
+    label: "Cookie consent",
+    title: "Cookie consent",
+    text: "We would like to use Google Analytics cookies to analyse website traffic and improve the site. They are only stored if you give your consent.",
+    more: "Read more about privacy",
+    accept: "Accept",
+    reject: "Decline",
   },
 
   notFound: {

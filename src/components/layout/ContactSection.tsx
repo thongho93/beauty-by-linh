@@ -7,6 +7,7 @@ import {
   saveContactMessage,
   type ContactMessageInput,
 } from "@/lib/contactDatabase";
+import { trackContactSent } from "@/lib/analytics";
 import { sendToNetlify } from "@/lib/netlifyForms";
 
 const fieldClass =
@@ -50,6 +51,7 @@ function ContactForm() {
       }
       form.reset();
       setFeedback("sent");
+      trackContactSent();
     } catch {
       openMailClient(payload, text);
       setFeedback("failed");
