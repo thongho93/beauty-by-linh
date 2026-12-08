@@ -355,18 +355,23 @@ export const nb = {
 
   contact: {
     heading: "Her finner du meg",
+    addressTitle: "Adresse",
+    hoursTitle: "Åpningstider",
+    travelTitle: "Reisevei",
+    contactTitle: "Kontakt",
     openingHours: (opens: string, closes: string) => [
-      `Mandag–lørdag: ${opens}–${closes}`,
-      "Søndag: stengt",
+      { days: "Mandag–lørdag", hours: `${opens}–${closes}` },
+      { days: "Søndag", hours: "Stengt" },
     ],
     openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
     openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */
     directions: [
-      "T-bane: Hellerud (linje 2 og 3), ca. 6 minutter å gå",
-      "Buss: 66 og 76 til Klosterheim, ca. 8 minutter å gå",
-      "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
+      { mode: "T-bane", stop: "Hellerud, linje 2 og 3", walk: "6 min" },
+      { mode: "Buss", stop: "Klosterheim, 66 og 76", walk: "8 min" },
+      { mode: "Tog", stop: "Bryn stasjon, L1", walk: "11 min" },
     ],
+    walkNote: "Tidene er omtrentlig gangtid til salongen.",
     route: "Veibeskrivelse",
     map: {
       title: "Kart over hvor salongen ligger",

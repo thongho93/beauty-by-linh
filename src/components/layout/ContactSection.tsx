@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import BookingLink from "@/components/booking/BookingLink";
 import SalonMap from "@/components/layout/SalonMap";
 import { business } from "@/data/siteContent";
@@ -13,7 +13,9 @@ import { trackContactSent } from "@/lib/analytics";
 import { sendToNetlify } from "@/lib/netlifyForms";
 
 const fieldClass =
-  "w-full rounded-lg border border-ink-soft bg-powder-raised px-3 py-3 text-base text-ink";
+  "w-full rounded-xl border border-ink-soft/70 bg-white px-4 py-3 text-base text-ink";
+const pillClass =
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-ink px-5 font-semibold hover:bg-ink hover:text-ivory";
 
 function openMailClient(
   { name, email, message }: ContactMessageInput,
@@ -63,31 +65,31 @@ function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 pt-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4 pt-3 pb-2">
       {/* Felle for roboter: skjult for mennesker, så den skal stå tom. */}
       <div hidden>
         <input name="bot-field" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1.5">
         {text.name}
         <input name="name" type="text" autoComplete="name" required className={fieldClass} />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1.5">
         {text.email}
         <input name="email" type="email" autoComplete="email" required className={fieldClass} />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1.5">
         {text.message}
         <textarea name="message" rows={4} required className={fieldClass} />
       </label>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="min-h-12 self-start rounded-full bg-ink px-8 font-semibold text-ivory disabled:opacity-60"
+        className="min-h-12 rounded-full bg-ink px-8 font-semibold text-ivory disabled:opacity-60 sm:self-start"
       >
         {isSubmitting ? text.sending : text.send}
       </button>
-      <p aria-live="polite" className="text-ink-soft">
+      <p aria-live="polite" className="text-ink-soft empty:hidden">
         {feedback === "failed" ? text.failed(business.phone) : feedback ? text[feedback] : ""}
       </p>
     </form>
@@ -103,22 +105,44 @@ function MessagePanel() {
   const title = useI18n().t.contact.formTitle;
 
   return (
-    <div className="border-y border-powder-line py-2">
+    <div className="rounded-2xl border border-powder-line bg-powder-raised px-5 py-2 md:p-7">
       <h2 className="text-lg font-semibold">
         <button
           type="button"
           aria-expanded={open}
           aria-controls="kontaktskjema"
           onClick={() => setOpen(!open)}
-          className="flex min-h-12 w-full items-center md:hidden"
+          className="flex min-h-12 w-full items-center justify-between gap-4 md:hidden"
         >
           {title}
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+            className={open ? "rotate-180" : ""}
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </button>
-        <span className="hidden min-h-12 items-center md:flex">{title}</span>
+        <span className="hidden items-center md:flex">{title}</span>
       </h2>
       <div id="kontaktskjema" className={open ? "block" : "hidden md:block"}>
         <ContactForm />
       </div>
+    </div>
+  );
+}
+
+/** En rad i faktalisten: hva det gjelder til venstre, innholdet til høyre. */
+function Row({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-2 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-4 md:grid-cols-1 md:gap-2 lg:grid-cols-[8.5rem_1fr] lg:gap-4">
+      <dt className="font-semibold">{title}</dt>
+      <dd className="leading-relaxed">{children}</dd>
     </div>
   );
 }
@@ -135,73 +159,81 @@ export default function ContactSection({
 
   return (
     <section id="kontakt" className={`scroll-mt-16 bg-powder text-ink ${className}`}>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 lg:px-12">
-        <div>
-          <Heading className="heading">{text.heading}</Heading>
-          <address className="mt-4 text-lg not-italic leading-relaxed">
-            {business.street}
-            <br />
-            {business.city}
-          </address>
-          <ul className="mt-3 leading-relaxed">
-            {text
-              .openingHours(business.openingHours.opens, business.openingHours.closes)
-              .map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-          </ul>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text.openingHoursNote}</p>
-          <BookingLink className="text-link text-sm">{text.openingHoursLink}</BookingLink>
-          <ul className="mt-3 leading-relaxed text-ink-soft">
-            {text.directions.map((direction) => (
-              <li key={direction}>{direction}</li>
-            ))}
-          </ul>
-          <div className="mt-5 grid max-w-sm grid-cols-2 gap-2">
-            {[
-              { label: text.route, href: business.mapUrl, external: true },
-              { label: text.sms, href: `sms:${business.phoneHref}` },
-            ].map((link) => (
+      <div className="mx-auto max-w-6xl px-5 py-14 lg:px-12">
+        <Heading className="heading">{text.heading}</Heading>
+
+        <div className="mt-8 grid items-start gap-8 md:grid-cols-2 lg:gap-14">
+          <dl className="divide-y divide-powder-line border-y border-powder-line">
+            <Row title={text.addressTitle}>
+              <address className="not-italic">
+                {business.street}
+                <br />
+                {business.city}
+              </address>
               <a
-                key={link.label}
-                href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
-                className="flex min-h-12 items-center justify-center rounded-full border border-ink font-semibold"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <ul className="mt-4 flex flex-col">
-            <li>
-              <a href={`tel:${business.phoneHref}`} className="text-link">
-                {text.call(business.phone)}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${business.email}`} className="text-link break-all">
-                {business.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={business.instagramUrl}
+                href={business.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link"
+                className={`mt-3 ${pillClass}`}
               >
-                Instagram
+                {text.route}
               </a>
-            </li>
-          </ul>
-        </div>
+            </Row>
 
-        <div>
+            <Row title={text.hoursTitle}>
+              <ul>
+                {text
+                  .openingHours(business.openingHours.opens, business.openingHours.closes)
+                  .map((line) => (
+                    <li key={line.days} className="flex justify-between gap-4">
+                      <span>{line.days}</span>
+                      <span className="tabular-nums">{line.hours}</span>
+                    </li>
+                  ))}
+              </ul>
+              <p className="mt-2 text-sm text-ink-soft">{text.openingHoursNote}</p>
+              <BookingLink className="text-link text-sm">{text.openingHoursLink}</BookingLink>
+            </Row>
+
+            <Row title={text.travelTitle}>
+              <ul className="space-y-3">
+                {text.directions.map((direction) => (
+                  <li key={direction.mode} className="flex justify-between gap-4">
+                    <span>
+                      {direction.mode}
+                      <span className="block text-sm text-ink-soft">{direction.stop}</span>
+                    </span>
+                    <span className="shrink-0 tabular-nums">{direction.walk}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-ink-soft">{text.walkNote}</p>
+            </Row>
+
+            <Row title={text.contactTitle}>
+              <div className="flex flex-wrap gap-2">
+                <a href={`tel:${business.phoneHref}`} className={pillClass}>
+                  {text.call(business.phone)}
+                </a>
+                <a href={`sms:${business.phoneHref}`} className={pillClass}>
+                  {text.sms}
+                </a>
+                <a
+                  href={business.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={pillClass}
+                >
+                  Instagram
+                </a>
+              </div>
+            </Row>
+          </dl>
+
           <MessagePanel />
-        </div>
 
-        <SalonMap />
+          <SalonMap />
+        </div>
       </div>
     </section>
   );

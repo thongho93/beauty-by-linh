@@ -343,14 +343,22 @@ export const en: Dictionary = {
 
   contact: {
     heading: "Where to find me",
-    openingHours: (opens, closes) => [`Monday–Saturday: ${opens}–${closes}`, "Sunday: closed"],
+    addressTitle: "Address",
+    hoursTitle: "Opening hours",
+    travelTitle: "Getting here",
+    contactTitle: "Contact",
+    openingHours: (opens, closes) => [
+      { days: "Monday–Saturday", hours: `${opens}–${closes}` },
+      { days: "Sunday", hours: "Closed" },
+    ],
     openingHoursNote: "Opening hours are a guide only and may vary.",
     openingHoursLink: "See available times on Timma",
     directions: [
-      "Metro: Hellerud (lines 2 and 3), about 6 minutes' walk",
-      "Bus: 66 and 76 to Klosterheim, about 8 minutes' walk",
-      "Train: L1 to Bryn station, about 11 minutes' walk",
+      { mode: "Metro", stop: "Hellerud, lines 2 and 3", walk: "6 min" },
+      { mode: "Bus", stop: "Klosterheim, 66 and 76", walk: "8 min" },
+      { mode: "Train", stop: "Bryn station, L1", walk: "11 min" },
     ],
+    walkNote: "Times are approximate walking time to the salon.",
     route: "Directions",
     map: {
       title: "Map showing where the salon is",
