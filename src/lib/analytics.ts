@@ -1,9 +1,12 @@
-// Google Analytics, lastet først når den besøkende har godtatt det.
+// Samtykke til Google: Analytics og kartet lastes først når den besøkende har sagt ja.
 import { siteUrl } from "@/data/seo";
 
 /** Målings-ID-en er ikke hemmelig: den sendes til alle som godtar. */
 const measurementId = "G-VF573X3RL5";
-const storageKey = "analyse-samtykke";
+/** Fikk nytt navn da samtykket også begynte å gjelde kartet, så alle spørres på nytt. */
+const storageKey = "google-samtykke";
+/** Satt når man har trykket «Vis kart» uten å ha godtatt resten. */
+const mapKey = "kart-samtykke";
 
 export type Consent = "granted" | "denied";
 type EventName = "bestill_trykk" | "gavekort_trykk" | "kontaktskjema_sendt";
@@ -19,6 +22,7 @@ const listeners = new Set<() => void>();
 let askingAgain = false;
 /** Brukes når nettleseren ikke lar oss lagre valget. */
 let unsaved: Consent | null = null;
+let unsavedMap = false;
 let loaded = false;
 
 function readConsent(): Consent | null {
@@ -43,6 +47,25 @@ export function subscribe(listener: () => void) {
 
 export function isAsking() {
   return askingAgain || readConsent() === null;
+}
+
+export function isMapAllowed() {
+  if (unsavedMap || readConsent() === "granted") return true;
+  try {
+    return localStorage.getItem(mapKey) === "ja";
+  } catch {
+    return false;
+  }
+}
+
+export function allowMap() {
+  unsavedMap = true;
+  try {
+    localStorage.setItem(mapKey, "ja");
+  } catch {
+    // Valget huskes da bare til siden lukkes.
+  }
+  notify();
 }
 
 export function askAgain() {
@@ -80,9 +103,11 @@ export function trackContactSent() {
 function removeCookies() {
   const names = document.cookie.split("; ").map((cookie) => cookie.split("=")[0]);
   const { hostname } = window.location;
+  // Google legger dem på det øverste domenet den får lov til, altså uten «www».
+  const domains = [hostname, `.${hostname}`, `.${hostname.replace(/^www\./, "")}`];
 
   for (const name of names.filter((name) => name.startsWith("_ga"))) {
-    for (const domain of ["", `; domain=${hostname}`, `; domain=.${hostname}`]) {
+    for (const domain of ["", ...domains.map((value) => `; domain=${value}`)]) {
       document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
     }
   }
@@ -118,7 +143,10 @@ export function applyConsent() {
 export function setConsent(value: Consent) {
   unsaved = value;
   askingAgain = false;
+  if (value === "denied") unsavedMap = false;
   try {
+    // Et nei trekker også tilbake kartet.
+    if (value === "denied") localStorage.removeItem(mapKey);
     localStorage.setItem(storageKey, value);
   } catch {
     // Valget huskes da bare til siden lukkes.

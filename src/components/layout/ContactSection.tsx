@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import BookingLink from "@/components/booking/BookingLink";
+import SalonMap from "@/components/layout/SalonMap";
 import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
 import type { Dictionary } from "@/i18n/nb";
@@ -122,7 +123,7 @@ function MessagePanel() {
   );
 }
 
-/** Adresse, reisevei og kontaktskjema. Egen side på /kontakt, ellers nederst på hver side. */
+/** Adresse, reisevei, kontaktskjema og kart. Egen side på /kontakt, ellers nederst på hver side. */
 export default function ContactSection({
   heading: Heading = "h2",
   className = "",
@@ -199,6 +200,8 @@ export default function ContactSection({
         <div>
           <MessagePanel />
         </div>
+
+        <SalonMap />
       </div>
     </section>
   );

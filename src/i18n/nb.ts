@@ -366,6 +366,11 @@ export const nb = {
       "Tog: L1 til Bryn stasjon, ca. 11 minutter å gå",
     ],
     route: "Veibeskrivelse",
+    map: {
+      title: "Kart over hvor salongen ligger",
+      show: "Vis kart",
+      note: "Kartet kommer fra Google, som da får opplysninger om besøket ditt og kan lagre informasjonskapsler.",
+    },
     sms: "Send SMS",
     call: (phone: string) => `Ring ${phone}`,
     formTitle: "Send en melding",
@@ -391,7 +396,7 @@ export const nb = {
     privacyText:
       "Meldinger fra skjemaet sendes via Netlify, som drifter nettsiden. Opplysningene brukes bare til å svare deg.",
     privacyAnalytics:
-      "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på. Google lagrer da informasjonskapsler på enheten din i opptil to år, og kan behandle opplysningene utenfor EU/EØS. Du kan når som helst endre eller trekke tilbake samtykket.",
+      "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på, og vi viser et kart fra Google Maps. Google lagrer da informasjonskapsler på enheten din (Analytics i opptil to år), og kan behandle opplysningene utenfor EU/EØS. Uten samtykke lastes kartet bare dersom du trykker «Vis kart». Du kan når som helst endre eller trekke tilbake samtykket.",
     privacyRights: (email: string) =>
       `Lashes by Linh er ansvarlig for opplysningene. Be om innsyn eller sletting på ${email}. Du kan også klage til Datatilsynet.`,
     changeConsent: "Endre samtykke",
@@ -401,7 +406,7 @@ export const nb = {
   consent: {
     label: "Samtykke til informasjonskapsler",
     title: "Samtykke til informasjonskapsler",
-    text: "Vi ønsker å bruke informasjonskapsler fra Google Analytics for å analysere trafikken på nettsiden og forbedre den. Disse lagres kun dersom du samtykker.",
+    text: "Vi ønsker å bruke informasjonskapsler fra Google for å analysere trafikken på nettsiden (Google Analytics) og vise kart til salongen (Google Maps). Disse lagres kun dersom du samtykker.",
     more: "Les mer om personvern",
     accept: "Godta",
     reject: "Avslå",

@@ -6,7 +6,7 @@ import { applyConsent, isAsking, setConsent, subscribe } from "@/lib/analytics";
 const choiceClass =
   "min-h-12 flex-1 rounded-full border border-ink font-semibold hover:bg-ink hover:text-ivory";
 
-/** Spør om analyse. Ligger over bestillingslinjen, så den fortsatt kan brukes. */
+/** Spør om analyse og kart. Ligger over bestillingslinjen, så den fortsatt kan brukes. */
 export default function ConsentBanner() {
   const text = useI18n().t.consent;
   // Aldri med i den forhåndsrendrede HTML-en: den vet ikke hva man har valgt.

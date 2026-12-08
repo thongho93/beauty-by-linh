@@ -350,6 +350,11 @@ export const en: Dictionary = {
       "Train: L1 to Bryn station, about 11 minutes' walk",
     ],
     route: "Directions",
+    map: {
+      title: "Map showing where the salon is",
+      show: "Show map",
+      note: "The map comes from Google, which then receives information about your visit and may store cookies.",
+    },
     sms: "Send a text",
     call: (phone) => `Call ${phone}`,
     formTitle: "Send a message",
@@ -373,7 +378,7 @@ export const en: Dictionary = {
     privacyText:
       "Messages from the form are sent through Netlify, which hosts the website. Your details are only used to reply to you.",
     privacyAnalytics:
-      "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on. Google then stores cookies on your device for up to two years, and may process the data outside the EU/EEA. You can change or withdraw your consent at any time.",
+      "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on, and we show a map from Google Maps. Google then stores cookies on your device (Analytics for up to two years), and may process the data outside the EU/EEA. Without consent, the map is only loaded if you tap “Show map”. You can change or withdraw your consent at any time.",
     privacyRights: (email) =>
       `Lashes by Linh is responsible for your data. Ask to see or delete it at ${email}. You can also complain to the Norwegian Data Protection Authority.`,
     changeConsent: "Change consent",
@@ -383,7 +388,7 @@ export const en: Dictionary = {
   consent: {
     label: "Cookie consent",
     title: "Cookie consent",
-    text: "We would like to use Google Analytics cookies to analyse website traffic and improve the site. They are only stored if you give your consent.",
+    text: "We would like to use cookies from Google to analyse website traffic (Google Analytics) and to show a map to the salon (Google Maps). They are only stored if you give your consent.",
     more: "Read more about privacy",
     accept: "Accept",
     reject: "Decline",
