@@ -141,7 +141,10 @@ export const barOffers: Record<"nytt" | "pafyll" | "loft", { price: string; serv
   };
 
 /** Bilder finnes som <src>.webp (`width` piksler bred) og <src>-640.webp. */
-export type PhotoInfo = { src: string; width: number; height: number; altKey: AltKey };
+export type ImageFile = { src: string; width: number; height: number };
+export type PhotoInfo = ImageFile & { altKey: AltKey };
+
+// Bildene på forsiden og løftsiden er en del av designet. Galleriet har sin egen liste.
 
 export const photos = {
   brownWinged: { src: "/img/instagram/1", width: 1300, height: 1380, altKey: "brownWinged" },
@@ -149,8 +152,8 @@ export const photos = {
   brownFull: { src: "/img/instagram/3", width: 1300, height: 1372, altKey: "brownFull" },
   brownAiry: { src: "/img/instagram/4", width: 1300, height: 1555, altKey: "brownAiry" },
   naturalCurl: { src: "/img/instagram/5", width: 1300, height: 726, altKey: "naturalCurl" },
-  naturalDark: { src: "/img/instagram/6", width: 1300, height: 805, altKey: "naturalDark" },
-  blueLong: { src: "/img/lashes-by-linh-1", width: 1300, height: 1300, altKey: "blueLong" },
+  bothBrown: { src: "/img/galleri/2528", width: 1300, height: 674, altKey: "photo2528" },
+  bothGrey: { src: "/img/galleri/1215", width: 1300, height: 740, altKey: "photo1215" },
 } satisfies Record<string, PhotoInfo>;
 
 export type PriceItem = {

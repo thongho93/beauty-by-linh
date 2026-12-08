@@ -4,7 +4,6 @@ import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
 import ServiceList from "@/components/ui/ServiceList";
-import { galleryPhotos } from "@/data/gallery";
 import { photos } from "@/data/siteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useI18n } from "@/i18n";
@@ -76,13 +75,13 @@ export default function HomePage() {
             />
           </div>
           <Photo
-            photo={galleryPhotos.bothBrown}
+            photo={photos.bothBrown}
             sizes="(min-width: 768px) 500px, 100vw"
             loading="lazy"
             className="col-span-2 aspect-video w-full object-cover"
           />
           <Photo
-            photo={galleryPhotos.bothGrey}
+            photo={photos.bothGrey}
             sizes="(min-width: 768px) 500px, 1px"
             loading="lazy"
             className="col-span-2 hidden aspect-video w-full object-cover md:block"

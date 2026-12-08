@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { PhotoInfo } from "@/data/siteContent";
+import type { ImageFile } from "@/data/siteContent";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useI18n } from "@/i18n";
 
 type Props = {
-  clip: PhotoInfo;
+  clip: ImageFile & { alt: string };
   /** Klasser på selve videoen. */
   className?: string;
   wrapperClassName?: string;
@@ -64,7 +64,7 @@ export default function Clip({ clip, className = "", wrapperClassName = "" }: Pr
         poster={`${clip.src}.webp`}
         width={clip.width}
         height={clip.height}
-        aria-label={t.alt[clip.altKey]}
+        aria-label={clip.alt}
         muted
         loop
         playsInline

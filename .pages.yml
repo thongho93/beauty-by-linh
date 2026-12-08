@@ -2,6 +2,16 @@
 # Hver nøkkel i filene under content/ må være erklært her, ellers fjernes den ved lagring.
 # Reglene kontrolleres på nytt av scripts/check-content.mjs før siden bygges.
 
+# Opplastede originaler. De publiseres ikke direkte; bygget lager egne størrelser av dem.
+media:
+  - name: galleri
+    label: Bilder i galleriet
+    input: media/galleri
+    output: /media/galleri
+    extensions: [jpg, jpeg, png, webp]
+    rename: random
+    maxsize: 10MB
+
 components:
   behandling:
     type: object
@@ -165,3 +175,55 @@ content:
         fields:
           - { name: norsk, label: Tekst på norsk, type: text, required: true }
           - { name: engelsk, label: Tekst på engelsk, type: text, required: true }
+
+  - name: galleri
+    label: Galleriet
+    type: file
+    path: content/galleri.json
+    fields:
+      - name: bilder
+        label: Bilder og videoer
+        description: Rekkefølgen her er rekkefølgen på siden. Dra i en rad for å flytte den.
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {oyefarge} øyne – {beskrivelse}"
+        fields:
+          - name: bilde
+            label: Bilde
+            description: JPG eller PNG. Stående bilder beskjæres mot midten.
+            type: image
+            required: true
+          - name: oyefarge
+            label: Øyefarge
+            type: select
+            required: true
+            options:
+              values:
+                - Brune
+                - Mørkebrune
+                - Lysebrune
+                - Nøttebrune
+                - Blå
+                - Blågrå
+                - Grå
+                - Grågrønne
+                - Grønne
+          - name: loft
+            label: Vippeløft
+            description: Slå på hvis bildet viser vippeløft. Ellers vises det som vippeextensions.
+            type: boolean
+            default: false
+          - name: beskrivelse
+            label: Beskrivelse (valgfri)
+            description: For skjermlesere og søk. Står den tom, lages den av øyefargen.
+            type: string
+          - name: beskrivelseEngelsk
+            label: Beskrivelse på engelsk (valgfri)
+            type: string
+          # Satt av utvikler på videoer. Skjult, så den beholdes ved lagring.
+          - name: video
+            type: string
+            hidden: true

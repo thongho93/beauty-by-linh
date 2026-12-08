@@ -8,23 +8,28 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useI18n } from "@/i18n";
 
-const filters = [
+const allFilters = [
   { key: "alle", shows: () => true },
   { key: "extensions", shows: (item: GalleryItem) => !item.loft },
-  { key: "loft", shows: (item: GalleryItem) => Boolean(item.loft) },
+  { key: "loft", shows: (item: GalleryItem) => item.loft },
 ] as const;
+
+// Et filter uten bilder vises ikke.
+const filters = allFilters.filter((filter) => galleryItems.some(filter.shows));
 
 /**
  * Studioet: ett bilde stort om gangen, og alle de andre som små utsnitt ved siden av
  * (laptop) eller under (mobil og nettbrett).
  */
 export default function Galleri() {
-  const { t } = useI18n();
-  const [filter, setFilter] = useState<(typeof filters)[number]>(filters[0]);
+  const { t, lang } = useI18n();
+  const [filter, setFilter] = useState(filters[0]);
   const [index, setIndex] = useState(0);
   const items = galleryItems.filter(filter.shows);
   const current = items[index];
   const treatment = current.loft ? t.gallery.filters.loft : t.gallery.filters.extensions;
+  const describe = (item: GalleryItem) =>
+    item.alt[lang] || t.gallery.describe(t.gallery.eyes[item.eyes], item.loft);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const strip = useRef<HTMLUListElement>(null);
 
@@ -121,13 +126,13 @@ export default function Galleri() {
             >
               {item.video ? (
                 <Clip
-                  clip={item}
+                  clip={{ ...item, alt: describe(item) }}
                   wrapperClassName="flex min-h-0 flex-col"
                   className="min-h-0 w-full object-contain"
                 />
               ) : (
                 <Photo
-                  photo={item}
+                  photo={{ ...item, alt: describe(item) }}
                   sizes="(min-width: 950px) 576px, 100vw"
                   loading={near ? "eager" : "lazy"}
                   className={`h-full w-full ${fit}`}
@@ -162,11 +167,11 @@ export default function Galleri() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? "true" : undefined}
-                aria-label={t.alt[item.altKey]}
+                aria-label={describe(item)}
                 className="relative block w-16 border border-transparent p-0.5 opacity-75 transition-[opacity,border-color] hover:opacity-100 focus-visible:opacity-100 aria-current:border-rose aria-current:opacity-100 min-[950px]:w-full"
               >
                 <img
-                  src={`/img/studio/${item.thumb}-t.webp`}
+                  src={item.thumb}
                   alt=""
                   width={160}
                   height={160}
