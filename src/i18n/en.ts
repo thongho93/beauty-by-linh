@@ -341,6 +341,9 @@ export const en: Dictionary = {
 
   contact: {
     heading: "Where to find me",
+    openingHours: (opens, closes) => [`Monday–Saturday: ${opens}–${closes}`, "Sunday: closed"],
+    openingHoursNote: "Opening hours are a guide only and may vary.",
+    openingHoursLink: "See available times on Timma",
     directions: [
       "Metro: Hellerud (lines 2 and 3), about 6 minutes' walk",
       "Bus: 66 and 76 to Klosterheim, about 8 minutes' walk",

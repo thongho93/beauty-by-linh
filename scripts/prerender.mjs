@@ -9,9 +9,17 @@ const template = await readFile("dist/index.html", "utf8");
 const seoBlock = /<!--seo-->[\s\S]*<!--\/seo-->/;
 const emptyRoot = '<div id="root"></div>';
 const htmlTag = '<html lang="nb">';
+const manifest = 'href="/app.webmanifest"';
 
-if (!seoBlock.test(template) || !template.includes(emptyRoot) || !template.includes(htmlTag)) {
-  throw new Error('index.html mangler <!--seo-->, en tom #root eller <html lang="nb">.');
+if (
+  !seoBlock.test(template) ||
+  !template.includes(emptyRoot) ||
+  !template.includes(htmlTag) ||
+  !template.includes(manifest)
+) {
+  throw new Error(
+    'index.html mangler <!--seo-->, en tom #root, <html lang="nb"> eller lenken til app.webmanifest.',
+  );
 }
 
 const pages = allPages();
@@ -25,6 +33,8 @@ for (const page of pages) {
 
   const html = template
     .replace(htmlTag, () => `<html lang="${page.lang}">`)
+    // Fra en engelsk side skal ikonet på hjemskjermen åpne den engelske forsiden.
+    .replace(manifest, () => (page.lang === "en" ? 'href="/app-en.webmanifest"' : manifest))
     .replace(seoBlock, () => renderHead(page) + preloads)
     .replace(emptyRoot, () => `<div id="root" data-page="${page.path}">${body}</div>`);
 

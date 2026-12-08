@@ -79,7 +79,7 @@ export const galleryItems: GalleryItem[] = [
   closeUp("8499", "grey", "photo8499"),
   closeUp("8396", "darkBrown", "photo8396"),
   whole(clips.volume, "volum", "brown"),
-  whole(photo("4382", 1162, 937, "photo4382"), "4382", "green"),
+  whole(photo("4382", 1111, 896, "photo4382"), "4382", "green"),
   closeUp("8398", "brown", "photo8398"),
   whole(clips.grey, "graa", "grey"),
   closeUp("8500", "grey", "photo8500"),

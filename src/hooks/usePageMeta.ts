@@ -24,6 +24,10 @@ export function usePageMeta(key: PageKey | null) {
     const page = pageMeta(key, lang);
     document.documentElement.lang = lang;
     document.title = page.title;
+    // Samme valg som i scripts/prerender.mjs: engelsk side gir engelsk ikon på hjemskjermen.
+    document.head
+      .querySelector('link[rel="manifest"]')
+      ?.setAttribute("href", lang === "en" ? "/app-en.webmanifest" : "/app.webmanifest");
     setTag(
       'meta[name="description"]',
       element("meta", "name", "description"),

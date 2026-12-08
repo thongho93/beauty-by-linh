@@ -3,7 +3,7 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "beauty-by-linh.vercel.app" }],
-      "destination": "https://lashesbylinh.netlify.app/:path*",
+      "destination": "https://www.lashesbylinh.no/:path*",
       "permanent": false
     }
   ],

@@ -108,6 +108,12 @@ export const business = {
   /** Fra Kartverkets adresseregister. */
   geo: { latitude: 59.90961, longitude: 10.82474 },
   timmaUrl: "https://timma.no/salong/lashes-by-linh",
+  /** Samme tider som i Googles bedriftsprofil. Søndag er stengt. */
+  openingHours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "10:00",
+    closes: "20:00",
+  },
   phone: "92 34 58 17",
   phoneHref: "+4792345817",
   email: "nguyentruclinh.hcm@gmail.com",

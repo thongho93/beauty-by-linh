@@ -353,6 +353,12 @@ export const nb = {
 
   contact: {
     heading: "Her finner du meg",
+    openingHours: (opens: string, closes: string) => [
+      `Mandag–lørdag: ${opens}–${closes}`,
+      "Søndag: stengt",
+    ],
+    openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
+    openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */
     directions: [
       "T-bane: Hellerud (linje 2 og 3), ca. 6 minutter å gå",
