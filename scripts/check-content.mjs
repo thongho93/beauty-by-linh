@@ -1,0 +1,199 @@
+// Kontrollerer innholdet i content/ før bygg. Feltene der endres i skjemaer, så en skrivefeil
+// skal stoppe publiseringen med en forklaring, ikke havne på nettsiden.
+import { readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const contentDir = process.argv[2] ?? fileURLToPath(new URL("../content", import.meta.url));
+
+const priceFiles = {
+  "priser/nytt-sett.json": [
+    "classicNew",
+    "classicPlusNew",
+    "volumeNew",
+    "mixNew",
+    "megaNew",
+    "brownAddOn",
+  ],
+  "priser/pafyll.json": [
+    "classicRefill",
+    "classicPlusRefill",
+    "volumeRefill",
+    "mixRefill",
+    "megaRefill",
+    "quickClassic",
+    "quickVolume",
+  ],
+  "priser/loft-og-farge.json": ["lift", "liftTint", "tint", "removal"],
+};
+
+// Uten én synlig i hver gruppe får sidene hull: stilvelgeren, «fra»-prisene og løftsiden.
+const mustShowOne = [
+  [
+    "priser/nytt-sett.json",
+    ["classicNew", "volumeNew", "mixNew", "megaNew"],
+    "Minst ett av Klassisk, Volum, Mix / wispy og Mega volum må vises.",
+  ],
+  ["priser/pafyll.json", priceFiles["priser/pafyll.json"], "Minst ett påfyll må vises."],
+  [
+    "priser/loft-og-farge.json",
+    ["lift", "liftTint"],
+    "Minst ett av vippeløft med og uten farging må vises.",
+  ],
+];
+
+const errors = [];
+const shown = (value) => (value === undefined ? "tomt" : JSON.stringify(value));
+
+function check(ok, where, rule, value) {
+  if (!ok) errors.push(`${where}: ${rule} (nå: ${shown(value)})`);
+}
+
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isWhole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+const isNumber = (value, min, max) => typeof value === "number" && value >= min && value <= max;
+const isOptionalBoolean = (value) => value === undefined || typeof value === "boolean";
+const isTime = (value) => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+
+async function read(file) {
+  const path = join(contentDir, file);
+  try {
+    const data = JSON.parse(await readFile(path, "utf8"));
+    if (data && typeof data === "object") return data;
+    throw new Error("innholdet er ikke et objekt");
+  } catch (error) {
+    errors.push(`${relative(process.cwd(), path)}: kan ikke leses (${error.message})`);
+    return null;
+  }
+}
+
+for (const [file, ids] of Object.entries(priceFiles)) {
+  const data = await read(file);
+  if (!data) continue;
+
+  for (const id of ids) {
+    const item = data[id];
+    if (!item) {
+      errors.push(`${file}: behandlingen ${id} mangler. Skjul den i stedet for å fjerne den.`);
+      continue;
+    }
+
+    const where = (field) => `${file} → ${item.navn || id} → ${field}`;
+    check(isWhole(item.pris, 1, 20000), where("Pris"), "må være et helt tall i kroner", item.pris);
+    check(
+      isWhole(item.minutter, 5, 480),
+      where("Varighet"),
+      "må være et helt antall minutter, 5–480",
+      item.minutter,
+    );
+    for (const [key, label] of [
+      ["navn", "Navn på norsk"],
+      ["forklaring", "Forklaring på norsk"],
+      ["navnEngelsk", "Navn på engelsk"],
+      ["forklaringEngelsk", "Forklaring på engelsk"],
+      ["timma", "Navnet hos Timma (norsk)"],
+      ["timmaEngelsk", "Navnet hos Timma (engelsk)"],
+    ]) {
+      check(isText(item[key]), where(label), "kan ikke være tomt", item[key]);
+    }
+    check(isOptionalBoolean(item.skjult), where("Skjul"), "må være av eller på", item.skjult);
+  }
+
+  for (const [groupFile, group, message] of mustShowOne) {
+    if (groupFile === file && group.every((id) => data[id]?.skjult === true)) {
+      errors.push(`${file}: ${message}`);
+    }
+  }
+}
+
+const salon = await read("salong.json");
+if (salon) {
+  const where = (field) => `salong.json → ${field}`;
+  const address = salon.adresse ?? {};
+  check(isText(address.gate), where("Gate"), "kan ikke være tomt", address.gate);
+  check(
+    /^\d{4}$/.test(address.postnummer ?? ""),
+    where("Postnummer"),
+    "må være fire siffer",
+    address.postnummer,
+  );
+  check(isText(address.sted), where("Poststed"), "kan ikke være tomt", address.sted);
+  check(
+    isNumber(address.breddegrad, 57, 72),
+    where("Breddegrad"),
+    "må være et tall i Norge, for eksempel 59.90961",
+    address.breddegrad,
+  );
+  check(
+    isNumber(address.lengdegrad, 4, 32),
+    where("Lengdegrad"),
+    "må være et tall i Norge, for eksempel 10.82474",
+    address.lengdegrad,
+  );
+
+  check(
+    typeof salon.telefon === "string" &&
+      /^(\d{8}|\+\d{8,15})$/.test(salon.telefon.replace(/ /g, "")),
+    where("Telefon"),
+    "må være åtte siffer, eller starte med + og landkode",
+    salon.telefon,
+  );
+  check(
+    /^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(salon.instagram ?? ""),
+    where("Instagram"),
+    "må være hele adressen, for eksempel https://www.instagram.com/lash_by_lin/",
+    salon.instagram,
+  );
+
+  for (const [key, label] of [
+    ["hverdager", "Mandag–fredag"],
+    ["lordag", "Lørdag"],
+    ["sondag", "Søndag"],
+  ]) {
+    const day = salon.apningstider?.[key];
+    if (!day) {
+      errors.push(`${where(label)}: mangler`);
+      continue;
+    }
+    check(
+      isOptionalBoolean(day.stengt),
+      where(`${label} → Stengt`),
+      "må være av eller på",
+      day.stengt,
+    );
+    if (day.stengt === true) continue;
+    check(isTime(day.fra), where(`${label} → Åpner`), "skrives som 10:00", day.fra);
+    check(isTime(day.til), where(`${label} → Stenger`), "skrives som 20:00", day.til);
+    if (isTime(day.fra) && isTime(day.til)) {
+      check(
+        day.til > day.fra,
+        where(`${label} → Stenger`),
+        "må være etter åpningstidspunktet",
+        day.til,
+      );
+    }
+  }
+
+  check(
+    isWhole(salon.antallOmtaler, 0, 100000),
+    where("Antall omtaler"),
+    "må være et helt tall",
+    salon.antallOmtaler,
+  );
+  for (const [key, label] of [
+    ["norsk", "norsk"],
+    ["engelsk", "engelsk"],
+  ]) {
+    const text = salon.avbestilling?.[key];
+    check(isText(text), where(`Avbestilling på ${label}`), "kan ikke være tomt", text);
+  }
+}
+
+if (errors.length) {
+  console.error(`\nInnholdet har ${errors.length} feil, så siden ble ikke publisert:\n`);
+  console.error(errors.map((error) => `  • ${error}`).join("\n"));
+  console.error("\nRett feltene i skjemaet og lagre på nytt.\n");
+  process.exit(1);
+}
+
+console.log("Innholdet er kontrollert");

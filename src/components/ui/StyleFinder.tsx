@@ -35,10 +35,12 @@ export default function StyleFinder() {
             <dt className="text-sm text-mist">{t.styles.newSet}</dt>
             <dd className="text-2xl font-semibold">{price[selected.newId]}</dd>
           </div>
-          <div>
-            <dt className="text-sm text-mist">{t.styles.refill}</dt>
-            <dd className="text-2xl font-semibold">{price[selected.refillId]}</dd>
-          </div>
+          {selected.refillId ? (
+            <div>
+              <dt className="text-sm text-mist">{t.styles.refill}</dt>
+              <dd className="text-2xl font-semibold">{price[selected.refillId]}</dd>
+            </div>
+          ) : null}
         </dl>
         <BookingLink href={timmaService(selected.newId, timmaLanguage)} className="btn-primary">
           {t.styles.book(name)}

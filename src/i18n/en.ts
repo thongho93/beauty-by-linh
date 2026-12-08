@@ -1,5 +1,13 @@
 // All English text. Typen sørger for at ingenting fra nb.ts mangler.
-import { lowestLiftPrice, lowestNewSetPrice, price } from "@/data/siteContent";
+import {
+  business,
+  cancellation,
+  isVisible,
+  lowestLiftPrice,
+  lowestNewSetPrice,
+  price,
+  priceTexts,
+} from "@/data/siteContent";
 import type { Dictionary } from "./nb";
 
 const refillPolicy =
@@ -49,7 +57,7 @@ export const en: Dictionary = {
   meta: {
     home: {
       title: "Lashes by Linh | Lash extensions and lash lift in Bryn, Oslo",
-      description: `Lash extensions from ${lowestNewSetPrice} and lash lift from ${lowestLiftPrice} with Linh at Fyrstikkbakken 14C, Bryn in Oslo. See prices and book a time.`,
+      description: `Lash extensions from ${lowestNewSetPrice} and lash lift from ${lowestLiftPrice} with Linh at ${business.street}, Bryn in Oslo. See prices and book a time.`,
     },
     tjenester: {
       title: "Lash treatments in Bryn, Oslo | Lashes by Linh",
@@ -70,8 +78,7 @@ export const en: Dictionary = {
     },
     kontakt: {
       title: "Contact and directions, Bryn in Oslo | Lashes by Linh",
-      description:
-        "Fyrstikkbakken 14C, 0667 Oslo. How to get there by metro, bus and train, and how to call or text Lashes by Linh.",
+      description: `${business.street}, ${business.city}. How to get there by metro, bus and train, and how to call or text Lashes by Linh.`,
     },
     galleri: {
       title: "Lash extension and lash lift photos | Lashes by Linh",
@@ -117,8 +124,7 @@ export const en: Dictionary = {
     heading: "Prices",
     giftCard: "Gift card",
     goodToKnow: "Good to know",
-    cancellation:
-      "Please cancel well before your appointment. A fee may apply to late cancellations.",
+    cancellation: cancellation.en,
     viaTimma: "You book and pay through Timma.",
     deposit: "Pay deposit",
     refillPolicy,
@@ -130,25 +136,7 @@ export const en: Dictionary = {
         intro: "For your own lashes. The lift lasts about 4–8 weeks.",
       },
     },
-    items: {
-      classicNew: { name: "Classic", note: "Natural" },
-      classicPlusNew: { name: "Classic Plus", note: "A little fuller" },
-      volumeNew: { name: "Volume 2D–8D", note: "Full and soft" },
-      mixNew: { name: "Mix / wispy", note: "Airy with spikes" },
-      megaNew: { name: "Mega volume", note: "Fullest" },
-      brownAddOn: { name: "Brown lashes", note: "Add-on to a new set" },
-      classicRefill: { name: "Classic", note: "Within 3 weeks" },
-      classicPlusRefill: { name: "Classic Plus", note: "Within 3 weeks" },
-      volumeRefill: { name: "Volume", note: "Within 3 weeks" },
-      mixRefill: { name: "Mix / wispy", note: "Within 3 weeks" },
-      megaRefill: { name: "Mega volume", note: "2–3 weeks" },
-      quickClassic: { name: "Quick infill, classic", note: "Within 2 weeks" },
-      quickVolume: { name: "Quick infill, volume or mix", note: "Within 2 weeks" },
-      lift: { name: "Lash lift", note: "Curl without colour" },
-      liftTint: { name: "Lash lift with tint", note: "Curl and colour" },
-      tint: { name: "Lash tint", note: "Colour only" },
-      removal: { name: "Extension removal", note: "Gentle removal" },
-    },
+    items: priceTexts("en"),
     duration: (minutes) =>
       [
         minutes >= 60 ? `${Math.floor(minutes / 60)} h` : "",
@@ -234,10 +222,14 @@ export const en: Dictionary = {
     faqs: [
       { q: "How long does a lash lift last?", a: "About 4–8 weeks." },
       { q: "How long does the treatment take?", a: "Set aside about 1 hour." },
-      {
-        q: "Can I have my lashes tinted at the same time?",
-        a: `Yes. A lash lift with tint costs ${price.liftTint}, compared with ${price.lift} without.`,
-      },
+      ...(isVisible("lift") && isVisible("liftTint")
+        ? [
+            {
+              q: "Can I have my lashes tinted at the same time?",
+              a: `Yes. A lash lift with tint costs ${price.liftTint}, compared with ${price.lift} without.`,
+            },
+          ]
+        : []),
       {
         q: "What is the difference between a lash lift and lash extensions?",
         a: "A lash lift curls your own lashes upwards. With lash extensions, new lashes are attached to your own, which adds length and volume, and they need an infill every 2–3 weeks.",
@@ -364,10 +356,9 @@ export const en: Dictionary = {
     hoursTitle: "Opening hours",
     travelTitle: "Getting here",
     contactTitle: "Contact",
-    openingHours: (opens, closes) => [
-      { days: "Monday–Saturday", hours: `${opens}–${closes}` },
-      { days: "Sunday", hours: "Closed" },
-    ],
+    days: { mon: "Monday", fri: "Friday", sat: "Saturday", sun: "Sunday" },
+    dayRange: (from, to) => (from === to ? from : `${from}–${to}`),
+    closed: "Closed",
     openingHoursNote: "Opening hours are a guide only and may vary.",
     openingHoursLink: "See available times on Timma",
     directions: [

@@ -1,0 +1,46 @@
+{
+  "lift": {
+    "pris": 699,
+    "minutter": 60,
+    "navn": "Vippeløft",
+    "forklaring": "Bøy uten farge",
+    "navnEngelsk": "Lash lift",
+    "forklaringEngelsk": "Curl without colour",
+    "skjult": false,
+    "timma": "Vippeløft",
+    "timmaEngelsk": "Permanent lift of lashes"
+  },
+  "liftTint": {
+    "pris": 799,
+    "minutter": 60,
+    "navn": "Vippeløft med farging",
+    "forklaring": "Bøy og farge",
+    "navnEngelsk": "Lash lift with tint",
+    "forklaringEngelsk": "Curl and colour",
+    "skjult": false,
+    "timma": "Permanent vippeløft og farging av vipper",
+    "timmaEngelsk": "Permanent lift & colouring of lashes"
+  },
+  "tint": {
+    "pris": 199,
+    "minutter": 30,
+    "navn": "Farging av vipper",
+    "forklaring": "Bare farge",
+    "navnEngelsk": "Lash tint",
+    "forklaringEngelsk": "Colour only",
+    "skjult": false,
+    "timma": "Farging av vipper",
+    "timmaEngelsk": "Lash Tint"
+  },
+  "removal": {
+    "pris": 199,
+    "minutter": 25,
+    "navn": "Fjerning av extensions",
+    "forklaring": "Skånsom fjerning",
+    "navnEngelsk": "Extension removal",
+    "forklaringEngelsk": "Gentle removal",
+    "skjult": false,
+    "timma": "Fjerning av vippe extensions",
+    "timmaEngelsk": "Removal of Lash Extensions"
+  }
+}

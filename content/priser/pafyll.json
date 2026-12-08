@@ -1,0 +1,79 @@
+{
+  "classicRefill": {
+    "pris": 699,
+    "minutter": 75,
+    "navn": "Klassisk",
+    "forklaring": "Under 3 uker",
+    "navnEngelsk": "Classic",
+    "forklaringEngelsk": "Within 3 weeks",
+    "skjult": false,
+    "timma": "Vippe extensions påfyll (klassisk) under 3uker",
+    "timmaEngelsk": "Infill (Classical)"
+  },
+  "classicPlusRefill": {
+    "pris": 799,
+    "minutter": 80,
+    "navn": "Klassisk pluss",
+    "forklaring": "Under 3 uker",
+    "navnEngelsk": "Classic Plus",
+    "forklaringEngelsk": "Within 3 weeks",
+    "skjult": false,
+    "timma": "Vippe extensions påfyll klassisk pluss",
+    "timmaEngelsk": "Eyelash extensions, refill Classic Plus set"
+  },
+  "volumeRefill": {
+    "pris": 899,
+    "minutter": 75,
+    "navn": "Volum",
+    "forklaring": "Under 3 uker",
+    "navnEngelsk": "Volume",
+    "forklaringEngelsk": "Within 3 weeks",
+    "skjult": false,
+    "timma": "Vippe extensions påfyll volum under 3uker",
+    "timmaEngelsk": "Lash extensions refill volume"
+  },
+  "mixRefill": {
+    "pris": 899,
+    "minutter": 75,
+    "navn": "Mix / wispy",
+    "forklaring": "Under 3 uker",
+    "navnEngelsk": "Mix / wispy",
+    "forklaringEngelsk": "Within 3 weeks",
+    "skjult": false,
+    "timma": "Vippe extensions påfyll wispy eller mix under 3uker",
+    "timmaEngelsk": "Infill (whispy or Mix)"
+  },
+  "megaRefill": {
+    "pris": 1299,
+    "minutter": 120,
+    "navn": "Mega volum",
+    "forklaring": "2–3 uker",
+    "navnEngelsk": "Mega volume",
+    "forklaringEngelsk": "2–3 weeks",
+    "skjult": false,
+    "timma": "Vippe extensions påfyll, Mega Volum",
+    "timmaEngelsk": "Refill Mega Volume"
+  },
+  "quickClassic": {
+    "pris": 599,
+    "minutter": 45,
+    "navn": "Rask påfyll klassisk",
+    "forklaring": "Under 2 uker",
+    "navnEngelsk": "Quick infill, classic",
+    "forklaringEngelsk": "Within 2 weeks",
+    "skjult": false,
+    "timma": "Rask påfyll under 2uker (klassisk)",
+    "timmaEngelsk": "Quick Infill (Classical)"
+  },
+  "quickVolume": {
+    "pris": 799,
+    "minutter": 60,
+    "navn": "Rask påfyll volum, mix",
+    "forklaring": "Under 2 uker",
+    "navnEngelsk": "Quick infill, volume or mix",
+    "forklaringEngelsk": "Within 2 weeks",
+    "skjult": false,
+    "timma": "Rask påfyll under 2uker (volum, mix, wispy)",
+    "timmaEngelsk": "Quick Infill (Volume)"
+  }
+}

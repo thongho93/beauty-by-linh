@@ -1,0 +1,68 @@
+{
+  "classicNew": {
+    "pris": 799,
+    "minutter": 75,
+    "navn": "Klassisk",
+    "forklaring": "Naturlig",
+    "navnEngelsk": "Classic",
+    "forklaringEngelsk": "Natural",
+    "skjult": false,
+    "timma": "Vippe extensions, nytt sett (klassisk)",
+    "timmaEngelsk": "Lash Extensions (Classical)"
+  },
+  "classicPlusNew": {
+    "pris": 899,
+    "minutter": 90,
+    "navn": "Klassisk pluss",
+    "forklaring": "Litt fyldigere",
+    "navnEngelsk": "Classic Plus",
+    "forklaringEngelsk": "A little fuller",
+    "skjult": false,
+    "timma": "Vippe extensions, nytt sett klassisk pluss",
+    "timmaEngelsk": "Eyelash extensions, new Classic Plus set"
+  },
+  "volumeNew": {
+    "pris": 999,
+    "minutter": 90,
+    "navn": "Volum 2D–8D",
+    "forklaring": "Fyldig og myk",
+    "navnEngelsk": "Volume 2D–8D",
+    "forklaringEngelsk": "Full and soft",
+    "skjult": false,
+    "timma": "Vippe extensions, nytt sett Volum 2D-8D",
+    "timmaEngelsk": "Vippe extensions, nytt sett Volum"
+  },
+  "mixNew": {
+    "pris": 999,
+    "minutter": 90,
+    "navn": "Mix / wispy",
+    "forklaring": "Luftig med spisser",
+    "navnEngelsk": "Mix / wispy",
+    "forklaringEngelsk": "Airy with spikes",
+    "skjult": false,
+    "timma": "Vippe extensions, nytt sett mix - wispy",
+    "timmaEngelsk": "Lash Extensions (mix, wispy)"
+  },
+  "megaNew": {
+    "pris": 1499,
+    "minutter": 120,
+    "navn": "Mega volum",
+    "forklaring": "Mest fylde",
+    "navnEngelsk": "Mega volume",
+    "forklaringEngelsk": "Fullest",
+    "skjult": false,
+    "timma": "Vippe extensions, Nytt sett Mega Volum",
+    "timmaEngelsk": "Nytt sett Mega Volume"
+  },
+  "brownAddOn": {
+    "pris": 20,
+    "minutter": 5,
+    "navn": "Brune vipper",
+    "forklaring": "Tillegg til nytt sett",
+    "navnEngelsk": "Brown lashes",
+    "forklaringEngelsk": "Add-on to a new set",
+    "skjult": false,
+    "timma": "Vipper Extensions nytt sett klassisk/volum/mix med brune vipper",
+    "timmaEngelsk": "Choose brown laáhes (add-on service)"
+  }
+}

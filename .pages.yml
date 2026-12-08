@@ -1,0 +1,167 @@
+# Skjemaene i Pages CMS (https://app.pagescms.org). Lagring der publiserer direkte på nettsiden.
+# Hver nøkkel i filene under content/ må være erklært her, ellers fjernes den ved lagring.
+# Reglene kontrolleres på nytt av scripts/check-content.mjs før siden bygges.
+
+components:
+  behandling:
+    type: object
+    fields:
+      - name: pris
+        label: Pris i kroner
+        description: Bare tallet, for eksempel 799. «kr» settes på automatisk.
+        type: number
+        required: true
+        options: { min: 1, max: 20000 }
+      - name: minutter
+        label: Varighet i minutter
+        type: number
+        required: true
+        options: { min: 5, max: 480 }
+      - name: navn
+        label: Navn på norsk
+        type: string
+        required: true
+      - name: forklaring
+        label: Kort forklaring på norsk
+        type: string
+        required: true
+      - name: navnEngelsk
+        label: Navn på engelsk
+        type: string
+        required: true
+      - name: forklaringEngelsk
+        label: Kort forklaring på engelsk
+        type: string
+        required: true
+      - name: skjult
+        label: Skjul behandlingen
+        description: Slå på for å ta den bort fra nettsiden. Husk å gjøre det samme hos Timma.
+        type: boolean
+        default: false
+      - name: timma
+        label: Navnet hos Timma (norsk)
+        description: Skriv det nøyaktig som hos Timma. Da ruller bestillingsknappen til riktig behandling.
+        type: string
+        required: true
+      - name: timmaEngelsk
+        label: Navnet hos Timma (engelsk side)
+        description: Slik det står når Timma vises på engelsk.
+        type: string
+        required: true
+
+  dag:
+    type: object
+    fields:
+      - name: stengt
+        label: Stengt
+        type: boolean
+        default: false
+      - name: fra
+        label: Åpner
+        description: For eksempel 10:00. Kan stå tomt når dagen er stengt.
+        type: string
+        pattern:
+          regex: '^([01]\d|2[0-3]):[0-5]\d$'
+          message: Skriv klokkeslettet som 10:00
+      - name: til
+        label: Stenger
+        description: For eksempel 20:00.
+        type: string
+        pattern:
+          regex: '^([01]\d|2[0-3]):[0-5]\d$'
+          message: Skriv klokkeslettet som 20:00
+
+content:
+  - name: priser
+    label: Priser
+    type: group
+    items:
+      - name: nytt-sett
+        label: Nytt sett
+        type: file
+        path: content/priser/nytt-sett.json
+        fields:
+          - { name: classicNew, component: behandling, label: Klassisk }
+          - { name: classicPlusNew, component: behandling, label: Klassisk pluss }
+          - { name: volumeNew, component: behandling, label: Volum }
+          - { name: mixNew, component: behandling, label: Mix / wispy }
+          - { name: megaNew, component: behandling, label: Mega volum }
+          - name: brownAddOn
+            component: behandling
+            label: Brune vipper (tillegg)
+            description: Prisen er et tillegg og vises med + foran.
+      - name: pafyll
+        label: Påfyll
+        type: file
+        path: content/priser/pafyll.json
+        fields:
+          - { name: classicRefill, component: behandling, label: Klassisk }
+          - { name: classicPlusRefill, component: behandling, label: Klassisk pluss }
+          - { name: volumeRefill, component: behandling, label: Volum }
+          - { name: mixRefill, component: behandling, label: Mix / wispy }
+          - { name: megaRefill, component: behandling, label: Mega volum }
+          - { name: quickClassic, component: behandling, label: Rask påfyll klassisk }
+          - { name: quickVolume, component: behandling, label: "Rask påfyll volum, mix" }
+      - name: loft-og-farge
+        label: Løft og farge
+        type: file
+        path: content/priser/loft-og-farge.json
+        fields:
+          - { name: lift, component: behandling, label: Vippeløft }
+          - { name: liftTint, component: behandling, label: Vippeløft med farging }
+          - { name: tint, component: behandling, label: Farging av vipper }
+          - { name: removal, component: behandling, label: Fjerning av extensions }
+
+  - name: salong
+    label: Åpningstider og kontakt
+    type: file
+    path: content/salong.json
+    fields:
+      - name: adresse
+        label: Adresse
+        type: object
+        fields:
+          - { name: gate, label: Gate og nummer, type: string, required: true }
+          - name: postnummer
+            label: Postnummer
+            type: string
+            required: true
+            pattern:
+              regex: '^\d{4}$'
+              message: Fire siffer
+          - { name: sted, label: Poststed, type: string, required: true }
+          - name: breddegrad
+            label: Breddegrad
+            description: Brukes av søkemotorer. Endre bare hvis du flytter. Høyreklikk på adressen i Google Maps for å finne tallene.
+            type: number
+            required: true
+          - { name: lengdegrad, label: Lengdegrad, type: number, required: true }
+      - name: telefon
+        label: Telefon
+        type: string
+        required: true
+      - name: instagram
+        label: Instagram
+        description: Hele adressen til profilen.
+        type: string
+        required: true
+      - name: apningstider
+        label: Åpningstider
+        description: Dager med like tider vises samlet, for eksempel «Mandag–lørdag».
+        type: object
+        fields:
+          - { name: hverdager, component: dag, label: Mandag–fredag }
+          - { name: lordag, component: dag, label: Lørdag }
+          - { name: sondag, component: dag, label: Søndag }
+      - name: antallOmtaler
+        label: Antall omtaler på Timma
+        type: number
+        required: true
+        options: { min: 0 }
+      - name: avbestilling
+        label: Avbestilling
+        description: Vises under «Godt å vite» på prissiden.
+        type: object
+        fields:
+          - { name: norsk, label: Tekst på norsk, type: text, required: true }
+          - { name: engelsk, label: Tekst på engelsk, type: text, required: true }

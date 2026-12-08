@@ -4,6 +4,7 @@
 import { dictionaries } from "@/i18n";
 import { defaultLang, langs, languages, type Lang } from "@/i18n/languages";
 import { pageKeys, routes, type PageKey } from "@/i18n/routes";
+import { openingSpecs } from "./openingHours";
 import { business, highestPrice, lowestPrice, price, priceCategories } from "./siteContent";
 
 // Hovedadressen i Netlify. Endres den, oppdater også vercel.json og public/_redirects.
@@ -44,6 +45,12 @@ const toNumber = (amount: string) => Number(amount.replace(/\D/g, ""));
 // Ingen stjerner her: Google godtar ikke at en bedrift merker opp omtaler om seg selv.
 function structuredData(lang: Lang) {
   const t = dictionaries[lang];
+  const hours = openingSpecs.map(({ days, opens, closes }) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: days,
+    opens,
+    closes,
+  }));
 
   return {
     "@context": "https://schema.org",
@@ -62,12 +69,7 @@ function structuredData(lang: Lang) {
       addressCountry: "NO",
     },
     geo: { "@type": "GeoCoordinates", ...business.geo },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: business.openingHours.days,
-      opens: business.openingHours.opens,
-      closes: business.openingHours.closes,
-    },
+    openingHoursSpecification: hours.length === 1 ? hours[0] : hours,
     sameAs: [business.instagramUrl, business.timmaUrl],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
