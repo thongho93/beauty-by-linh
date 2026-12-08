@@ -385,7 +385,7 @@ export const nb = {
     privacyText:
       "Meldinger fra skjemaet sendes via Netlify, som drifter nettsiden. Opplysningene brukes bare til å svare deg.",
     privacyAnalytics:
-      "Godtar du, bruker jeg Google Analytics til å se hvor mange som besøker siden, hvordan de fant den og hva de trykker på. Google lagrer da informasjonskapsler på enheten din i opptil to år, og kan behandle opplysningene utenfor EU/EØS. Du kan ombestemme deg når som helst.",
+      "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på. Google lagrer da informasjonskapsler på enheten din i opptil to år, og kan behandle opplysningene utenfor EU/EØS. Du kan når som helst endre eller trekke tilbake samtykket.",
     privacyRights: (email: string) =>
       `Lashes by Linh er ansvarlig for opplysningene. Be om innsyn eller sletting på ${email}. Du kan også klage til Datatilsynet.`,
     changeConsent: "Endre samtykke",
@@ -394,9 +394,9 @@ export const nb = {
 
   consent: {
     label: "Samtykke til informasjonskapsler",
-    title: "Kan jeg telle besøket ditt?",
-    text: "Godtar du, bruker jeg informasjonskapsler fra Google Analytics for å se hvordan siden brukes.",
-    more: "Les mer",
+    title: "Samtykke til informasjonskapsler",
+    text: "Vi ønsker å bruke informasjonskapsler fra Google Analytics for å analysere trafikken på nettsiden og forbedre den. Disse lagres kun dersom du samtykker.",
+    more: "Les mer om personvern",
     accept: "Godta",
     reject: "Avslå",
   },
