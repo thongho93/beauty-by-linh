@@ -1,10 +1,11 @@
 // Kontrollerer innholdet i content/ før bygg. Feltene der endres i skjemaer, så en skrivefeil
 // skal stoppe publiseringen med en forklaring, ikke havne på nettsiden.
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const contentDir = process.argv[2] ?? fileURLToPath(new URL("../content", import.meta.url));
+const project = fileURLToPath(new URL("..", import.meta.url));
+const contentDir = process.argv[2] ?? join(project, "content");
 
 const priceFiles = {
   "priser/nytt-sett.json": [
@@ -186,6 +187,59 @@ if (salon) {
   ]) {
     const text = salon.avbestilling?.[key];
     check(isText(text), where(`Avbestilling på ${label}`), "kan ikke være tomt", text);
+  }
+}
+
+const eyeColours = [
+  "Brune",
+  "Mørkebrune",
+  "Lysebrune",
+  "Nøttebrune",
+  "Blå",
+  "Blågrå",
+  "Grå",
+  "Grågrønne",
+  "Grønne",
+];
+const videos = ["brun", "graa", "loft", "mork", "volum"];
+const exists = (path) =>
+  access(join(project, path)).then(
+    () => true,
+    () => false,
+  );
+
+const gallery = await read("galleri.json");
+if (gallery && !(Array.isArray(gallery.bilder) && gallery.bilder.length)) {
+  errors.push("galleri.json: galleriet må ha minst ett bilde.");
+} else if (gallery) {
+  const seen = new Set();
+  for (const [index, item] of gallery.bilder.entries()) {
+    const where = (field) => `galleri.json → bilde ${index + 1} → ${field}`;
+    const file = item?.bilde;
+
+    if (typeof file !== "string" || !file.startsWith("/media/galleri/") || file.includes("..")) {
+      check(false, where("Bilde"), "velg et bilde", file);
+    } else if (!/\.(jpe?g|png|webp)$/i.test(file)) {
+      check(false, where("Bilde"), "må være JPG, PNG eller WebP", file);
+    } else {
+      check(await exists(file), where("Bilde"), "filen finnes ikke", file);
+      check(!seen.has(file), where("Bilde"), "ligger i galleriet to ganger", file);
+      seen.add(file);
+    }
+
+    check(eyeColours.includes(item?.oyefarge), where("Øyefarge"), "velg en farge", item?.oyefarge);
+    check(isOptionalBoolean(item?.loft), where("Vippeløft"), "må være av eller på", item?.loft);
+    for (const [key, label] of [
+      ["beskrivelse", "Beskrivelse"],
+      ["beskrivelseEngelsk", "Beskrivelse på engelsk"],
+    ]) {
+      const value = item?.[key];
+      check(value === undefined || typeof value === "string", where(label), "må være tekst", value);
+    }
+    if (item?.video) {
+      const known = videos.includes(item.video) && (await exists(`public/video/${item.video}.mp4`));
+      check(known, where("video"), "ukjent video", item.video);
+    }
   }
 }
 

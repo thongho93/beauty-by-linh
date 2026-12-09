@@ -28,3 +28,7 @@ dist-ssr
 !.env.example
 .claude/
 .vercel
+
+# Lages av scripts/prepare-gallery.mjs ved bygg
+public/galleri-ferdig/
+src/data/gallery.generated.json
