@@ -17,10 +17,10 @@ export default function HomePage() {
       <section className="mx-auto flex max-w-7xl flex-col min-[950px]:flex-row min-[950px]:gap-12 min-[950px]:px-12 min-[950px]:py-8">
         <div className="min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
           <Photo
-            photo={photos.brownWinged}
+            photo={photos.bothGrey}
             sizes="(min-width: 950px) 58vw, 100vw"
             fetchPriority="high"
-            className="h-[44svh] w-full object-cover object-[50%_55%] min-[950px]:col-span-2 min-[950px]:h-[min(48vh,420px)]"
+            className="aspect-[4/3] w-full object-cover min-[950px]:col-span-2 min-[950px]:aspect-auto min-[950px]:h-[min(48vh,420px)]"
           />
           {[photos.blueDense, photos.brownFull].map((photo) => (
             <Photo
@@ -81,7 +81,7 @@ export default function HomePage() {
             className="col-span-2 aspect-video w-full object-cover"
           />
           <Photo
-            photo={photos.bothGrey}
+            photo={photos.naturalCurl}
             sizes="(min-width: 768px) 500px, 1px"
             loading="lazy"
             className="col-span-2 hidden aspect-video w-full object-cover md:block"
