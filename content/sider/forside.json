@@ -1,0 +1,58 @@
+{
+  "overskrift": {
+    "norsk": "Vipper formet etter øyet ditt",
+    "engelsk": "Lashes shaped to your eyes"
+  },
+  "innledning": {
+    "norsk": "Vippeextensions, vippeløft og farging hos Linh på Bryn i Oslo.",
+    "engelsk": "Lash extensions, lash lift and tint with Linh in Bryn, Oslo."
+  },
+  "behandlinger": {
+    "overskrift": {
+      "norsk": "Behandlinger",
+      "engelsk": "Treatments"
+    },
+    "vippeextensions": {
+      "tittel": {
+        "norsk": "Vippeextensions",
+        "engelsk": "Lash extensions"
+      },
+      "sammendrag": {
+        "norsk": "Fire stiler, fra naturlig til fyldig",
+        "engelsk": "Four styles, from natural to full"
+      },
+      "beskrivelse": {
+        "norsk": "Fyldige vipper tilpasset øyet ditt, fra naturlig volumøkning til dramatisk effekt.",
+        "engelsk": "Fuller lashes shaped to your eyes, from a natural boost to a dramatic look."
+      }
+    },
+    "vippeloft": {
+      "tittel": {
+        "norsk": "Vippeløft",
+        "engelsk": "Lash lift"
+      },
+      "sammendrag": {
+        "norsk": "Løfter dine egne vipper i 4–8 uker",
+        "engelsk": "Lifts your own lashes for 4–8 weeks"
+      },
+      "beskrivelse": {
+        "norsk": "Løfter og krummer dine naturlige vipper for en åpen, frisk effekt uten extensions.",
+        "engelsk": "Lifts and curls your natural lashes for an open, fresh look without extensions."
+      }
+    },
+    "farging": {
+      "tittel": {
+        "norsk": "Farging av vipper",
+        "engelsk": "Lash tint"
+      },
+      "sammendrag": {
+        "norsk": "Definert blikk uten maskara",
+        "engelsk": "Defined eyes without mascara"
+      },
+      "beskrivelse": {
+        "norsk": "Gir vippene dybde og farge, slik at du slipper maskara til hverdags.",
+        "engelsk": "Gives your lashes depth and colour, so you can skip mascara day to day."
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 // All English text. Typen sørger for at ingenting fra nb.ts mangler.
+import { pageTexts, withTintFaq } from "@/data/pageTexts";
 import {
   business,
   cancellation,
@@ -10,8 +11,7 @@ import {
 } from "@/data/siteContent";
 import type { Dictionary } from "./nb";
 
-const refillPolicy =
-  "Infills are only for lashes applied here. If you have lashes from another salon, we remove them and apply a new set.";
+const texts = pageTexts("en");
 
 export const en: Dictionary = {
   common: {
@@ -92,50 +92,26 @@ export const en: Dictionary = {
   },
 
   home: {
-    heading: "Lashes shaped to your eyes",
-    intro: "Lash extensions, lash lift and tint with Linh in Bryn, Oslo.",
+    ...texts.home,
     newSetFrom: `New set from ${lowestNewSetPrice}.`,
     whatToDo: "What would you like?",
     allMedia: "See all photos and videos",
   },
 
   services: {
-    heading: "Treatments",
+    ...texts.services,
     allPrices: "See all prices",
-    extensions: {
-      title: "Lash extensions",
-      summary: "Four styles, from natural to full",
-      description: "Fuller lashes shaped to your eyes, from a natural boost to a dramatic look.",
-    },
-    lift: {
-      title: "Lash lift",
-      summary: "Lifts your own lashes for 4–8 weeks",
-      description:
-        "Lifts and curls your natural lashes for an open, fresh look without extensions.",
-    },
-    tint: {
-      title: "Lash tint",
-      summary: "Defined eyes without mascara",
-      description: "Gives your lashes depth and colour, so you can skip mascara day to day.",
-    },
   },
 
   prices: {
-    heading: "Prices",
+    heading: texts.prices.heading,
     giftCard: "Gift card",
     goodToKnow: "Good to know",
     cancellation: cancellation.en,
     viaTimma: "You book and pay through Timma.",
     deposit: "Pay deposit",
-    refillPolicy,
-    categories: {
-      nytt: { title: "New set", intro: "Your first time, or after old lashes have been removed." },
-      pafyll: { title: "Infill", intro: "Come back within 2–3 weeks to keep the set full." },
-      loft: {
-        title: "Lift and tint",
-        intro: "For your own lashes. The lift lasts about 4–8 weeks.",
-      },
-    },
+    refillPolicy: texts.prices.refillPolicy,
+    categories: texts.prices.categories,
     items: priceTexts("en"),
     duration: (minutes) =>
       [
@@ -152,101 +128,38 @@ export const en: Dictionary = {
     refill: "Infill",
     book: (name) => `Book ${name.toLowerCase()}`,
     drawing: (name) => `Drawing of ${name}: extensions in pink, your own lashes in white`,
-    klassisk: {
-      name: "Classic",
-      description:
-        "One extension on each of your own lashes. Adds length and definition without looking done up.",
-    },
-    volum: {
-      name: "Volume",
-      description: "A fine fan of 2–8 extensions per lash. Fuller, but still soft.",
-    },
-    mix: {
-      name: "Mix / wispy",
-      description:
-        "We alternate single lashes and fans. Gives an airy look with clear, defined spikes.",
-    },
-    mega: {
-      name: "Mega volume",
-      description: "Up to 20 ultra-fine extensions per lash. The fullest look.",
-    },
+    ...texts.styles,
   },
 
-  extensionsPage: {
-    heading: "Lash extensions in Oslo",
-    intro:
-      "How full would you like them? Tap a style to see the difference. Not sure? We will find the right one together when you arrive.",
-    beforeHeading: "Before your visit",
-    before:
-      "Come without mascara and eye make-up, and skip eye cream and oils the day before. A new set takes from 1 hour 15 minutes to 2 hours, and you lie with your eyes closed the whole time.",
-    steps: [
-      {
-        title: "Consultation",
-        text: "We go through what you want and how your lashes are doing, and suggest a style and length.",
-      },
-      {
-        title: "Preparation",
-        text: "Your eyes are cleansed, and the lower lashes are gently taped out of the way.",
-      },
-      {
-        title: "Application",
-        text: "Extensions are attached one by one to your own lashes with medically approved glue.",
-      },
-      {
-        title: "Drying and finish",
-        text: "The glue sets, you see the result and get tips for care at home.",
-      },
-    ],
-    faqs: [
-      {
-        q: "How long do lash extensions last?",
-        a: "Usually 3–5 weeks, depending on your lash growth cycle and care. We recommend an infill every 2–3 weeks.",
-      },
-      {
-        q: "Do extensions damage my own lashes?",
-        a: "No. Applied with the right products and technique, lash extensions are safe for your own lashes.",
-      },
-      {
-        q: "Can I wear mascara on extensions?",
-        a: "We do not recommend it, because mascara can break down the glue. The set already looks full.",
-      },
-      { q: "Do you do infills on sets from other salons?", a: refillPolicy },
-    ],
-  },
+  extensionsPage: texts.extensionsPage,
 
   liftPage: {
-    heading: "Lash lift in Oslo",
-    intro:
-      "A lash lift curls your own lashes upwards, without extensions. Your eyes look more open for about 4–8 weeks. Linh welcomes you in Bryn.",
+    heading: texts.liftPage.heading,
+    intro: texts.liftPage.intro,
     seeExtensions: "Would you rather have more length and volume? See lash extensions",
-    faqs: [
-      { q: "How long does a lash lift last?", a: "About 4–8 weeks." },
-      { q: "How long does the treatment take?", a: "Set aside about 1 hour." },
-      ...(isVisible("lift") && isVisible("liftTint")
+    faqs: withTintFaq(
+      texts.liftPage.faqs,
+      isVisible("lift") && isVisible("liftTint")
         ? [
             {
               q: "Can I have my lashes tinted at the same time?",
               a: `Yes. A lash lift with tint costs ${price.liftTint}, compared with ${price.lift} without.`,
             },
           ]
-        : []),
-      {
-        q: "What is the difference between a lash lift and lash extensions?",
-        a: "A lash lift curls your own lashes upwards. With lash extensions, new lashes are attached to your own, which adds length and volume, and they need an infill every 2–3 weeks.",
-      },
-    ],
+        : [],
+    ),
   },
 
   giftCard: {
-    heading: "Gift card",
-    text: "Choose the amount yourself. The gift card arrives as a PDF by email and is valid for 12 months.",
+    heading: texts.giftCard.heading,
+    text: texts.giftCard.text,
     buy: "Buy gift card",
   },
 
   bar: { nytt: "New set", pafyll: "Infill", loft: "Lash lift" },
 
   reviews: {
-    heading: "What you can expect",
+    heading: texts.reviewsHeading,
     score: "5.0",
     count: (count) => [`${count} reviews`, "on Timma"],
     badge: "Top rated on Timma 2026 by our customers",
@@ -302,7 +215,7 @@ export const en: Dictionary = {
   },
 
   gallery: {
-    heading: ["Results", "by Linh"],
+    heading: texts.galleryHeading,
     filters: { alle: "All", extensions: "Lash extensions", loft: "Lash lift" },
     choose: "Choose a photo",
     describe: (eyes, loft) => `${eyes} with ${loft ? "a lash lift" : "lash extensions"}`,
@@ -333,7 +246,7 @@ export const en: Dictionary = {
   },
 
   contact: {
-    heading: "Where to find me",
+    heading: texts.contactHeading,
     addressTitle: "Address",
     hoursTitle: "Opening hours",
     travelTitle: "Getting here",
