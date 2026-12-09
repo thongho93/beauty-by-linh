@@ -1,4 +1,4 @@
-// Det som er likt på alle språk: priser, lenker, adresser og bilder. All tekst ligger i src/i18n.
+// Det som er likt på alle språk: priser, lenker, adresser og bilder. Tekst ligger i src/i18n og content/sider.
 // Priser, behandlingsnavn, adresse, telefon og åpningstider ligger i content/ og endres i
 // skjemaene (.pages.yml). Prisene bør være de samme som hos Timma, der kundene bestiller.
 import type { AltKey } from "@/i18n/nb";

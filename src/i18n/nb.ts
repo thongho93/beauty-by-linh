@@ -1,4 +1,7 @@
 // All norsk tekst. Denne filen er malen: de andre språkene må ha nøyaktig de samme feltene.
+// Overskrifter, innledninger, spørsmål og svar og behandlingsbeskrivelser ligger i
+// content/sider og endres i skjemaene. De hentes inn via pageTexts().
+import { pageTexts, withTintFaq } from "@/data/pageTexts";
 import {
   business,
   cancellation,
@@ -9,8 +12,7 @@ import {
   priceTexts,
 } from "@/data/siteContent";
 
-const refillPolicy =
-  "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.";
+const texts = pageTexts("nb");
 
 export const nb = {
   common: {
@@ -92,51 +94,26 @@ export const nb = {
   },
 
   home: {
-    heading: "Vipper formet etter øyet ditt",
-    intro: "Vippeextensions, vippeløft og farging hos Linh på Bryn i Oslo.",
+    ...texts.home,
     newSetFrom: `Nytt sett fra ${lowestNewSetPrice}.`,
     whatToDo: "Hva vil du gjøre?",
     allMedia: "Se alle bilder og videoer",
   },
 
   services: {
-    heading: "Behandlinger",
+    ...texts.services,
     allPrices: "Se alle priser",
-    extensions: {
-      title: "Vippeextensions",
-      summary: "Fire stiler, fra naturlig til fyldig",
-      description:
-        "Fyldige vipper tilpasset øyet ditt, fra naturlig volumøkning til dramatisk effekt.",
-    },
-    lift: {
-      title: "Vippeløft",
-      summary: "Løfter dine egne vipper i 4–8 uker",
-      description:
-        "Løfter og krummer dine naturlige vipper for en åpen, frisk effekt uten extensions.",
-    },
-    tint: {
-      title: "Farging av vipper",
-      summary: "Definert blikk uten maskara",
-      description: "Gir vippene dybde og farge, slik at du slipper maskara til hverdags.",
-    },
   },
 
   prices: {
-    heading: "Priser",
+    heading: texts.prices.heading,
     giftCard: "Gavekort",
     goodToKnow: "Godt å vite",
     cancellation: cancellation.nb,
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
-    refillPolicy,
-    categories: {
-      nytt: { title: "Nytt sett", intro: "Første gang, eller etter at gamle vipper er fjernet." },
-      pafyll: { title: "Påfyll", intro: "Kom tilbake innen 2–3 uker for å holde settet fyldig." },
-      loft: {
-        title: "Løft og farge",
-        intro: "For dine egne vipper. Løftet holder omtrent 4–8 uker.",
-      },
-    },
+    refillPolicy: texts.prices.refillPolicy,
+    categories: texts.prices.categories,
     items: priceTexts("nb"),
     /** For eksempel «1 t 15 min». */
     duration: (minutes: number) =>
@@ -154,103 +131,40 @@ export const nb = {
     refill: "Påfyll",
     book: (name: string) => `Bestill ${name.toLowerCase()}`,
     drawing: (name: string) => `Tegning av ${name}: extensions i rosa, egne vipper i hvitt`,
-    klassisk: {
-      name: "Klassisk",
-      description:
-        "Én extension på hver av dine egne vipper. Gir lengde og definisjon uten å se pyntet ut.",
-    },
-    volum: {
-      name: "Volum",
-      description: "En tynn vifte på 2–8 extensions per vippe. Fyldigere, men fortsatt mykt.",
-    },
-    mix: {
-      name: "Mix / wispy",
-      description:
-        "Vi veksler mellom enkle vipper og vifter. Gir et luftig uttrykk med tydelige spisser.",
-    },
-    mega: {
-      name: "Mega volum",
-      description: "Opptil 20 ultratynne extensions per vippe. Det fyldigste uttrykket.",
-    },
+    ...texts.styles,
   },
 
-  extensionsPage: {
-    heading: "Vippeextensions i Oslo",
-    intro:
-      "Hvor fyldig vil du ha det? Trykk på en stil for å se forskjellen. Usikker? Vi finner den riktige sammen når du kommer.",
-    beforeHeading: "Før timen",
-    before:
-      "Kom uten maskara og øyesminke, og dropp øyekrem og oljer dagen før. Et nytt sett tar fra 1 time og 15 minutter til 2 timer, og du ligger med øynene lukket hele veien.",
-    steps: [
-      {
-        title: "Konsultasjon",
-        text: "Vi kartlegger ønskene dine og vippenes tilstand, og anbefaler stil og lengde.",
-      },
-      {
-        title: "Forberedelse",
-        text: "Øynene renses, og de nedre vippene tapes forsiktig for å holde dem unna.",
-      },
-      {
-        title: "Påsetting",
-        text: "Extensions festes én og én på dine egne vipper med medisinsk godkjent lim.",
-      },
-      {
-        title: "Tørking og avslutning",
-        text: "Limet tørker, du ser resultatet og får tips til stell hjemme.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Hvor lenge varer vippeextensions?",
-        a: "Vanligvis 3–5 uker, avhengig av vippenes vekstsyklus og stell. Vi anbefaler påfyll hver 2.–3. uke.",
-      },
-      {
-        q: "Skader extensions mine egne vipper?",
-        a: "Nei. Utført med riktige produkter og riktig teknikk er vippeextensions trygge for dine egne vipper.",
-      },
-      {
-        q: "Kan jeg bruke maskara på extensions?",
-        a: "Vi anbefaler det ikke, fordi maskara kan bryte ned limet. Settet gir allerede en fylt effekt.",
-      },
-      { q: "Tar dere påfyll fra andre salonger?", a: refillPolicy },
-    ],
-  },
+  extensionsPage: texts.extensionsPage,
 
   /** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
   liftPage: {
-    heading: "Vippeløft i Oslo",
-    intro:
-      "Vippeløft bøyer dine egne vipper oppover, uten extensions. Du får et mer åpent blikk i omtrent 4–8 uker. Linh tar imot på Bryn.",
+    heading: texts.liftPage.heading,
+    intro: texts.liftPage.intro,
     seeExtensions: "Vil du heller ha mer lengde og fylde? Se vippeextensions",
-    faqs: [
-      { q: "Hvor lenge holder et vippeløft?", a: "Omtrent 4–8 uker." },
-      { q: "Hvor lang tid tar behandlingen?", a: "Sett av omtrent 1 time." },
-      ...(isVisible("lift") && isVisible("liftTint")
+    faqs: withTintFaq(
+      texts.liftPage.faqs,
+      isVisible("lift") && isVisible("liftTint")
         ? [
             {
               q: "Kan jeg få farget vippene samtidig?",
               a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
             },
           ]
-        : []),
-      {
-        q: "Hva er forskjellen på vippeløft og vippeextensions?",
-        a: "Vippeløft bøyer dine egne vipper oppover. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger påfyll hver 2.–3. uke.",
-      },
-    ],
+        : [],
+    ),
   },
 
   /** Beløp, levering og gyldighet slik Timmas gavekortbutikk oppgir det. */
   giftCard: {
-    heading: "Gavekort",
-    text: "Velg beløpet selv. Gavekortet kommer som PDF på e-post og gjelder i 12 måneder.",
+    heading: texts.giftCard.heading,
+    text: texts.giftCard.text,
     buy: "Kjøp gavekort",
   },
 
   bar: { nytt: "Nytt sett", pafyll: "Påfyll", loft: "Vippeløft" },
 
   reviews: {
-    heading: "Dette kan du forvente",
+    heading: texts.reviewsHeading,
     score: "5,0",
     count: (count: number) => [`${count} omtaler`, "på Timma"],
     badge: "Toppvurdert på Timma 2026 av våre kunder",
@@ -309,7 +223,7 @@ export const nb = {
 
   gallery: {
     /** To linjer på laptop, én på mobil. */
-    heading: ["Resultater", "hos Linh"],
+    heading: texts.galleryHeading,
     filters: { alle: "Alle", extensions: "Vippeextensions", loft: "Vippeløft" },
     choose: "Velg bilde",
     /** Brukes når et bilde ikke har fått egen beskrivelse. */
@@ -343,7 +257,7 @@ export const nb = {
   },
 
   contact: {
-    heading: "Her finner du meg",
+    heading: texts.contactHeading,
     addressTitle: "Adresse",
     hoursTitle: "Åpningstider",
     travelTitle: "Reisevei",

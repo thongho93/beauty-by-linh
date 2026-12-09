@@ -1,0 +1,134 @@
+{
+  "overskrift": {
+    "norsk": "Vippeextensions i Oslo",
+    "engelsk": "Lash extensions in Oslo"
+  },
+  "innledning": {
+    "norsk": "Hvor fyldig vil du ha det? Trykk på en stil for å se forskjellen. Usikker? Vi finner den riktige sammen når du kommer.",
+    "engelsk": "How full would you like them? Tap a style to see the difference. Not sure? We will find the right one together when you arrive."
+  },
+  "forTimenOverskrift": {
+    "norsk": "Før timen",
+    "engelsk": "Before your visit"
+  },
+  "forTimen": {
+    "norsk": "Kom uten maskara og øyesminke, og dropp øyekrem og oljer dagen før. Et nytt sett tar fra 1 time og 15 minutter til 2 timer, og du ligger med øynene lukket hele veien.",
+    "engelsk": "Come without mascara and eye make-up, and skip eye cream and oils the day before. A new set takes from 1 hour 15 minutes to 2 hours, and you lie with your eyes closed the whole time."
+  },
+  "trinn": [
+    {
+      "tittel": {
+        "norsk": "Konsultasjon",
+        "engelsk": "Consultation"
+      },
+      "tekst": {
+        "norsk": "Vi kartlegger ønskene dine og vippenes tilstand, og anbefaler stil og lengde.",
+        "engelsk": "We go through what you want and how your lashes are doing, and suggest a style and length."
+      }
+    },
+    {
+      "tittel": {
+        "norsk": "Forberedelse",
+        "engelsk": "Preparation"
+      },
+      "tekst": {
+        "norsk": "Øynene renses, og de nedre vippene tapes forsiktig for å holde dem unna.",
+        "engelsk": "Your eyes are cleansed, and the lower lashes are gently taped out of the way."
+      }
+    },
+    {
+      "tittel": {
+        "norsk": "Påsetting",
+        "engelsk": "Application"
+      },
+      "tekst": {
+        "norsk": "Extensions festes én og én på dine egne vipper med medisinsk godkjent lim.",
+        "engelsk": "Extensions are attached one by one to your own lashes with medically approved glue."
+      }
+    },
+    {
+      "tittel": {
+        "norsk": "Tørking og avslutning",
+        "engelsk": "Drying and finish"
+      },
+      "tekst": {
+        "norsk": "Limet tørker, du ser resultatet og får tips til stell hjemme.",
+        "engelsk": "The glue sets, you see the result and get tips for care at home."
+      }
+    }
+  ],
+  "sporsmal": [
+    {
+      "sporsmal": {
+        "norsk": "Hvor lenge varer vippeextensions?",
+        "engelsk": "How long do lash extensions last?"
+      },
+      "svar": {
+        "norsk": "Vanligvis 3–5 uker, avhengig av vippenes vekstsyklus og stell. Vi anbefaler påfyll hver 2.–3. uke.",
+        "engelsk": "Usually 3–5 weeks, depending on your lash growth cycle and care. We recommend an infill every 2–3 weeks."
+      }
+    },
+    {
+      "sporsmal": {
+        "norsk": "Skader extensions mine egne vipper?",
+        "engelsk": "Do extensions damage my own lashes?"
+      },
+      "svar": {
+        "norsk": "Nei. Utført med riktige produkter og riktig teknikk er vippeextensions trygge for dine egne vipper.",
+        "engelsk": "No. Applied with the right products and technique, lash extensions are safe for your own lashes."
+      }
+    },
+    {
+      "sporsmal": {
+        "norsk": "Kan jeg bruke maskara på extensions?",
+        "engelsk": "Can I wear mascara on extensions?"
+      },
+      "svar": {
+        "norsk": "Vi anbefaler det ikke, fordi maskara kan bryte ned limet. Settet gir allerede en fylt effekt.",
+        "engelsk": "We do not recommend it, because mascara can break down the glue. The set already looks full."
+      }
+    }
+  ],
+  "stiler": {
+    "klassisk": {
+      "navn": {
+        "norsk": "Klassisk",
+        "engelsk": "Classic"
+      },
+      "beskrivelse": {
+        "norsk": "Én extension på hver av dine egne vipper. Gir lengde og definisjon uten å se pyntet ut.",
+        "engelsk": "One extension on each of your own lashes. Adds length and definition without looking done up."
+      }
+    },
+    "volum": {
+      "navn": {
+        "norsk": "Volum",
+        "engelsk": "Volume"
+      },
+      "beskrivelse": {
+        "norsk": "En tynn vifte på 2–8 extensions per vippe. Fyldigere, men fortsatt mykt.",
+        "engelsk": "A fine fan of 2–8 extensions per lash. Fuller, but still soft."
+      }
+    },
+    "mix": {
+      "navn": {
+        "norsk": "Mix / wispy",
+        "engelsk": "Mix / wispy"
+      },
+      "beskrivelse": {
+        "norsk": "Vi veksler mellom enkle vipper og vifter. Gir et luftig uttrykk med tydelige spisser.",
+        "engelsk": "We alternate single lashes and fans. Gives an airy look with clear, defined spikes."
+      }
+    },
+    "mega": {
+      "navn": {
+        "norsk": "Mega volum",
+        "engelsk": "Mega volume"
+      },
+      "beskrivelse": {
+        "norsk": "Opptil 20 ultratynne extensions per vippe. Det fyldigste uttrykket.",
+        "engelsk": "Up to 20 ultra-fine extensions per lash. The fullest look."
+      }
+    }
+  }
+}

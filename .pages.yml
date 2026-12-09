@@ -81,6 +81,20 @@ components:
           regex: '^([01]\d|2[0-3]):[0-5]\d$'
           message: Skriv klokkeslettet som 20:00
 
+  # En tekst på norsk og engelsk side om side. Begge må fylles ut.
+  tekst:
+    type: object
+    fields:
+      - { name: norsk, label: Norsk, type: string, required: true }
+      - { name: engelsk, label: Engelsk, type: string, required: true }
+
+  # Samme, men med flere linjer.
+  langtekst:
+    type: object
+    fields:
+      - { name: norsk, label: Norsk, type: text, required: true }
+      - { name: engelsk, label: Engelsk, type: text, required: true }
+
 content:
   - name: priser
     label: Priser
@@ -121,6 +135,179 @@ content:
           - { name: liftTint, component: behandling, label: Vippeløft med farging }
           - { name: tint, component: behandling, label: Farging av vipper }
           - { name: removal, component: behandling, label: Fjerning av extensions }
+
+  - name: sider
+    label: Tekster på sidene
+    type: group
+    description: Overskrifter, innledninger, spørsmål og svar og behandlingsbeskrivelser. Norsk og engelsk står side om side. Lagring publiserer med en gang.
+    items:
+      - name: forside
+        label: Forsiden
+        type: file
+        path: content/sider/forside.json
+        fields:
+          - { name: overskrift, component: tekst, label: Overskrift øverst }
+          - { name: innledning, component: langtekst, label: Innledning }
+          - name: behandlinger
+            label: Behandlinger
+            description: Vises på forsiden og på siden med alle behandlinger.
+            type: object
+            fields:
+              - { name: overskrift, component: tekst, label: Overskrift }
+              - name: vippeextensions
+                label: Vippeextensions
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Navn }
+                  - { name: sammendrag, component: tekst, label: Kort linje }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+              - name: vippeloft
+                label: Vippeløft
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Navn }
+                  - { name: sammendrag, component: tekst, label: Kort linje }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+              - name: farging
+                label: Farging av vipper
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Navn }
+                  - { name: sammendrag, component: tekst, label: Kort linje }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+      - name: vippeextensions
+        label: Vippeextensions
+        type: file
+        path: content/sider/vippeextensions.json
+        fields:
+          - { name: overskrift, component: tekst, label: Overskrift øverst }
+          - { name: innledning, component: langtekst, label: Innledning }
+          - { name: forTimenOverskrift, component: tekst, label: Overskrift for «Før timen» }
+          - {
+              name: forTimen,
+              component: langtekst,
+              label: Tekst under «Før timen»,
+              description: "Nevner hvor lang tid et nytt sett tar. Den tiden følger ikke prislisten, så rett den her om den endres.",
+            }
+          - name: trinn
+            label: Slik går timen
+            description: Rekkefølgen her er rekkefølgen på siden.
+            type: object
+            list:
+              min: 1
+            fields:
+              - { name: tittel, component: tekst, label: Navn på trinnet }
+              - { name: tekst, component: langtekst, label: Beskrivelse }
+          - name: sporsmal
+            label: Vanlige spørsmål
+            description: Spørsmålet om påfyll fra andre salonger legges til sist av seg selv. Det endres under Priser.
+            type: object
+            list:
+              min: 1
+            fields:
+              - { name: sporsmal, component: tekst, label: Spørsmål }
+              - { name: svar, component: langtekst, label: Svar }
+          - name: stiler
+            label: Stilene
+            description: Vises på siden og i stilvelgeren.
+            type: object
+            fields:
+              - name: klassisk
+                label: Klassisk
+                type: object
+                fields:
+                  - { name: navn, component: tekst, label: Navn }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+              - name: volum
+                label: Volum
+                type: object
+                fields:
+                  - { name: navn, component: tekst, label: Navn }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+              - name: mix
+                label: Mix / wispy
+                type: object
+                fields:
+                  - { name: navn, component: tekst, label: Navn }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+              - name: mega
+                label: Mega volum
+                type: object
+                fields:
+                  - { name: navn, component: tekst, label: Navn }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+      - name: vippeloft
+        label: Vippeløft
+        type: file
+        path: content/sider/vippeloft.json
+        fields:
+          - { name: overskrift, component: tekst, label: Overskrift øverst }
+          - { name: innledning, component: langtekst, label: Innledning }
+          - name: sporsmal
+            label: Vanlige spørsmål
+            description: Spørsmålet om farging, med pris, legges inn etter nummer to av seg selv.
+            type: object
+            list:
+              min: 1
+            fields:
+              - { name: sporsmal, component: tekst, label: Spørsmål }
+              - { name: svar, component: langtekst, label: Svar }
+      - name: priser
+        label: Priser
+        type: file
+        path: content/sider/priser.json
+        fields:
+          - { name: overskrift, component: tekst, label: Overskrift øverst }
+          - name: kategorier
+            label: Gruppene i prislisten
+            type: object
+            fields:
+              - name: nytt
+                label: Nytt sett
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Overskrift }
+                  - { name: innledning, component: langtekst, label: Innledning }
+              - name: pafyll
+                label: Påfyll
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Overskrift }
+                  - { name: innledning, component: langtekst, label: Innledning }
+              - name: loft
+                label: Løft og farge
+                type: object
+                fields:
+                  - { name: tittel, component: tekst, label: Overskrift }
+                  - { name: innledning, component: langtekst, label: Innledning }
+          - name: paafyllFraAndre
+            label: Påfyll fra andre salonger
+            description: Svaret vises under «Godt å vite» på prissiden, og spørsmålet og svaret står sist blant spørsmålene på siden om vippeextensions.
+            type: object
+            fields:
+              - { name: sporsmal, component: tekst, label: Spørsmål }
+              - { name: svar, component: langtekst, label: Svar }
+          - name: gavekort
+            label: Gavekort
+            type: object
+            fields:
+              - { name: overskrift, component: tekst, label: Overskrift }
+              - { name: tekst, component: langtekst, label: Tekst }
+      - name: overskrifter
+        label: Andre overskrifter
+        type: file
+        path: content/sider/overskrifter.json
+        fields:
+          - {
+              name: galleriLinje1,
+              component: tekst,
+              label: Galleri,
+              første linje,
+              description: "Overskriften deles i to linjer på store skjermer.",
+            }
+          - { name: galleriLinje2, component: tekst, label: Galleri, andre linje }
+          - { name: kontakt, component: tekst, label: Kontakt }
+          - { name: omtaler, component: tekst, label: Omtaler (over kundeomtalene) }
 
   - name: salong
     label: Åpningstider og kontakt

@@ -44,7 +44,11 @@ const mustShowOne = [
 ];
 
 const errors = [];
-const shown = (value) => (value === undefined ? "tomt" : JSON.stringify(value));
+const shown = (value) => {
+  if (value === undefined) return "tomt";
+  const text = JSON.stringify(value);
+  return text.length > 80 ? `${text.slice(0, 80)}…` : text;
+};
 
 function check(ok, where, rule, value) {
   if (!ok) errors.push(`${where}: ${rule} (nå: ${shown(value)})`);
@@ -241,6 +245,84 @@ if (gallery && !(Array.isArray(gallery.bilder) && gallery.bilder.length)) {
       check(known, where("video"), "ukjent video", item.video);
     }
   }
+}
+
+// Tekstene på sidene. «par» er en tekst på norsk og engelsk, og begge må være fylt ut.
+// Formen her må være lik den i .pages.yml.
+const par = "par";
+const list = (item) => ({ liste: item });
+const treatment = { tittel: par, sammendrag: par, beskrivelse: par };
+const faqItem = { sporsmal: par, svar: par };
+const pageFiles = {
+  "sider/forside.json": {
+    label: "Forsiden",
+    shape: {
+      overskrift: par,
+      innledning: par,
+      behandlinger: {
+        overskrift: par,
+        vippeextensions: treatment,
+        vippeloft: treatment,
+        farging: treatment,
+      },
+    },
+  },
+  "sider/vippeextensions.json": {
+    label: "Vippeextensions",
+    shape: {
+      overskrift: par,
+      innledning: par,
+      forTimenOverskrift: par,
+      forTimen: par,
+      trinn: list({ tittel: par, tekst: par }),
+      sporsmal: list(faqItem),
+      stiler: Object.fromEntries(
+        ["klassisk", "volum", "mix", "mega"].map((id) => [id, { navn: par, beskrivelse: par }]),
+      ),
+    },
+  },
+  "sider/vippeloft.json": {
+    label: "Vippeløft",
+    shape: { overskrift: par, innledning: par, sporsmal: list(faqItem) },
+  },
+  "sider/priser.json": {
+    label: "Priser",
+    shape: {
+      overskrift: par,
+      kategorier: Object.fromEntries(
+        ["nytt", "pafyll", "loft"].map((id) => [id, { tittel: par, innledning: par }]),
+      ),
+      paafyllFraAndre: faqItem,
+      gavekort: { overskrift: par, tekst: par },
+    },
+  },
+  "sider/overskrifter.json": {
+    label: "Andre overskrifter",
+    shape: { galleriLinje1: par, galleriLinje2: par, kontakt: par, omtaler: par },
+  },
+};
+
+function checkShape(value, shape, where) {
+  if (shape === par) {
+    for (const language of ["norsk", "engelsk"]) {
+      const text = value?.[language];
+      check(isText(text), `${where} → ${language}`, "kan ikke være tomt", text);
+      check(!isText(text) || text.length <= 1500, `${where} → ${language}`, "er for lang", text);
+    }
+  } else if (shape.liste) {
+    const items = Array.isArray(value) ? value : [];
+    check(items.length > 0, where, "må ha minst ett punkt", value);
+    items.forEach((item, index) => checkShape(item, shape.liste, `${where} → nr. ${index + 1}`));
+  } else {
+    for (const [key, inner] of Object.entries(shape)) {
+      checkShape(value?.[key], inner, `${where} → ${key}`);
+    }
+  }
+}
+
+for (const [file, { label, shape }] of Object.entries(pageFiles)) {
+  const data = await read(file);
+  if (data) checkShape(data, shape, label);
 }
 
 if (errors.length) {

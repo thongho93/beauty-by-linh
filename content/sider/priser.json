@@ -1,0 +1,58 @@
+{
+  "overskrift": {
+    "norsk": "Priser",
+    "engelsk": "Prices"
+  },
+  "kategorier": {
+    "nytt": {
+      "tittel": {
+        "norsk": "Nytt sett",
+        "engelsk": "New set"
+      },
+      "innledning": {
+        "norsk": "Første gang, eller etter at gamle vipper er fjernet.",
+        "engelsk": "Your first time, or after old lashes have been removed."
+      }
+    },
+    "pafyll": {
+      "tittel": {
+        "norsk": "Påfyll",
+        "engelsk": "Infill"
+      },
+      "innledning": {
+        "norsk": "Kom tilbake innen 2–3 uker for å holde settet fyldig.",
+        "engelsk": "Come back within 2–3 weeks to keep the set full."
+      }
+    },
+    "loft": {
+      "tittel": {
+        "norsk": "Løft og farge",
+        "engelsk": "Lift and tint"
+      },
+      "innledning": {
+        "norsk": "For dine egne vipper. Løftet holder omtrent 4–8 uker.",
+        "engelsk": "For your own lashes. The lift lasts about 4–8 weeks."
+      }
+    }
+  },
+  "paafyllFraAndre": {
+    "sporsmal": {
+      "norsk": "Tar dere påfyll fra andre salonger?",
+      "engelsk": "Do you do infills on sets from other salons?"
+    },
+    "svar": {
+      "norsk": "Påfyll gjelder bare vipper satt her. Har du vipper fra en annen salong, fjerner vi dem og setter et nytt sett.",
+      "engelsk": "Infills are only for lashes applied here. If you have lashes from another salon, we remove them and apply a new set."
+    }
+  },
+  "gavekort": {
+    "overskrift": {
+      "norsk": "Gavekort",
+      "engelsk": "Gift card"
+    },
+    "tekst": {
+      "norsk": "Velg beløpet selv. Gavekortet kommer som PDF på e-post og gjelder i 12 måneder.",
+      "engelsk": "Choose the amount yourself. The gift card arrives as a PDF by email and is valid for 12 months."
+    }
+  }
+}

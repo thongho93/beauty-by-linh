@@ -1,0 +1,42 @@
+{
+  "overskrift": {
+    "norsk": "Vippeløft i Oslo",
+    "engelsk": "Lash lift in Oslo"
+  },
+  "innledning": {
+    "norsk": "Vippeløft bøyer dine egne vipper oppover, uten extensions. Du får et mer åpent blikk i omtrent 4–8 uker. Linh tar imot på Bryn.",
+    "engelsk": "A lash lift curls your own lashes upwards, without extensions. Your eyes look more open for about 4–8 weeks. Linh welcomes you in Bryn."
+  },
+  "sporsmal": [
+    {
+      "sporsmal": {
+        "norsk": "Hvor lenge holder et vippeløft?",
+        "engelsk": "How long does a lash lift last?"
+      },
+      "svar": {
+        "norsk": "Omtrent 4–8 uker.",
+        "engelsk": "About 4–8 weeks."
+      }
+    },
+    {
+      "sporsmal": {
+        "norsk": "Hvor lang tid tar behandlingen?",
+        "engelsk": "How long does the treatment take?"
+      },
+      "svar": {
+        "norsk": "Sett av omtrent 1 time.",
+        "engelsk": "Set aside about 1 hour."
+      }
+    },
+    {
+      "sporsmal": {
+        "norsk": "Hva er forskjellen på vippeløft og vippeextensions?",
+        "engelsk": "What is the difference between a lash lift and lash extensions?"
+      },
+      "svar": {
+        "norsk": "Vippeløft bøyer dine egne vipper oppover. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger påfyll hver 2.–3. uke.",
+        "engelsk": "A lash lift curls your own lashes upwards. With lash extensions, new lashes are attached to your own, which adds length and volume, and they need an infill every 2–3 weeks."
+      }
+    }
+  ]
+}
