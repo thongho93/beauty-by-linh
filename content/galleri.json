@@ -186,6 +186,11 @@
       "loft": false,
       "beskrivelse": "Lysebrune øyne med mørke, bøyde vipper",
       "beskrivelseEngelsk": "Light brown eyes with dark, curled lashes"
+    },
+    {
+      "bilde": "/media/galleri/23e3c603b2d6f8f7c4c6c081.jpg",
+      "oyefarge": "Brune",
+      "loft": true
     }
   ]
 }
