@@ -93,12 +93,12 @@ export default function Reviews() {
           >
             {t.reviews.heading}
           </h2>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-6 md:justify-start md:gap-x-10">
             <a
               href={reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-5"
+              className="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-5"
             >
               <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
                 {t.reviews.score}
