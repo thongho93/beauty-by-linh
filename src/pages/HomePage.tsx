@@ -47,7 +47,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Mobil og nettbrett: behandlingene først. Laptop: omtalene først. */}
+      {/* Mobil og nettbrett: behandlingene, resultatene og til slutt omtalene. Laptop: omtalene først. */}
       <div className="flex flex-col">
         <section className="bg-powder text-ink">
           <div className="mx-auto max-w-3xl px-5 py-14">
@@ -57,40 +57,40 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="min-[950px]:order-first">
+        <section className="mx-auto w-full max-w-5xl px-5 py-14">
+          <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
+          {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
+          <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+            <div className="relative col-span-2 md:row-span-2">
+              <Photo
+                photo={photos.brownAiry}
+                sizes="(min-width: 768px) 500px, 100vw"
+                loading="lazy"
+                className="aspect-square w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
+              />
+            </div>
+            <Photo
+              photo={photos.bothBrown}
+              sizes="(min-width: 768px) 500px, 100vw"
+              loading="lazy"
+              className="col-span-2 aspect-video w-full object-cover"
+            />
+            <Photo
+              photo={photos.naturalCurl}
+              sizes="(min-width: 768px) 500px, 1px"
+              loading="lazy"
+              className="col-span-2 hidden aspect-video w-full object-cover md:block"
+            />
+          </div>
+          <Link to={path("galleri")} className="text-link mt-3">
+            {t.home.allMedia}
+          </Link>
+        </section>
+
+        <div className="order-last min-[950px]:order-first">
           <Reviews />
         </div>
       </div>
-
-      <section className="mx-auto max-w-5xl px-5 py-14">
-        <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
-        {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
-        <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
-          <div className="relative col-span-2 md:row-span-2">
-            <Photo
-              photo={photos.brownAiry}
-              sizes="(min-width: 768px) 500px, 100vw"
-              loading="lazy"
-              className="aspect-square w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
-            />
-          </div>
-          <Photo
-            photo={photos.bothBrown}
-            sizes="(min-width: 768px) 500px, 100vw"
-            loading="lazy"
-            className="col-span-2 aspect-video w-full object-cover"
-          />
-          <Photo
-            photo={photos.naturalCurl}
-            sizes="(min-width: 768px) 500px, 1px"
-            loading="lazy"
-            className="col-span-2 hidden aspect-video w-full object-cover md:block"
-          />
-        </div>
-        <Link to={path("galleri")} className="text-link mt-3">
-          {t.home.allMedia}
-        </Link>
-      </section>
     </>
   );
 }
