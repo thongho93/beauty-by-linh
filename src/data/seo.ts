@@ -92,6 +92,27 @@ function structuredData(lang: Lang) {
   };
 }
 
+/** Spørsmålene som står på siden, som FAQPage. Teksten må være den samme som kundene ser. */
+function faqStructuredData(page: PageKey, lang: Lang) {
+  const t = dictionaries[lang];
+  const faqs = {
+    home: t.homeFaq.faqs,
+    vippeextensions: t.extensionsPage.faqs,
+    vippeloft: t.liftPage.faqs,
+  }[page as "home" | "vippeextensions" | "vippeloft"];
+  if (!faqs?.length) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -124,8 +145,13 @@ export function renderHead(page: PageMeta) {
     '<meta name="twitter:card" content="summary_large_image" />',
   );
 
-  if (page.page === "home") {
-    const json = JSON.stringify(structuredData(page.lang)).replace(/</g, "\\u003c");
+  const data = [
+    page.page === "home" ? structuredData(page.lang) : null,
+    faqStructuredData(page.page, page.lang),
+  ];
+  for (const item of data) {
+    if (!item) continue;
+    const json = JSON.stringify(item).replace(/</g, "\\u003c");
     tags.push(`<script type="application/ld+json">${json}</script>`);
   }
 

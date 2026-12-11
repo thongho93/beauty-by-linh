@@ -34,6 +34,8 @@ export const pageTexts = (language: TimmaLanguage) => {
 
   return {
     home: { heading: pick(forside.overskrift), intro: pick(forside.innledning) },
+    /** Spørsmålene om tid og fjerning legges inn i nb.ts og en.ts, siden de bruker tider og priser. */
+    homeFaqs: forside.sporsmal.map(faq),
     services: {
       heading: pick(forside.behandlinger.overskrift),
       extensions: treatment(forside.behandlinger.vippeextensions),
@@ -81,6 +83,13 @@ export const pageTexts = (language: TimmaLanguage) => {
     reviewsHeading: pick(overskrifter.omtaler),
   };
 };
+
+/** Spørsmålet om tid kommer som nummer tre, og spørsmålet om fjerning sist. */
+export const withHomeFaqs = <T extends { q: string; a: string }>(
+  faqs: T[],
+  timeFaq: T[],
+  removalFaq: T[],
+) => [...faqs.slice(0, 2), ...timeFaq, ...faqs.slice(2), ...removalFaq];
 
 /** Setter inn spørsmålet om farging (som har pris) etter de to første spørsmålene om løft. */
 export const withTintFaq = <T extends { q: string; a: string }>(faqs: T[], tintFaq: T[]) => [

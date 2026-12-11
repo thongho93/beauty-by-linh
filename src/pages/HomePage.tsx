@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
 import Banner from "@/components/ui/Banner";
+import FaqList from "@/components/ui/FaqList";
 import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
@@ -98,6 +99,7 @@ export default function HomePage() {
           <Reviews />
         </div>
       </div>
+      <FaqList items={t.homeFaq.faqs} />
     </>
   );
 }
