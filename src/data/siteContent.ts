@@ -163,13 +163,13 @@ export type PhotoInfo = ImageFile & { altKey: AltKey };
 // Bildene på forsiden og løftsiden er en del av designet. Galleriet har sin egen liste.
 
 export const photos = {
-  brownWinged: { src: "/img/instagram/1", width: 1300, height: 1380, altKey: "brownWinged" },
-  blueDense: { src: "/img/instagram/2", width: 1300, height: 1426, altKey: "blueDense" },
-  brownFull: { src: "/img/instagram/3", width: 1300, height: 1372, altKey: "brownFull" },
-  brownAiry: { src: "/img/instagram/4", width: 1300, height: 1555, altKey: "brownAiry" },
-  naturalCurl: { src: "/img/instagram/5", width: 1300, height: 726, altKey: "naturalCurl" },
-  bothBrown: { src: "/img/galleri/2528", width: 1300, height: 674, altKey: "photo2528" },
-  bothGrey: { src: "/img/galleri/1215", width: 1300, height: 740, altKey: "photo1215" },
+  brownWinged: { src: "/img/instagram/1", width: 1118, height: 525, altKey: "brownWinged" },
+  blueDense: { src: "/img/instagram/2", width: 1079, height: 528, altKey: "blueDense" },
+  brownFull: { src: "/img/instagram/3", width: 1066, height: 590, altKey: "brownFull" },
+  brownAiry: { src: "/img/instagram/4", width: 1040, height: 606, altKey: "brownAiry" },
+  naturalCurl: { src: "/img/instagram/5", width: 1157, height: 363, altKey: "naturalCurl" },
+  bothBrown: { src: "/img/galleri/2528", width: 949, height: 290, altKey: "photo2528" },
+  bothGrey: { src: "/img/galleri/1215", width: 988, height: 341, altKey: "photo1215" },
 } satisfies Record<string, PhotoInfo>;
 
 export type PriceItem = {

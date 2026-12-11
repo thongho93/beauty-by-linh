@@ -28,7 +28,7 @@ export default function HomePage() {
             photo={photos.bothGrey}
             sizes="(min-width: 950px) 58vw, 100vw"
             fetchPriority="high"
-            className="aspect-[4/3] w-full object-cover min-[950px]:col-span-2 min-[950px]:aspect-auto min-[950px]:h-[min(48vh,420px)]"
+            className="h-auto w-full min-[950px]:col-span-2"
           />
           {[photos.blueDense, photos.brownFull].map((photo) => (
             <Photo
@@ -36,12 +36,12 @@ export default function HomePage() {
               photo={photo}
               sizes="(min-width: 950px) 29vw, 1px"
               loading="lazy"
-              className="hidden h-[min(24vh,210px)] w-full object-cover min-[950px]:block"
+              className="hidden aspect-[2/1] w-full object-cover min-[950px]:block"
             />
           ))}
         </div>
 
-        <div className="relative z-20 -mt-[clamp(4rem,20vw,8rem)] flex flex-col justify-center gap-4 px-5 pt-0 pb-8 min-[950px]:mt-0 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
+        <div className="relative z-20 -mt-[clamp(0.75rem,4vw,1.5rem)] flex flex-col justify-center gap-4 px-5 pt-0 pb-8 min-[950px]:mt-0 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
           <h1 className="font-display text-[clamp(2.4rem,1.2rem+4.4vw,4.25rem)] leading-[1.06]">
             {t.home.heading}
           </h1>
@@ -68,26 +68,30 @@ export default function HomePage() {
         <section className="mx-auto w-full max-w-5xl px-5 py-14">
           <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
           {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
-          <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
-            <div className="relative col-span-2 md:row-span-2">
-              <Photo
-                photo={photos.brownAiry}
-                sizes="(min-width: 768px) 500px, 100vw"
-                loading="lazy"
-                className="aspect-square w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
-              />
-            </div>
+          <div className="grid grid-cols-2 gap-1">
             <Photo
-              photo={photos.bothBrown}
+              photo={photos.brownAiry}
               sizes="(min-width: 768px) 500px, 100vw"
               loading="lazy"
-              className="col-span-2 aspect-video w-full object-cover"
+              className="col-span-2 aspect-[3/2] w-full object-cover md:col-span-1"
+            />
+            <Photo
+              photo={photos.brownWinged}
+              sizes="(min-width: 768px) 500px, 1px"
+              loading="lazy"
+              className="hidden aspect-[3/2] w-full object-cover md:block"
+            />
+            <Photo
+              photo={photos.bothBrown}
+              sizes="(min-width: 768px) 1000px, 100vw"
+              loading="lazy"
+              className="col-span-2 h-auto w-full"
             />
             <Photo
               photo={photos.naturalCurl}
-              sizes="(min-width: 768px) 500px, 1px"
+              sizes="(min-width: 768px) 1000px, 1px"
               loading="lazy"
-              className="col-span-2 hidden aspect-video w-full object-cover md:block"
+              className="col-span-2 hidden h-auto w-full md:block"
             />
           </div>
           <Link to={path("galleri")} className="text-link mt-3">

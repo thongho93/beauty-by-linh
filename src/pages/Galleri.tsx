@@ -125,7 +125,7 @@ export default function Galleri() {
       <ul
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="-mx-5 h-[clamp(18rem,100svh-23.5rem,125vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/5] md:max-[950px]:h-[min(60svh,45rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/5] min-[950px]:h-auto min-[950px]:w-[min(36rem,52vw,(100svh-10rem)*0.8)] min-[950px]:min-w-96 min-[950px]:self-start"
+        className="-mx-5 h-[clamp(14rem,100svh-23.5rem,80vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/3] md:max-[950px]:h-[min(50svh,34rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/3] min-[950px]:h-auto min-[950px]:w-[min(36rem,52vw,(100svh-10rem)*1.33)] min-[950px]:min-w-96 min-[950px]:self-start"
       >
         {items.map((item, i) => {
           const fit = item.height > item.width ? "object-cover" : "object-contain";
