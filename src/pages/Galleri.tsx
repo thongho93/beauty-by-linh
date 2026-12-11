@@ -8,11 +8,16 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useI18n } from "@/i18n";
 
-const allFilters = [
+type Filter = { key: string; shows: (item: GalleryItem) => boolean };
+
+const styleKeys = ["klassisk", "pluss", "volum", "mix", "mega"] as const;
+
+const allFilters: Filter[] = [
   { key: "alle", shows: () => true },
-  { key: "extensions", shows: (item: GalleryItem) => !item.loft },
-  { key: "loft", shows: (item: GalleryItem) => item.loft },
-] as const;
+  { key: "extensions", shows: (item) => !item.loft },
+  { key: "loft", shows: (item) => item.loft },
+  ...styleKeys.map((key) => ({ key, shows: (item: GalleryItem) => item.style === key })),
+];
 
 // Et filter uten bilder vises ikke.
 const filters = allFilters.filter((filter) => galleryItems.some(filter.shows));
@@ -27,7 +32,15 @@ export default function Galleri() {
   const [index, setIndex] = useState(0);
   const items = galleryItems.filter(filter.shows);
   const current = items[index];
-  const treatment = current.loft ? t.gallery.filters.loft : t.gallery.filters.extensions;
+  const treatment = current.style
+    ? t.styles[current.style].name
+    : current.loft
+      ? t.gallery.filters.loft
+      : t.gallery.filters.extensions;
+  const filterName = (key: string) =>
+    key in t.gallery.filters
+      ? t.gallery.filters[key as keyof typeof t.gallery.filters]
+      : t.styles[key as (typeof styleKeys)[number]].name;
   const describe = (item: GalleryItem) =>
     item.alt[lang] || t.gallery.describe(t.gallery.eyes[item.eyes], item.loft);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -88,7 +101,7 @@ export default function Galleri() {
           {t.gallery.heading[0]} <br className="hidden min-[950px]:inline" />
           {t.gallery.heading[1]}
         </h1>
-        <div className="mt-1 flex gap-6 min-[950px]:mt-3">
+        <div className="-mx-5 mt-1 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] min-[950px]:mx-0 min-[950px]:mt-3 min-[950px]:flex-wrap min-[950px]:gap-x-6 min-[950px]:overflow-visible min-[950px]:px-0">
           {filters.map((option) => (
             <button
               key={option.key}
@@ -98,10 +111,10 @@ export default function Galleri() {
                 setFilter(option);
                 setIndex(0);
               }}
-              className="group min-h-11 text-sm text-mist hover:text-ivory aria-pressed:text-ivory"
+              className="group min-h-11 shrink-0 text-sm whitespace-nowrap text-mist hover:text-ivory aria-pressed:text-ivory"
             >
               <span className="border-b border-transparent pb-1.5 group-aria-pressed:border-rose">
-                {t.gallery.filters[option.key]}
+                {filterName(option.key)}
               </span>
             </button>
           ))}

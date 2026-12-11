@@ -206,6 +206,7 @@ if (salon) {
   }
 }
 
+const galleryStyles = ["Klassisk", "Klassisk pluss", "Volum", "Mix / wispy", "Mega volum"];
 const eyeColours = [
   "Brune",
   "Mørkebrune",
@@ -245,6 +246,19 @@ if (gallery && !(Array.isArray(gallery.bilder) && gallery.bilder.length)) {
 
     check(eyeColours.includes(item?.oyefarge), where("Øyefarge"), "velg en farge", item?.oyefarge);
     check(isOptionalBoolean(item?.loft), where("Vippeløft"), "må være av eller på", item?.loft);
+    const style = item?.stil;
+    check(
+      style === undefined || style === "" || galleryStyles.includes(style),
+      where("Stil"),
+      `velg en av: ${galleryStyles.join(", ")}`,
+      style,
+    );
+    check(
+      !(item?.loft === true && style),
+      where("Stil"),
+      "kan ikke velges for vippeløft. Fjern stilen, eller slå av vippeløft",
+      style,
+    );
     for (const [key, label] of [
       ["beskrivelse", "Beskrivelse"],
       ["beskrivelseEngelsk", "Beskrivelse på engelsk"],
