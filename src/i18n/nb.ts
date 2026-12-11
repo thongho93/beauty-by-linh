@@ -78,7 +78,7 @@ export const nb = {
     tjenester: {
       title: "Vippebehandlinger på Bryn i Oslo | Lashes by Linh",
       description:
-        "Vippeextensions, vippeløft og farging av vipper på Bryn i Oslo. Se hva som passer deg.",
+        "Vippeextensions, vippeløft og farging av vipper hos Linh på Bryn i Oslo. Se hva som passer deg, hva det koster og hvor lenge det holder.",
     },
     vippeextensions: {
       title: `Vippeextensions i Oslo fra ${lowestNewSetPrice} | Lashes by Linh`,
@@ -86,11 +86,11 @@ export const nb = {
     },
     vippeloft: {
       title: `Vippeløft i Oslo fra ${lowestLiftPrice} | Lashes by Linh`,
-      description: `Vippeløft med eller uten farging på Bryn i Oslo, fra ${lowestLiftPrice}. Holder omtrent 4–8 uker. Bestill time.`,
+      description: `Vippeløft (vippebøy) med eller uten farging på Bryn i Oslo, fra ${lowestLiftPrice}. Åpent blikk med dine egne vipper i omtrent 4–8 uker. Bestill time.`,
     },
     priser: {
       title: "Priser på vippeextensions og vippeløft i Oslo | Lashes by Linh",
-      description: `Priser på nytt sett, påfyll, vippeløft og farging hos Lashes by Linh i Oslo. Nytt sett fra ${lowestNewSetPrice}.`,
+      description: `Priser på nytt sett, påfyll, vippeløft og farging hos Lashes by Linh i Oslo. Nytt sett fra ${lowestNewSetPrice}. Se tid, avbestilling og gavekort.`,
     },
     kontakt: {
       title: "Kontakt og veibeskrivelse på Bryn, Oslo | Lashes by Linh",
@@ -99,7 +99,7 @@ export const nb = {
     galleri: {
       title: "Bilder av vippeextensions og vippeløft | Lashes by Linh",
       description:
-        "Bilder og korte videoer av vippeextensions og vippeløft utført av Linh på Bryn i Oslo.",
+        "Bilder og korte videoer av vippeextensions og vippeløft utført av Linh på Bryn i Oslo. Se stiler fra naturlig til fyldig og finn din favoritt.",
     },
     notFound: {
       title: "Siden finnes ikke | Lashes by Linh",
