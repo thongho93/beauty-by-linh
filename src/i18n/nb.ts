@@ -23,6 +23,11 @@ export const nb = {
     faqHeading: "Vanlige spørsmål",
   },
 
+  banner: {
+    label: "Melding fra salongen",
+    close: "Lukk meldingen",
+  },
+
   nav: {
     home: "Hjem",
     extensions: "Vippeextensions",

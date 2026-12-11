@@ -309,6 +309,73 @@ content:
           - { name: kontakt, component: tekst, label: Kontakt }
           - { name: omtaler, component: tekst, label: Omtaler (over kundeomtalene) }
 
+  - name: banner
+    label: Banner på forsiden
+    description: En tynn melding under menyen på forsiden. Bruk den til rabatter, stengte dager og hilsener.
+    type: file
+    path: content/banner.json
+    fields:
+      - name: aktiv
+        label: Vis banneren
+        description: Slå av for å skjule den uten å slette teksten.
+        type: boolean
+        default: false
+      - name: stil
+        label: Stil
+        description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet.
+        type: select
+        required: true
+        default: rolig
+        options:
+          values:
+            - { value: rolig, label: Rolig }
+            - { value: rosa, label: Rosa }
+            - { value: lys, label: Lys }
+      - name: tekst
+        label: Meldingen
+        description: Høyst 120 tegn per språk. Korte setninger vises best på mobil.
+        type: object
+        fields:
+          - { name: norsk, label: Norsk, type: string }
+          - { name: engelsk, label: Engelsk, type: string }
+      - name: lenke
+        label: Lenke til
+        description: Valgfri lenke etter teksten.
+        type: select
+        required: true
+        default: ingen
+        options:
+          values:
+            - { value: ingen, label: Ingen lenke }
+            - { value: bestill, label: Bestill time hos Timma }
+            - { value: priser, label: Priser }
+            - { value: galleri, label: Galleri }
+            - { value: kontakt, label: Kontakt }
+            - { value: vippeextensions, label: Vippeextensions }
+            - { value: vippeloft, label: Vippeløft }
+            - { value: egen, label: Egen adresse (under) }
+      - name: lenkeAdresse
+        label: Egen adresse
+        description: Bare når du velger «Egen adresse». Må starte med https://.
+        type: string
+      - name: lenkeTekst
+        label: Tekst på lenken
+        description: For eksempel «Se ledige timer». Høyst 40 tegn.
+        type: object
+        fields:
+          - { name: norsk, label: Norsk, type: string }
+          - { name: engelsk, label: Engelsk, type: string }
+      - name: visFra
+        label: Vis fra og med
+        description: Valgfri. Tom betyr at den vises med en gang.
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: visTil
+        label: Vis til og med
+        description: Valgfri. Etter denne dagen skjules banneren av seg selv.
+        type: date
+        options: { format: yyyy-MM-dd }
+
   - name: salong
     label: Åpningstider og kontakt
     type: file
