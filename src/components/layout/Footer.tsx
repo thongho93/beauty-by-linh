@@ -1,11 +1,10 @@
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import ContactSection from "@/components/layout/ContactSection";
 import { navItems } from "@/components/layout/navItems";
 import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
 import { askAgain } from "@/lib/analytics";
-import { getSnow, getSnowOnServer, subscribeSnow, toggleSnow } from "@/lib/snow";
 
 const linkClass = "flex min-h-11 items-center hover:text-rose";
 
@@ -63,7 +62,6 @@ export default function Footer() {
     { page: "tjenester" as const, label: t.footer.allServices },
   ];
   useOpenOnLink();
-  const snow = useSyncExternalStore(subscribeSnow, getSnow, getSnowOnServer);
 
   return (
     <footer className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] min-[950px]:pb-0">
@@ -120,20 +118,9 @@ export default function Footer() {
         </div>
 
         {/* Årstallet kan ha skiftet siden siden ble bygget. */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 text-sm text-mist">
-          <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {business.name}
-          </p>
-          {snow.available ? (
-            <button
-              type="button"
-              onClick={toggleSnow}
-              className="min-h-11 underline underline-offset-4"
-            >
-              {snow.off ? t.footer.snowOn : t.footer.snowOff}
-            </button>
-          ) : null}
-        </div>
+        <p suppressHydrationWarning className="mt-6 text-sm text-mist">
+          © {new Date().getFullYear()} {business.name}
+        </p>
       </div>
     </footer>
   );

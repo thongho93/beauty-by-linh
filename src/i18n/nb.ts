@@ -313,8 +313,6 @@ export const nb = {
       "Dersom du samtykker, bruker vi Google Analytics til å analysere hvor mange som besøker nettsiden, hvordan de finner den og hva de klikker på, og vi viser et kart fra Google Maps. Google lagrer da informasjonskapsler på enheten din (Analytics i opptil to år), og kan behandle opplysningene utenfor EU/EØS. Uten samtykke lastes kartet bare dersom du trykker «Vis kart». Du kan når som helst endre eller trekke tilbake samtykket.",
     privacyRights: (email: string) =>
       `Lashes by Linh er ansvarlig for opplysningene. Be om innsyn eller sletting på ${email}. Du kan også klage til Datatilsynet.`,
-    snowOff: "Snøfall: slå av",
-    snowOn: "Snøfall: slå på",
     changeConsent: "Endre samtykke",
     allServices: "Alle behandlinger",
   },

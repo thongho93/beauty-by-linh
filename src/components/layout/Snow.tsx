@@ -3,8 +3,7 @@ import { getSnow, getSnowOnServer, initSnow, subscribeSnow } from "@/lib/snow";
 
 /** Rolig snø over hele siden når banner-skjemaet har den på. Tegner ingenting i HTML-en. */
 export default function Snow() {
-  const { available, off } = useSyncExternalStore(subscribeSnow, getSnow, getSnowOnServer);
-  const running = available && !off;
+  const running = useSyncExternalStore(subscribeSnow, getSnow, getSnowOnServer);
 
   useEffect(initSnow, []);
 

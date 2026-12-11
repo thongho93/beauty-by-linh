@@ -334,7 +334,7 @@ content:
             - { value: jul, label: Jul }
       - name: sno
         label: Snøfall på hele nettsiden
-        description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under), og kunden kan slå den av nederst på siden.
+        description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under). Bare du kan slå den av og på, her.
         type: boolean
         default: false
       - name: tekst
