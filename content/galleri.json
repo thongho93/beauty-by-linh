@@ -4,6 +4,7 @@
       "bilde": "/media/galleri/3.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Brunt øye med lange, fyldige vippeextensions",
       "beskrivelseEngelsk": "Brown eye with long, full lash extensions"
     },
@@ -11,6 +12,7 @@
       "bilde": "/media/galleri/2.webp",
       "oyefarge": "Blå",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Blått øye med tette, buede vippeextensions",
       "beskrivelseEngelsk": "Blue eye with dense, curled lash extensions"
     },
@@ -18,6 +20,7 @@
       "bilde": "/media/galleri/1.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Brunt øye med vippeextensions som er lengst ytterst, satt av Linh",
       "beskrivelseEngelsk": "Brown eye with lash extensions longest at the outer corner, applied by Linh"
     },
@@ -25,6 +28,7 @@
       "bilde": "/media/galleri/1214.webp",
       "oyefarge": "Grå",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Grått øye med tette, buede vippeextensions",
       "beskrivelseEngelsk": "Grey eye with dense, curled lash extensions"
     },
@@ -32,6 +36,7 @@
       "bilde": "/media/galleri/4.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Brunt øye med lange, luftige vippeextensions",
       "beskrivelseEngelsk": "Brown eye with long, airy lash extensions"
     },
@@ -39,21 +44,15 @@
       "bilde": "/media/galleri/4511.webp",
       "oyefarge": "Grågrønne",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Grågrønt øye med fyldige, buede vippeextensions",
       "beskrivelseEngelsk": "Grey-green eye with full, curled lash extensions"
-    },
-    {
-      "bilde": "/media/galleri/brun.webp",
-      "oyefarge": "Brune",
-      "loft": false,
-      "beskrivelse": "Video: brunt øye med fyldige vippeextensions",
-      "beskrivelseEngelsk": "Video: brown eye with full lash extensions",
-      "video": "brun"
     },
     {
       "bilde": "/media/galleri/8496.webp",
       "oyefarge": "Nøttebrune",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Nøttebrunt øye med naturlige vippeextensions",
       "beskrivelseEngelsk": "Hazel eye with natural lash extensions"
     },
@@ -61,6 +60,7 @@
       "bilde": "/media/galleri/1215.webp",
       "oyefarge": "Blågrå",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Blågrå øyne med buede vippeextensions",
       "beskrivelseEngelsk": "Blue-grey eyes with curled lash extensions"
     },
@@ -68,6 +68,7 @@
       "bilde": "/media/galleri/8499.webp",
       "oyefarge": "Grå",
       "loft": false,
+      "stil": "Klassisk",
       "beskrivelse": "Grått øye med lange vippeextensions i naturlig stil",
       "beskrivelseEngelsk": "Grey eye with long lash extensions in a natural style"
     },
@@ -75,6 +76,7 @@
       "bilde": "/media/galleri/8396.webp",
       "oyefarge": "Mørkebrune",
       "loft": false,
+      "stil": "Mega volum",
       "beskrivelse": "Mørkebrunt øye med svært fyldige vippeextensions",
       "beskrivelseEngelsk": "Dark brown eye with very full lash extensions"
     },
@@ -82,6 +84,7 @@
       "bilde": "/media/galleri/volum.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Video: brune øyne med lange, fyldige vippeextensions",
       "beskrivelseEngelsk": "Video: brown eyes with long, full lash extensions",
       "video": "volum"
@@ -90,6 +93,7 @@
       "bilde": "/media/galleri/4382.webp",
       "oyefarge": "Grønne",
       "loft": false,
+      "stil": "Klassisk",
       "beskrivelse": "Grønt øye med lange, spisse vippeextensions",
       "beskrivelseEngelsk": "Green eye with long, spiky lash extensions"
     },
@@ -97,6 +101,7 @@
       "bilde": "/media/galleri/8398.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Mega volum",
       "beskrivelse": "Brunt øye med tette, mørke vippeextensions",
       "beskrivelseEngelsk": "Brown eye with dense, dark lash extensions"
     },
@@ -104,6 +109,7 @@
       "bilde": "/media/galleri/graa.webp",
       "oyefarge": "Grå",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Video: grå øyne med buede vippeextensions",
       "beskrivelseEngelsk": "Video: grey eyes with curled lash extensions",
       "video": "graa"
@@ -112,6 +118,7 @@
       "bilde": "/media/galleri/8500.webp",
       "oyefarge": "Grå",
       "loft": false,
+      "stil": "Klassisk",
       "beskrivelse": "Grått øye med lette, brune vippeextensions",
       "beskrivelseEngelsk": "Grey eye with light, brown lash extensions"
     },
@@ -119,6 +126,7 @@
       "bilde": "/media/galleri/2528.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Brune øyne med vippeextensions som er lengst ytterst",
       "beskrivelseEngelsk": "Brown eyes with lash extensions longest at the outer corners"
     },
@@ -148,6 +156,7 @@
       "bilde": "/media/galleri/mork.webp",
       "oyefarge": "Brune",
       "loft": false,
+      "stil": "Mix / wispy",
       "beskrivelse": "Video: brune øyne med lange vippeextensions",
       "beskrivelseEngelsk": "Video: brown eyes with long lash extensions",
       "video": "mork"
@@ -156,6 +165,7 @@
       "bilde": "/media/galleri/4513.webp",
       "oyefarge": "Grågrønne",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Grågrønne øyne med fyldige vippeextensions",
       "beskrivelseEngelsk": "Grey-green eyes with full lash extensions"
     },
@@ -163,6 +173,7 @@
       "bilde": "/media/galleri/1132.webp",
       "oyefarge": "Blågrå",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Blågrå øyne med lange, mørke vippeextensions",
       "beskrivelseEngelsk": "Blue-grey eyes with long, dark lash extensions"
     },
@@ -170,6 +181,7 @@
       "bilde": "/media/galleri/blaa.webp",
       "oyefarge": "Blå",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Blått øye med lange vippeextensions",
       "beskrivelseEngelsk": "Blue eye with long lash extensions"
     },
@@ -177,6 +189,7 @@
       "bilde": "/media/galleri/8498.webp",
       "oyefarge": "Grå",
       "loft": false,
+      "stil": "Klassisk",
       "beskrivelse": "Grå øyne med myke, naturlige vippeextensions",
       "beskrivelseEngelsk": "Grey eyes with soft, natural lash extensions"
     },
@@ -184,6 +197,7 @@
       "bilde": "/media/galleri/naturlig.webp",
       "oyefarge": "Lysebrune",
       "loft": false,
+      "stil": "Volum",
       "beskrivelse": "Lysebrune øyne med mørke, bøyde vipper",
       "beskrivelseEngelsk": "Light brown eyes with dark, curled lashes"
     }
