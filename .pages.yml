@@ -475,7 +475,7 @@ content:
           min: 1
           collapsible:
             collapsed: true
-            summary: "{index}. {oyefarge} øyne – {beskrivelse}"
+            summary: "{index}. {oyefarge} øyne {stil} – {beskrivelse}"
         fields:
           - name: bilde
             label: Bilde
@@ -502,6 +502,17 @@ content:
             description: Slå på hvis bildet viser vippeløft. Ellers vises det som vippeextensions.
             type: boolean
             default: false
+          - name: stil
+            label: Stil (valgfri)
+            description: Hvilken stil bildet viser. Den vises under bildet, og kunden kan velge den som filter. Gjelder bare vippeextensions.
+            type: select
+            options:
+              values:
+                - Klassisk
+                - Klassisk pluss
+                - Volum
+                - Mix / wispy
+                - Mega volum
           - name: beskrivelse
             label: Beskrivelse (valgfri)
             description: For skjermlesere og søk. Står den tom, lages den av øyefargen.
