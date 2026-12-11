@@ -1,9 +1,10 @@
 {
-  "aktiv": false,
-  "stil": "rolig",
+  "aktiv": true,
+  "stil": "jul",
+  "sno": true,
   "tekst": {
-    "norsk": "God jul fra Linh! Vi har åpent frem til 23. desember.",
-    "engelsk": "Merry Christmas from Linh! We are open until 23 December."
+    "norsk": "God jul! Takk for at du valgte Lashes by Linh i år.",
+    "engelsk": "Merry Christmas! Thank you for choosing Lashes by Linh this year."
   },
   "lenke": "bestill",
   "lenkeAdresse": "",
@@ -12,5 +13,5 @@
     "engelsk": "See available times"
   },
   "visFra": "",
-  "visTil": ""
+  "visTil": "2026-12-26"
 }

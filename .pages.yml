@@ -322,7 +322,7 @@ content:
         default: false
       - name: stil
         label: Stil
-        description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet.
+        description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet, Jul er vinrød med gull.
         type: select
         required: true
         default: rolig
@@ -331,6 +331,12 @@ content:
             - { value: rolig, label: Rolig }
             - { value: rosa, label: Rosa }
             - { value: lys, label: Lys }
+            - { value: jul, label: Jul }
+      - name: sno
+        label: Snøfall på hele nettsiden
+        description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under), og kunden kan slå den av nederst på siden.
+        type: boolean
+        default: false
       - name: tekst
         label: Meldingen
         description: Høyst 120 tegn per språk. Korte setninger vises best på mobil.
@@ -367,12 +373,12 @@ content:
           - { name: engelsk, label: Engelsk, type: string }
       - name: visFra
         label: Vis fra og med
-        description: Valgfri. Tom betyr at den vises med en gang.
+        description: Valgfri. Gjelder både banneren og snøen. Tom betyr at den vises med en gang.
         type: date
         options: { format: yyyy-MM-dd }
       - name: visTil
         label: Vis til og med
-        description: Valgfri. Etter denne dagen skjules banneren av seg selv.
+        description: Valgfri. Etter denne dagen skjules banneren og snøen av seg selv.
         type: date
         options: { format: yyyy-MM-dd }
 
