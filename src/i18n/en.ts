@@ -282,7 +282,7 @@ export const en: Dictionary = {
     send: "Send message",
     sending: "Sending…",
     missing: "Fill in your name, email and message.",
-    sent: "Thank you! Your message has been sent.",
+    sent: "Thank you! Your message has been sent. We reply as messages come in.",
     failed: (phone) =>
       `Your message was not sent from the website. We will try to open your email app. If nothing happens, send a text to ${phone}.`,
     mailSubject: (name) => `Enquiry from ${name}`,

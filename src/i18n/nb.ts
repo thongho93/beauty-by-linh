@@ -295,7 +295,7 @@ export const nb = {
     send: "Send melding",
     sending: "Sender…",
     missing: "Fyll ut navn, e-post og melding.",
-    sent: "Takk! Meldingen er sendt.",
+    sent: "Takk! Meldingen er sendt. Vi svarer fortløpende.",
     failed: (phone: string) =>
       `Meldingen ble ikke sendt fra nettsiden. Vi prøver å åpne e-postprogrammet ditt. Skjer det ingenting, send SMS til ${phone}.`,
     mailSubject: (name: string) => `Henvendelse fra ${name}`,
