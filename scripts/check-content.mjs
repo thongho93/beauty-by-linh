@@ -325,6 +325,83 @@ for (const [file, { label, shape }] of Object.entries(pageFiles)) {
   if (data) checkShape(data, shape, label);
 }
 
+const banner = await read("banner.json");
+if (banner) {
+  const where = (field) => `Banner → ${field}`;
+  const pages = ["priser", "galleri", "kontakt", "vippeextensions", "vippeloft"];
+  const isDate = (value) =>
+    typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) &&
+    new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+  const filled = (value) => typeof value === "string" && value.trim() !== "";
+
+  check(typeof banner.aktiv === "boolean", where("På"), "må være av eller på", banner.aktiv);
+  check(
+    ["rolig", "rosa", "lys"].includes(banner.stil),
+    where("Stil"),
+    "må være Rolig, Rosa eller Lys",
+    banner.stil,
+  );
+  check(
+    ["ingen", "bestill", "egen", ...pages].includes(banner.lenke),
+    where("Lenke til"),
+    "er ikke et av valgene i skjemaet",
+    banner.lenke,
+  );
+  for (const [key, label] of [
+    ["visFra", "Vis fra"],
+    ["visTil", "Vis til"],
+  ]) {
+    check(
+      !filled(banner[key]) || isDate(banner[key]),
+      where(label),
+      "må være en dato, for eksempel 2026-12-24, eller tom",
+      banner[key],
+    );
+  }
+  check(
+    !filled(banner.visFra) || !filled(banner.visTil) || banner.visFra <= banner.visTil,
+    where("Vis til"),
+    "kan ikke være før «Vis fra»",
+    banner.visTil,
+  );
+  for (const language of ["norsk", "engelsk"]) {
+    const text = banner.tekst?.[language];
+    const link = banner.lenkeTekst?.[language];
+    check(
+      !banner.aktiv || isText(text),
+      where(`Tekst (${language})`),
+      "kan ikke være tomt når banneren er på",
+      text,
+    );
+    check(
+      !filled(text) || text.length <= 120,
+      where(`Tekst (${language})`),
+      "er for lang, bruk høyst 120 tegn",
+      text,
+    );
+    check(
+      !filled(link) || link.length <= 40,
+      where(`Lenketekst (${language})`),
+      "er for lang, bruk høyst 40 tegn",
+      link,
+    );
+    check(
+      !banner.aktiv || banner.lenke === "ingen" || isText(link),
+      where(`Lenketekst (${language})`),
+      "kan ikke være tom når banneren har en lenke",
+      link,
+    );
+  }
+  check(
+    !banner.aktiv || banner.lenke !== "egen" || /^https:\/\/\S+$/.test(banner.lenkeAdresse ?? ""),
+    where("Egen adresse"),
+    "må starte med https:// når «Egen adresse» er valgt",
+    banner.lenkeAdresse,
+  );
+}
+
 if (errors.length) {
   console.error(`\nInnholdet har ${errors.length} feil, så siden ble ikke publisert:\n`);
   console.error(errors.map((error) => `  • ${error}`).join("\n"));

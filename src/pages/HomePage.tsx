@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
+import Banner from "@/components/ui/Banner";
 import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
@@ -14,6 +15,7 @@ export default function HomePage() {
 
   return (
     <>
+      <Banner />
       <section className="mx-auto flex max-w-7xl flex-col min-[950px]:flex-row min-[950px]:gap-12 min-[950px]:px-12 min-[950px]:py-8">
         <div className="relative min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
           {/* Mobil og nettbrett: bildet dimmes og går over i den mørke bakgrunnen, så teksten kan ligge over. */}

@@ -22,6 +22,11 @@ export const en: Dictionary = {
     faqHeading: "Common questions",
   },
 
+  banner: {
+    label: "Message from the salon",
+    close: "Close the message",
+  },
+
   nav: {
     home: "Home",
     extensions: "Lash extensions",
