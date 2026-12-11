@@ -104,7 +104,7 @@ export const business = {
   timmaUrl: "https://timma.no/salong/lashes-by-linh",
   phone: salon.telefon,
   phoneHref: phoneDigits.startsWith("+") ? phoneDigits : `+47${phoneDigits}`,
-  email: "nguyentruclinh.hcm@gmail.com",
+  email: salon.epost,
   mapUrl: `https://maps.google.com/?q=${encodeURIComponent(`${gate}, ${city}`)
     .replace(/%20/g, "+")
     .replace(/%2C/g, ",")}`,
@@ -119,6 +119,12 @@ export const business = {
 };
 
 export const ratingCount = salon.antallOmtaler;
+
+/** Snittet skrives med komma eller punktum i skjemaet. Hvert språk viser sin egen skrivemåte. */
+export const ratingScore: Record<TimmaLanguage, string> = {
+  nb: salon.snittKarakter.replace(".", ","),
+  en: salon.snittKarakter.replace(",", "."),
+};
 
 export const cancellation: Record<TimmaLanguage, string> = {
   nb: salon.avbestilling.norsk,

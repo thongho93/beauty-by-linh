@@ -174,7 +174,6 @@ export const nb = {
 
   reviews: {
     heading: texts.reviewsHeading,
-    score: "5,0",
     count: (count: number) => [`${count} omtaler`, "på Timma"],
     badge: "Toppvurdert på Timma 2026 av våre kunder",
     more: "Flere omtaler",

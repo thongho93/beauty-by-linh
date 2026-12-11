@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import Stars from "@/components/ui/Stars";
-import { expectations, ratingCount, reviews } from "@/data/siteContent";
+import { expectations, ratingCount, ratingScore, reviews } from "@/data/siteContent";
 import { useReviewsUrl } from "@/hooks/useReviewsUrl";
 import { useI18n } from "@/i18n";
 
@@ -79,7 +79,7 @@ function AllReviewsLink() {
 }
 
 export default function Reviews() {
-  const { t } = useI18n();
+  const { t, timmaLanguage } = useI18n();
   const reviewsUrl = useReviewsUrl();
   const [count, source] = t.reviews.count(ratingCount);
 
@@ -101,7 +101,7 @@ export default function Reviews() {
               className="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-5"
             >
               <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
-                {t.reviews.score}
+                {ratingScore[timmaLanguage]}
               </span>
               <span className="flex flex-col gap-2 text-lg leading-tight">
                 <Stars className="h-6 w-[135px] fill-rose-ink" />

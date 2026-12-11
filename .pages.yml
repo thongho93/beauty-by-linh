@@ -426,6 +426,11 @@ content:
         label: Telefon
         type: string
         required: true
+      - name: epost
+        label: E-post
+        description: Vises i personvernteksten og brukes når kontaktskjemaet ikke kan sendes.
+        type: string
+        required: true
       - name: instagram
         label: Instagram
         description: Hele adressen til profilen.
@@ -444,6 +449,11 @@ content:
         type: number
         required: true
         options: { min: 0 }
+      - name: snittKarakter
+        label: Snittkarakter på Timma
+        description: Skriv for eksempel 5,0 eller 4,9. Vises stort i omtale-seksjonen, på norsk og engelsk.
+        type: string
+        required: true
       - name: avbestilling
         label: Avbestilling
         description: Vises under «Godt å vite» på prissiden.
