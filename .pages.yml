@@ -305,10 +305,13 @@ content:
               - { name: svar, component: langtekst, label: Svar }
           - name: gavekort
             label: Gavekort
+            description: Teksten vises i boksen på forsiden og prissiden. Spørsmålet og svaret står sist blant spørsmålene på sidene om vippeextensions og vippeløft.
             type: object
             fields:
               - { name: overskrift, component: tekst, label: Overskrift }
-              - { name: tekst, component: langtekst, label: Tekst }
+              - { name: tekst, component: langtekst, label: Tekst (vises i den mørke boksen) }
+              - { name: sporsmal, component: tekst, label: Spørsmål i oppslagene }
+              - { name: svar, component: langtekst, label: Svar (beløp, levering og gyldighet) }
       - name: overskrifter
         label: Andre overskrifter
         type: file

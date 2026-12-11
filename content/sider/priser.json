@@ -47,10 +47,18 @@
   },
   "gavekort": {
     "overskrift": {
-      "norsk": "Gavekort",
-      "engelsk": "Gift card"
+      "norsk": "Gi bort en fin stund",
+      "engelsk": "Give a moment just for them"
     },
     "tekst": {
+      "norsk": "Unn deg selv litt ekstra, eller overrask noen kjære som trenger en pause i hverdagen. Et gavekort gir en rolig stund med vipper tilpasset øyet.",
+      "engelsk": "Treat yourself, or surprise someone you love who could use a break from the everyday. A gift card gives a calm moment with lashes shaped to the eyes."
+    },
+    "sporsmal": {
+      "norsk": "Hvordan fungerer gavekortet?",
+      "engelsk": "How does the gift card work?"
+    },
+    "svar": {
       "norsk": "Velg 500, 750, 1 000, 1 500 eller 2 000 kr, eller skriv inn eget beløp. Du får gavekortet som PDF på e-post rett etter kjøpet. Det gjelder i 12 måneder, og du betaler med kort eller Apple Pay.",
       "engelsk": "Choose 500, 750, 1,000, 1,500 or 2,000 kr, or enter your own amount. The gift card arrives as a PDF by email right after you buy it. It is valid for 12 months, and you pay by card or Apple Pay."
     }

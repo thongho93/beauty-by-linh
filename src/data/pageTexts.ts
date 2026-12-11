@@ -57,13 +57,17 @@ export const pageTexts = (language: TimmaLanguage) => {
         text: pick(step.tekst),
       })),
       /** Siste spørsmål er påfyll fra andre salonger. Det deles med prissiden. */
-      faqs: [...vippeextensions.sporsmal.map(faq), faq(priser.paafyllFraAndre)],
+      faqs: [
+        ...vippeextensions.sporsmal.map(faq),
+        faq(priser.paafyllFraAndre),
+        faq(priser.gavekort),
+      ],
     },
     liftPage: {
       heading: pick(vippeloft.overskrift),
       intro: pick(vippeloft.innledning),
       /** Spørsmålet om farging har pris og legges inn i nb.ts og en.ts etter nummer to. */
-      faqs: vippeloft.sporsmal.map(faq),
+      faqs: [...vippeloft.sporsmal.map(faq), faq(priser.gavekort)],
     },
     prices: {
       heading: pick(priser.overskrift),
