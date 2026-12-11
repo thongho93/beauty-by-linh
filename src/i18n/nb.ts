@@ -73,7 +73,7 @@ export const nb = {
     },
     vippeextensions: {
       title: `Vippeextensions i Oslo fra ${lowestNewSetPrice} | Lashes by Linh`,
-      description: `Klassisk, volum, mix/wispy eller mega volum. Nytt sett fra ${lowestNewSetPrice} på Bryn i Oslo. Se forskjellen og bestill time.`,
+      description: `Klassisk, klassisk pluss, volum, mix/wispy eller mega volum. Nytt sett fra ${lowestNewSetPrice} på Bryn i Oslo. Se forskjellen og bestill time.`,
     },
     vippeloft: {
       title: `Vippeløft i Oslo fra ${lowestLiftPrice} | Lashes by Linh`,
@@ -134,6 +134,10 @@ export const nb = {
   styles: {
     newSet: "Nytt sett",
     refill: "Påfyll",
+    suitsLabel: "Passer for",
+    lookLabel: "Uttrykk",
+    timeLabel: "Tid",
+    time: (duration: string) => `ca. ${duration}`,
     book: (name: string) => `Bestill ${name.toLowerCase()}`,
     drawing: (name: string) => `Tegning av ${name}: extensions i rosa, egne vipper i hvitt`,
     ...texts.styles,

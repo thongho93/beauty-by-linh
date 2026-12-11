@@ -209,7 +209,7 @@ content:
               - { name: svar, component: langtekst, label: Svar }
           - name: stiler
             label: Stilene
-            description: Vises på siden og i stilvelgeren.
+            description: Vises på siden og i stilvelgeren. Tiden og prisen hentes fra prislisten.
             type: object
             fields:
               - name: klassisk
@@ -218,24 +218,40 @@ content:
                 fields:
                   - { name: navn, component: tekst, label: Navn }
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+                  - { name: passerFor, component: langtekst, label: Passer for }
+                  - { name: uttrykk, component: tekst, label: Uttrykk }
+              - name: pluss
+                label: Klassisk pluss
+                type: object
+                fields:
+                  - { name: navn, component: tekst, label: Navn }
+                  - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+                  - { name: passerFor, component: langtekst, label: Passer for }
+                  - { name: uttrykk, component: tekst, label: Uttrykk }
               - name: volum
                 label: Volum
                 type: object
                 fields:
                   - { name: navn, component: tekst, label: Navn }
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+                  - { name: passerFor, component: langtekst, label: Passer for }
+                  - { name: uttrykk, component: tekst, label: Uttrykk }
               - name: mix
                 label: Mix / wispy
                 type: object
                 fields:
                   - { name: navn, component: tekst, label: Navn }
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+                  - { name: passerFor, component: langtekst, label: Passer for }
+                  - { name: uttrykk, component: tekst, label: Uttrykk }
               - name: mega
                 label: Mega volum
                 type: object
                 fields:
                   - { name: navn, component: tekst, label: Navn }
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+                  - { name: passerFor, component: langtekst, label: Passer for }
+                  - { name: uttrykk, component: tekst, label: Uttrykk }
       - name: vippeloft
         label: Vippeløft
         type: file

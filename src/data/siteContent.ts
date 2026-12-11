@@ -36,6 +36,9 @@ const ids = idsIn(treatments);
 /** Tillegg til en annen behandling. Prisen vises med + foran og teller ikke i «fra»-priser. */
 const addOns: ServiceId[] = ["brownAddOn"];
 
+/** Omtrentlig varighet i minutter slik Timma oppgir den. */
+export const minutesOf = (id: ServiceId) => treatments[id].minutter;
+
 export const isVisible = (id: ServiceId) => !treatments[id].skjult;
 
 /** 1499 blir «1 499 kr». */
@@ -182,7 +185,7 @@ export const priceCategories: PriceCategory[] = [
 ];
 
 export type LashStyle = {
-  key: "klassisk" | "volum" | "mix" | "mega";
+  key: "klassisk" | "pluss" | "volum" | "mix" | "mega";
   newId: ServiceId;
   /** Utelatt når påfyllet er skjult. */
   refillId?: ServiceId;
@@ -193,6 +196,13 @@ export type LashStyle = {
 
 const allStyles: LashStyle[] = [
   { key: "klassisk", newId: "classicNew", refillId: "classicRefill", fans: [1], strokeWidth: 3.2 },
+  {
+    key: "pluss",
+    newId: "classicPlusNew",
+    refillId: "classicPlusRefill",
+    fans: [1],
+    strokeWidth: 4.2,
+  },
   { key: "volum", newId: "volumeNew", refillId: "volumeRefill", fans: [5], strokeWidth: 1.5 },
   { key: "mix", newId: "mixNew", refillId: "mixRefill", fans: [1, 5], strokeWidth: 1.9 },
   { key: "mega", newId: "megaNew", refillId: "megaRefill", fans: [12], strokeWidth: 1 },
