@@ -24,6 +24,16 @@ npm run build
 npm run preview
 ```
 
+Check the price list against Timma (names, prices, durations, cancellation and gift card amounts):
+
+```bash
+npm run check-timma
+```
+
+It exits with 0 when everything matches, 1 when something differs and 2 when Timma could not be
+read. It is not part of the build, since it relies on the data Timma's own booking page loads,
+which is not a documented service.
+
 ## Environment setup
 
 Copy `.env.example` to `.env.local` and fill in values you want to enable.

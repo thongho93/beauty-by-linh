@@ -7,6 +7,7 @@
     "predev": "node scripts/prepare-gallery.mjs",
     "dev": "vite",
     "build": "node scripts/check-content.mjs && node scripts/prepare-gallery.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "check-timma": "node scripts/check-timma.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",
