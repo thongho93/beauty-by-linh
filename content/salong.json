@@ -25,7 +25,7 @@
   },
   "antallOmtaler": 329,
   "avbestilling": {
-    "norsk": "Avbestilling må skje i god tid før timen. Ved for sen avbestilling kan gebyr forekomme.",
-    "engelsk": "Please cancel well before your appointment. A fee may apply to late cancellations."
+    "norsk": "Avbestilling må gjøres senest 24 timer før avtalt tid. Avbestillinger som gjøres etter dette, og tider som ikke avbestilles, belastes med 50 % av bookingprisen.",
+    "engelsk": "Cancellations must be made no later than 24 hours before the agreed time. Cancellations made after this time, and appointments that are not cancelled, are charged 50% of the booking price."
   }
 }

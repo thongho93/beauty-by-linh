@@ -20,8 +20,8 @@
         "engelsk": "Infill"
       },
       "innledning": {
-        "norsk": "Kom tilbake innen 2–3 uker for å holde settet fyldig.",
-        "engelsk": "Come back within 2–3 weeks to keep the set full."
+        "norsk": "Kom tilbake innen 3 uker for å holde settet fyldig. Kommer du innen 2 uker, tar vi rask påfyll.",
+        "engelsk": "Come back within 3 weeks to keep your set full. If you come within 2 weeks, we offer a quick infill."
       }
     },
     "loft": {
@@ -51,8 +51,8 @@
       "engelsk": "Gift card"
     },
     "tekst": {
-      "norsk": "Velg beløpet selv. Gavekortet kommer som PDF på e-post og gjelder i 12 måneder.",
-      "engelsk": "Choose the amount yourself. The gift card arrives as a PDF by email and is valid for 12 months."
+      "norsk": "Velg 500, 750, 1 000, 1 500 eller 2 000 kr, eller skriv inn eget beløp. Du får gavekortet som PDF på e-post rett etter kjøpet. Det gjelder i 12 måneder, og du betaler med kort eller Apple Pay.",
+      "engelsk": "Choose 500, 750, 1,000, 1,500 or 2,000 kr, or enter your own amount. The gift card arrives as a PDF by email right after you buy it. It is valid for 12 months, and you pay by card or Apple Pay."
     }
   }
 }

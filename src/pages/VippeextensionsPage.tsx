@@ -1,3 +1,4 @@
+import CancellationNote from "@/components/ui/CancellationNote";
 import FaqList from "@/components/ui/FaqList";
 import StyleFinder from "@/components/ui/StyleFinder";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -13,6 +14,7 @@ export default function VippeextensionsPage() {
         <h1 className="heading">{t.extensionsPage.heading}</h1>
         <p className="mb-8 mt-3 max-w-xl leading-relaxed text-mist">{t.extensionsPage.intro}</p>
         <StyleFinder />
+        <CancellationNote className="mt-8 max-w-xl text-mist" />
       </section>
 
       <section className="bg-powder text-ink">

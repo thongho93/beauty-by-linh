@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import CancellationNote from "@/components/ui/CancellationNote";
 import FaqList from "@/components/ui/FaqList";
 import Photo from "@/components/ui/Photo";
 import PriceList from "@/components/ui/PriceList";
@@ -35,6 +36,7 @@ export default function VippeloftPage() {
           <h2 className="heading mb-4">{t.prices.heading}</h2>
           <p className="mb-2 text-ink-soft">{t.common.tapToBook}</p>
           <PriceList items={liftItems} />
+          <CancellationNote className="mt-4 text-ink-soft" />
           <Link to={path("vippeextensions")} className="text-link mt-4">
             {t.liftPage.seeExtensions}
           </Link>
