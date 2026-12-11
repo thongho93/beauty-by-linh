@@ -180,6 +180,18 @@ if (salon) {
   }
 
   check(
+    isText(salon.epost) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(salon.epost.trim()),
+    where("E-post"),
+    "må være en gyldig e-postadresse, for eksempel navn@epost.no",
+    salon.epost,
+  );
+  check(
+    /^(?:[1-4](?:[.,]\d)?|5(?:[.,]0)?)$/.test(String(salon.snittKarakter ?? "").trim()),
+    where("Snittkarakter"),
+    "må være et tall fra 1 til 5, for eksempel 5,0 eller 4,9",
+    salon.snittKarakter,
+  );
+  check(
     isWhole(salon.antallOmtaler, 0, 100000),
     where("Antall omtaler"),
     "må være et helt tall",

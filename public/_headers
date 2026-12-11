@@ -1,3 +1,20 @@
 # Netlify kjenner ikke filtypen .webmanifest og sender den ellers som en ukjent fil.
 /*.webmanifest
   Content-Type: application/manifest+json
+
+# Filer med innholdsnøkkel i navnet endrer aldri innhold, så nettleseren kan beholde dem lenge.
+# /assets/ er kode og stiler fra byggingen. /galleri-ferdig/ er galleribilder, og navnet slutter
+# på en nøkkel som endres når bildet endres.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/galleri-ferdig/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Bilder, ikoner og video har faste navn. Et bytte skal vises i løpet av et døgn, og nettleseren
+# kan vise den gamle versjonen i opptil en uke mens den henter den nye.
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/ikon/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
