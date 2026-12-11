@@ -76,7 +76,7 @@ export const en: Dictionary = {
     tjenester: {
       title: "Lash treatments in Bryn, Oslo | Lashes by Linh",
       description:
-        "Lash extensions, lash lift and lash tint in Bryn, Oslo. See what suits you best.",
+        "Lash extensions, lash lift and lash tint with Linh in Bryn, Oslo. See what suits you best, what it costs and how long it lasts.",
     },
     vippeextensions: {
       title: `Lash extensions in Oslo from ${lowestNewSetPrice} | Lashes by Linh`,
@@ -84,11 +84,11 @@ export const en: Dictionary = {
     },
     vippeloft: {
       title: `Lash lift in Oslo from ${lowestLiftPrice} | Lashes by Linh`,
-      description: `Lash lift with or without tint in Bryn, Oslo, from ${lowestLiftPrice}. Lasts about 4–8 weeks. Book a time.`,
+      description: `Lash lift with or without tint in Bryn, Oslo, from ${lowestLiftPrice}. An open look with your own lashes for about 4–8 weeks. Book a time.`,
     },
     priser: {
       title: "Lash extension and lash lift prices in Oslo | Lashes by Linh",
-      description: `Prices for new sets, infills, lash lift and tint at Lashes by Linh in Oslo. New set from ${lowestNewSetPrice}.`,
+      description: `Prices for new sets, infills, lash lift and tint at Lashes by Linh in Oslo. New set from ${lowestNewSetPrice}. See times, cancellation and gift cards.`,
     },
     kontakt: {
       title: "Contact and directions, Bryn in Oslo | Lashes by Linh",
@@ -97,7 +97,7 @@ export const en: Dictionary = {
     galleri: {
       title: "Lash extension and lash lift photos | Lashes by Linh",
       description:
-        "Photos and short videos of lash extensions and lash lifts by Linh in Bryn, Oslo.",
+        "Photos and short videos of lash extensions and lash lifts by Linh in Bryn, Oslo. See styles from natural to full and find your favourite.",
     },
     notFound: {
       title: "Page not found | Lashes by Linh",

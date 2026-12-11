@@ -113,6 +113,39 @@ function faqStructuredData(page: PageKey, lang: Lang) {
   };
 }
 
+/** Brødsmulen i søketreff: forsiden og så siden man er på. Forsiden har ingen. */
+function breadcrumbStructuredData(page: PageKey, lang: Lang) {
+  if (page === "home") return null;
+  const t = dictionaries[lang];
+  const names: Record<Exclude<PageKey, "home">, string> = {
+    tjenester: t.services.heading,
+    vippeextensions: t.nav.extensions,
+    vippeloft: t.nav.lift,
+    priser: t.nav.prices,
+    galleri: t.nav.gallery,
+    kontakt: t.nav.contact,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: business.name,
+        item: `${siteUrl}${routes.home[lang]}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: names[page],
+        item: `${siteUrl}${routes[page][lang]}`,
+      },
+    ],
+  };
+}
+
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -148,6 +181,7 @@ export function renderHead(page: PageMeta) {
   const data = [
     page.page === "home" ? structuredData(page.lang) : null,
     faqStructuredData(page.page, page.lang),
+    breadcrumbStructuredData(page.page, page.lang),
   ];
   for (const item of data) {
     if (!item) continue;
