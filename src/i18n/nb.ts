@@ -1,18 +1,27 @@
 // All norsk tekst. Denne filen er malen: de andre språkene må ha nøyaktig de samme feltene.
 // Overskrifter, innledninger, spørsmål og svar og behandlingsbeskrivelser ligger i
 // content/sider og endres i skjemaene. De hentes inn via pageTexts().
-import { pageTexts, withTintFaq } from "@/data/pageTexts";
+import { pageTexts, withHomeFaqs, withTintFaq } from "@/data/pageTexts";
 import {
   business,
   cancellation,
   isVisible,
   lowestLiftPrice,
+  longestNewSetMinutes,
   lowestNewSetPrice,
+  minutesOf,
   price,
   priceTexts,
+  shortestNewSetMinutes,
 } from "@/data/siteContent";
 
 const texts = pageTexts("nb");
+
+/** For eksempel «1 t 15 min». */
+const formatDuration = (minutes: number) =>
+  [minutes >= 60 ? `${Math.floor(minutes / 60)} t` : "", minutes % 60 ? `${minutes % 60} min` : ""]
+    .filter(Boolean)
+    .join(" ");
 
 export const nb = {
   common: {
@@ -105,6 +114,28 @@ export const nb = {
     allMedia: "Se alle bilder og videoer",
   },
 
+  homeFaq: {
+    faqs: withHomeFaqs(
+      texts.homeFaqs,
+      isVisible("lift") && isVisible("classicNew")
+        ? [
+            {
+              q: "Hvor lang tid tar det?",
+              a: `Vippeløft tar omtrent ${formatDuration(minutesOf("lift"))}. Nytt sett vippeextensions tar fra ${formatDuration(shortestNewSetMinutes)} til ${formatDuration(longestNewSetMinutes)}, og påfyll tar kortere tid. Se alle tidene under Priser.`,
+            },
+          ]
+        : [],
+      isVisible("removal")
+        ? [
+            {
+              q: "Hva om jeg vil fjerne extensions?",
+              a: `La oss fjerne dem, så du ikke river ut dine egne vipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`,
+            },
+          ]
+        : [],
+    ),
+  },
+
   services: {
     ...texts.services,
     allPrices: "Se alle priser",
@@ -120,14 +151,7 @@ export const nb = {
     refillPolicy: texts.prices.refillPolicy,
     categories: texts.prices.categories,
     items: priceTexts("nb"),
-    /** For eksempel «1 t 15 min». */
-    duration: (minutes: number) =>
-      [
-        minutes >= 60 ? `${Math.floor(minutes / 60)} t` : "",
-        minutes % 60 ? `${minutes % 60} min` : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
+    duration: formatDuration,
     details: (note: string, duration: string) => `${note}, ca. ${duration}`,
   },
 

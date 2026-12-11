@@ -141,6 +141,13 @@ export const lowestLiftPrice = lowest(["lift", "liftTint"]);
 export const highestPrice = formatPrice(Math.max(...amounts(ids)));
 export const lowestPrice = lowest(ids);
 
+/** Korteste og lengste tid for et nytt sett, av de som vises. */
+const newSetMinutes = idsIn(newSetContent)
+  .filter((id) => isVisible(id) && !addOns.includes(id))
+  .map(minutesOf);
+export const shortestNewSetMinutes = Math.min(...newSetMinutes);
+export const longestNewSetMinutes = Math.max(...newSetMinutes);
+
 /** Det bestillingslinjen nederst viser, etter hva man ser på. Uten service går den til hele listen. */
 export const barOffers: Record<"nytt" | "pafyll" | "loft", { price: string; service?: ServiceId }> =
   {

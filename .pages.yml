@@ -175,6 +175,15 @@ content:
                   - { name: tittel, component: tekst, label: Navn }
                   - { name: sammendrag, component: tekst, label: Kort linje }
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
+          - name: sporsmal
+            label: Vanlige spørsmål for nye kunder
+            description: Vises nederst på forsiden. Spørsmålet om hvor lang tid det tar legges inn som nummer tre, og spørsmålet om fjerning av extensions sist. Begge hentes fra prislisten.
+            type: object
+            list:
+              min: 1
+            fields:
+              - { name: sporsmal, component: tekst, label: Spørsmål }
+              - { name: svar, component: langtekst, label: Svar }
       - name: vippeextensions
         label: Vippeextensions
         type: file

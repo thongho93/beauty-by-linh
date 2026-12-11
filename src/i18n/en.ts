@@ -1,17 +1,26 @@
 // All English text. Typen sørger for at ingenting fra nb.ts mangler.
-import { pageTexts, withTintFaq } from "@/data/pageTexts";
+import { pageTexts, withHomeFaqs, withTintFaq } from "@/data/pageTexts";
 import {
   business,
   cancellation,
   isVisible,
   lowestLiftPrice,
+  longestNewSetMinutes,
   lowestNewSetPrice,
+  minutesOf,
   price,
   priceTexts,
+  shortestNewSetMinutes,
 } from "@/data/siteContent";
 import type { Dictionary } from "./nb";
 
 const texts = pageTexts("en");
+
+/** For example «1 h 15 min». */
+const formatDuration = (minutes: number) =>
+  [minutes >= 60 ? `${Math.floor(minutes / 60)} h` : "", minutes % 60 ? `${minutes % 60} min` : ""]
+    .filter(Boolean)
+    .join(" ");
 
 export const en: Dictionary = {
   common: {
@@ -103,6 +112,28 @@ export const en: Dictionary = {
     allMedia: "See all photos and videos",
   },
 
+  homeFaq: {
+    faqs: withHomeFaqs(
+      texts.homeFaqs,
+      isVisible("lift") && isVisible("classicNew")
+        ? [
+            {
+              q: "How long does it take?",
+              a: `A lash lift takes about ${formatDuration(minutesOf("lift"))}. A new set of lash extensions takes from ${formatDuration(shortestNewSetMinutes)} to ${formatDuration(longestNewSetMinutes)}, and a refill is shorter. See all times under Prices.`,
+            },
+          ]
+        : [],
+      isVisible("removal")
+        ? [
+            {
+              q: "What if I want my extensions removed?",
+              a: `Let us remove them, so you don't pull out your own lashes. Removal costs ${price.removal} and takes about ${formatDuration(minutesOf("removal"))}.`,
+            },
+          ]
+        : [],
+    ),
+  },
+
   services: {
     ...texts.services,
     allPrices: "See all prices",
@@ -118,13 +149,7 @@ export const en: Dictionary = {
     refillPolicy: texts.prices.refillPolicy,
     categories: texts.prices.categories,
     items: priceTexts("en"),
-    duration: (minutes) =>
-      [
-        minutes >= 60 ? `${Math.floor(minutes / 60)} h` : "",
-        minutes % 60 ? `${minutes % 60} min` : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
+    duration: formatDuration,
     details: (note, duration) => `${note}, about ${duration}`,
   },
 

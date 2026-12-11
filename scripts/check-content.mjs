@@ -291,6 +291,7 @@ const pageFiles = {
         vippeloft: treatment,
         farging: treatment,
       },
+      sporsmal: list(faqItem),
     },
   },
   "sider/vippeextensions.json": {
