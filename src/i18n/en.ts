@@ -71,7 +71,7 @@ export const en: Dictionary = {
     },
     vippeextensions: {
       title: `Lash extensions in Oslo from ${lowestNewSetPrice} | Lashes by Linh`,
-      description: `Classic, volume, mix/wispy or mega volume. New set from ${lowestNewSetPrice} in Bryn, Oslo. See the difference and book a time.`,
+      description: `Classic, Classic Plus, volume, mix/wispy or mega volume. New set from ${lowestNewSetPrice} in Bryn, Oslo. See the difference and book a time.`,
     },
     vippeloft: {
       title: `Lash lift in Oslo from ${lowestLiftPrice} | Lashes by Linh`,
@@ -131,6 +131,10 @@ export const en: Dictionary = {
   styles: {
     newSet: "New set",
     refill: "Infill",
+    suitsLabel: "Suits",
+    lookLabel: "Look",
+    timeLabel: "Time",
+    time: (duration) => `about ${duration}`,
     book: (name) => `Book ${name.toLowerCase()}`,
     drawing: (name) => `Drawing of ${name}: extensions in pink, your own lashes in white`,
     ...texts.styles,

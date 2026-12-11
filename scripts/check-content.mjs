@@ -32,8 +32,8 @@ const priceFiles = {
 const mustShowOne = [
   [
     "priser/nytt-sett.json",
-    ["classicNew", "volumeNew", "mixNew", "megaNew"],
-    "Minst ett av Klassisk, Volum, Mix / wispy og Mega volum må vises.",
+    ["classicNew", "classicPlusNew", "volumeNew", "mixNew", "megaNew"],
+    "Minst ett av Klassisk, Klassisk pluss, Volum, Mix / wispy og Mega volum må vises.",
   ],
   ["priser/pafyll.json", priceFiles["priser/pafyll.json"], "Minst ett påfyll må vises."],
   [
@@ -277,7 +277,10 @@ const pageFiles = {
       trinn: list({ tittel: par, tekst: par }),
       sporsmal: list(faqItem),
       stiler: Object.fromEntries(
-        ["klassisk", "volum", "mix", "mega"].map((id) => [id, { navn: par, beskrivelse: par }]),
+        ["klassisk", "pluss", "volum", "mix", "mega"].map((id) => [
+          id,
+          { navn: par, beskrivelse: par, passerFor: par, uttrykk: par },
+        ]),
       ),
     },
   },

@@ -98,6 +98,32 @@
       "beskrivelse": {
         "norsk": "Én extension på hver av dine egne vipper. Gir lengde og definisjon uten å se pyntet ut.",
         "engelsk": "One extension on each of your own lashes. Adds length and definition without looking done up."
+      },
+      "passerFor": {
+        "norsk": "Deg som vil ha naturlig lengde og definisjon, eller prøver extensions for første gang.",
+        "engelsk": "You want natural length and definition, or are trying extensions for the first time."
+      },
+      "uttrykk": {
+        "norsk": "Naturlig, som en fin påføring av maskara",
+        "engelsk": "Natural, like a neat coat of mascara"
+      }
+    },
+    "pluss": {
+      "navn": {
+        "norsk": "Klassisk pluss",
+        "engelsk": "Classic Plus"
+      },
+      "beskrivelse": {
+        "norsk": "Litt fyldigere enn klassisk, med samme rolige uttrykk.",
+        "engelsk": "A little fuller than classic, with the same calm look."
+      },
+      "passerFor": {
+        "norsk": "Deg som vil ha litt mer fylde enn klassisk, men fortsatt et rolig uttrykk.",
+        "engelsk": "You want a little more fullness than classic, but still a calm look."
+      },
+      "uttrykk": {
+        "norsk": "Naturlig, men tydeligere",
+        "engelsk": "Natural, but more noticeable"
       }
     },
     "volum": {
@@ -108,6 +134,14 @@
       "beskrivelse": {
         "norsk": "En tynn vifte på 2–8 extensions per vippe. Fyldigere, men fortsatt mykt.",
         "engelsk": "A fine fan of 2–8 extensions per lash. Fuller, but still soft."
+      },
+      "passerFor": {
+        "norsk": "Deg som vil ha tydelig fylde med et mykt uttrykk.",
+        "engelsk": "You want clear fullness with a soft look."
+      },
+      "uttrykk": {
+        "norsk": "Fyldig og myk",
+        "engelsk": "Full and soft"
       }
     },
     "mix": {
@@ -118,6 +152,14 @@
       "beskrivelse": {
         "norsk": "Vi veksler mellom enkle vipper og vifter. Gir et luftig uttrykk med tydelige spisser.",
         "engelsk": "We alternate single lashes and fans. Gives an airy look with clear, defined spikes."
+      },
+      "passerFor": {
+        "norsk": "Deg som liker et luftig uttrykk med spisser som åpner blikket.",
+        "engelsk": "You like an airy look with spikes that open up the eyes."
+      },
+      "uttrykk": {
+        "norsk": "Luftig og strukturert",
+        "engelsk": "Airy and defined"
       }
     },
     "mega": {
@@ -128,6 +170,14 @@
       "beskrivelse": {
         "norsk": "Opptil 20 ultratynne extensions per vippe. Det fyldigste uttrykket.",
         "engelsk": "Up to 20 ultra-fine extensions per lash. The fullest look."
+      },
+      "passerFor": {
+        "norsk": "Deg som vil ha det fyldigste og mest dramatiske uttrykket.",
+        "engelsk": "You want the fullest, most dramatic look."
+      },
+      "uttrykk": {
+        "norsk": "Svært fyldig",
+        "engelsk": "Very full"
       }
     }
   }
