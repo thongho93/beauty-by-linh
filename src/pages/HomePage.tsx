@@ -15,7 +15,12 @@ export default function HomePage() {
   return (
     <>
       <section className="mx-auto flex max-w-7xl flex-col min-[950px]:flex-row min-[950px]:gap-12 min-[950px]:px-12 min-[950px]:py-8">
-        <div className="min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
+        <div className="relative min-[950px]:order-2 min-[950px]:grid min-[950px]:flex-[1.4] min-[950px]:grid-cols-2 min-[950px]:gap-1.5">
+          {/* Mobil og nettbrett: bildet dimmes og går over i den mørke bakgrunnen, så teksten kan ligge over. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-night from-8% via-night/35 via-50% to-night/10 min-[950px]:hidden"
+          />
           <Photo
             photo={photos.bothGrey}
             sizes="(min-width: 950px) 58vw, 100vw"
@@ -33,7 +38,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="flex flex-col justify-center gap-4 px-5 py-6 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
+        <div className="relative z-20 -mt-[clamp(4rem,20vw,8rem)] flex flex-col justify-center gap-4 px-5 pt-0 pb-8 min-[950px]:mt-0 min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:p-0">
           <h1 className="font-display text-[clamp(2.4rem,1.2rem+4.4vw,4.25rem)] leading-[1.06]">
             {t.home.heading}
           </h1>
