@@ -17,10 +17,29 @@ const styles: Record<BannerStyle, { strip: string; link: string }> = {
   rolig: { strip: "border-line bg-night-raised text-ivory", link: "text-rose" },
   rosa: { strip: "border-rose-ink/20 bg-rose text-rose-ink", link: "text-rose-ink" },
   lys: { strip: "border-powder-line bg-powder text-ink", link: "text-ink" },
+  jul: { strip: "border-[#6b2230] bg-[#4a1520] text-ivory", link: "text-[#f0d9a8]" },
 };
 
 // useLayoutEffect på serveren gir bare støy, og der trengs den ikke.
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function Snowflake({ className }: { className: string }) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.2.4-.4-3.2M20 13.5l-3.2-.4.4 3.2M4 13.5l3.2-.4-.4 3.2M20 10.5l-3.2.4.4-3.2" />
+    </svg>
+  );
+}
 
 function BannerLink({ className }: { className: string }) {
   const { lang, path } = useI18n();
@@ -81,6 +100,7 @@ export default function Banner() {
   return (
     <aside data-banner aria-label={t.banner.label} className={`border-b ${style.strip}`}>
       <div className="mx-auto flex min-h-12 max-w-7xl items-center gap-3 px-5 py-1 lg:px-12">
+        {banner.stil === "jul" ? <Snowflake className={style.link} /> : null}
         <p className="flex-1 text-sm leading-snug min-[950px]:text-center min-[950px]:text-base">
           {lang === "en" ? banner.tekst.engelsk : banner.tekst.norsk}{" "}
           <BannerLink

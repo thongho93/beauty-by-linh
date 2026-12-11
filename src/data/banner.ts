@@ -3,7 +3,7 @@
 import banner from "../../content/banner.json";
 import type { PageKey } from "@/i18n/routes";
 
-export type BannerStyle = "rolig" | "rosa" | "lys";
+export type BannerStyle = "rolig" | "rosa" | "lys" | "jul";
 export type BannerLink = "ingen" | "bestill" | "egen" | PageKey;
 
 type Pair = { norsk: string; engelsk: string };
@@ -11,6 +11,7 @@ type Pair = { norsk: string; engelsk: string };
 const content = banner as {
   aktiv: boolean;
   stil: BannerStyle;
+  sno?: boolean;
   tekst: Pair;
   lenke: BannerLink;
   lenkeAdresse?: string | null;
@@ -29,6 +30,9 @@ export function isWithinDates(today: string) {
   const { visFra, visTil } = content;
   return (!visFra || today >= visFra) && (!visTil || today <= visTil);
 }
+
+/** Snøfall på hele nettsiden. Bruker de samme datoene som banneren. */
+export const snowEnabled = (today: string) => content.sno === true && isWithinDates(today);
 
 export const bannerContent = content;
 

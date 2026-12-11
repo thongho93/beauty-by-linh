@@ -299,6 +299,8 @@ export const en: Dictionary = {
       "If you consent, we use Google Analytics to analyse how many people visit the website, how they find it and what they click on, and we show a map from Google Maps. Google then stores cookies on your device (Analytics for up to two years), and may process the data outside the EU/EEA. Without consent, the map is only loaded if you tap “Show map”. You can change or withdraw your consent at any time.",
     privacyRights: (email) =>
       `Lashes by Linh is responsible for your data. Ask to see or delete it at ${email}. You can also complain to the Norwegian Data Protection Authority.`,
+    snowOff: "Snowfall: turn off",
+    snowOn: "Snowfall: turn on",
     changeConsent: "Change consent",
     allServices: "All treatments",
   },
