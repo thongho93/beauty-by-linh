@@ -3,6 +3,7 @@ import BookingBar from "@/components/booking/BookingBar";
 import ConsentBanner from "@/components/layout/ConsentBanner";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import Snow from "@/components/layout/Snow";
 
 export default function Layout() {
   return (
@@ -14,6 +15,7 @@ export default function Layout() {
       <Footer />
       <BookingBar />
       <ConsentBanner />
+      <Snow />
     </>
   );
 }

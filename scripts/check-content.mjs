@@ -338,9 +338,15 @@ if (banner) {
 
   check(typeof banner.aktiv === "boolean", where("På"), "må være av eller på", banner.aktiv);
   check(
-    ["rolig", "rosa", "lys"].includes(banner.stil),
+    banner.sno === undefined || typeof banner.sno === "boolean",
+    where("Snøfall"),
+    "må være av eller på",
+    banner.sno,
+  );
+  check(
+    ["rolig", "rosa", "lys", "jul"].includes(banner.stil),
     where("Stil"),
-    "må være Rolig, Rosa eller Lys",
+    "må være Rolig, Rosa, Lys eller Jul",
     banner.stil,
   );
   check(
