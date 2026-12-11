@@ -196,6 +196,7 @@ export const en: Dictionary = {
     heading: texts.reviewsHeading,
     count: (count) => [`${count} reviews`, "on Timma"],
     badge: "Top rated on Timma 2026 by our customers",
+    badge2025: "Top rated on Timma 2025 by our customers",
     more: "More reviews",
     previous: "Previous reviews",
     next: "Next reviews",

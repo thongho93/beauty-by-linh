@@ -112,14 +112,24 @@ export default function Reviews() {
                 </span>
               </span>
             </a>
-            <img
-              src="/img/timma-2026.webp"
-              alt={t.reviews.badge}
-              width={300}
-              height={398}
-              loading="lazy"
-              className="h-32 w-auto md:h-40"
-            />
+            <div className="flex items-center gap-4 md:gap-6">
+              <img
+                src="/img/timma-2025.webp"
+                alt={t.reviews.badge2025}
+                width={297}
+                height={398}
+                loading="lazy"
+                className="h-32 w-auto md:h-40"
+              />
+              <img
+                src="/img/timma-2026.webp"
+                alt={t.reviews.badge}
+                width={300}
+                height={398}
+                loading="lazy"
+                className="h-32 w-auto md:h-40"
+              />
+            </div>
           </div>
         </div>
 

@@ -200,6 +200,7 @@ export const nb = {
     heading: texts.reviewsHeading,
     count: (count: number) => [`${count} omtaler`, "på Timma"],
     badge: "Toppvurdert på Timma 2026 av våre kunder",
+    badge2025: "Toppvurdert på Timma 2025 av våre kunder",
     more: "Flere omtaler",
     previous: "Forrige omtaler",
     next: "Neste omtaler",
