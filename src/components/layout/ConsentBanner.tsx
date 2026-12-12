@@ -1,6 +1,8 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import CloseButton from "@/components/ui/CloseButton";
+import FloatingButton from "@/components/ui/FloatingButton";
 import { useHydrated } from "@/hooks/useHydrated";
+import { useScrolledPast } from "@/hooks/useScrolledPast";
 import { useI18n } from "@/i18n";
 import {
   applyConsent,
@@ -19,45 +21,25 @@ const choiceClass =
 // Over bestillingslinjen på mobil og nettbrett, så den fortsatt kan brukes.
 const aboveBar = "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]";
 
-function subscribeScroll(listener: () => void) {
-  window.addEventListener("scroll", listener, { passive: true });
-  return () => window.removeEventListener("scroll", listener);
-}
-
 /** Lite ikon nede til venstre som åpner valget igjen. */
 function SettingsButton({ label }: { label: string }) {
   // På mobil fyller heroen hele skjermen. Ikonet venter til man har rullet, så det ikke dekker teksten.
-  const scrolled = useSyncExternalStore(
-    subscribeScroll,
-    () => window.scrollY > 80,
-    () => false,
-  );
+  const scrolled = useScrolledPast(() => 80);
 
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
+    <FloatingButton
+      side="left"
+      label={label}
       onClick={askAgain}
-      className={`fixed left-3 z-20 grid h-11 w-11 place-items-center rounded-full border border-rose bg-night-raised text-rose shadow-lg hover:text-ivory min-[950px]:bottom-5 min-[950px]:left-5 ${aboveBar} ${scrolled ? "" : "max-[950px]:invisible"}`}
+      className={scrolled ? "" : "max-[950px]:invisible"}
     >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        aria-hidden="true"
-      >
-        <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z" />
-        <path
-          d="M8.5 9.5h.01M8 15h.01M13 12.5h.01M15 17h.01"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    </button>
+      <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z" />
+      <path
+        d="M8.5 9.5h.01M8 15h.01M13 12.5h.01M15 17h.01"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </FloatingButton>
   );
 }
 

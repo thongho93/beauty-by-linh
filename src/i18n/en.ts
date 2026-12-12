@@ -45,6 +45,7 @@ export const en: Dictionary = {
     contact: "Contact",
     mainMenu: "Main menu",
     menu: "Menu",
+    toTop: "Back to top",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     logo: "Lashes by Linh, to the front page",

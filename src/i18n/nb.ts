@@ -46,6 +46,7 @@ export const nb = {
     contact: "Kontakt",
     mainMenu: "Hovedmeny",
     menu: "Meny",
+    toTop: "Til toppen",
     openMenu: "Åpne meny",
     closeMenu: "Lukk meny",
     logo: "Lashes by Linh, til forsiden",
