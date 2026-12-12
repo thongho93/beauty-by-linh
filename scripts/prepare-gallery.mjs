@@ -14,7 +14,9 @@ const manifest = join(project, "src/data/gallery.generated.json");
 const full = { width: 1300, height: 1625 };
 const smallWidth = 640;
 const thumbSize = 160;
-const minimumSide = 400;
+/** Utsnitt med bare øyne og vipper er brede og lave, så kravet gjelder lengste side og en minstehøyde. */
+const minimumLongSide = 600;
+const minimumShortSide = 200;
 const webp = { quality: 82 };
 
 /** Feil vi selv har oppdaget. Andre feil kommer fra bildebiblioteket og betyr en ødelagt fil. */
@@ -60,9 +62,9 @@ async function prepare({ bilde, video }) {
 
   const meta = await sharp(source).metadata();
   const { width, height } = meta.autoOrient;
-  if (Math.min(width, height) < minimumSide) {
+  if (Math.max(width, height) < minimumLongSide || Math.min(width, height) < minimumShortSide) {
     throw new ImageProblem(
-      `bildet er for lite (${width} × ${height}). Bruk minst ${minimumSide} piksler.`,
+      `bildet er for lite (${width} × ${height}). Bruk minst ${minimumLongSide} piksler på lengste side og ${minimumShortSide} på korteste.`,
     );
   }
 
