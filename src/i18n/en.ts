@@ -334,6 +334,12 @@ export const en: Dictionary = {
   },
 
   consent: {
+    settings: "Change your cookie choice",
+    close: "Close without changing",
+    current: {
+      granted: "You have currently accepted.",
+      denied: "You have currently declined.",
+    },
     label: "Cookie consent",
     title: "Cookie consent",
     text: "We would like to use cookies from Google to analyse website traffic (Google Analytics) and to show a map to the salon (Google Maps). They are only stored if you give your consent.",

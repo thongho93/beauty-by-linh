@@ -347,6 +347,12 @@ export const nb = {
   },
 
   consent: {
+    settings: "Endre valget om informasjonskapsler",
+    close: "Lukk uten å endre",
+    current: {
+      granted: "Nå har du godtatt.",
+      denied: "Nå har du avslått.",
+    },
     label: "Samtykke til informasjonskapsler",
     title: "Samtykke til informasjonskapsler",
     text: "Vi ønsker å bruke informasjonskapsler fra Google for å analysere trafikken på nettsiden (Google Analytics) og vise kart til salongen (Google Maps). Disse lagres kun dersom du samtykker.",
