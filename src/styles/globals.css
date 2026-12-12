@@ -18,9 +18,23 @@
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
 }
 
+/* Veldig lav skjerm, som ved 400 % zoom: faste felt ville dekket over halve skjermen. */
+@custom-variant short (@media (max-height: 22rem));
+
 @layer base {
   :root {
     color-scheme: dark;
+    /* Fargen på tastaturmarkeringen. Den følger bakgrunnen rundt, se under. */
+    --focus: var(--color-ivory);
+  }
+
+  /* Settes på barna, så en mørk knapp på lys bunn fortsatt får mørk ramme rundt seg. */
+  :where(.bg-powder, .bg-powder-raised, .bg-rose) > * {
+    --focus: var(--color-ink);
+  }
+
+  :where(.bg-night, .bg-night-raised, .bg-ink) > * {
+    --focus: var(--color-ivory);
   }
 
   body {
@@ -33,6 +47,8 @@
   h2,
   h3 {
     text-wrap: balance;
+    /* Lange ord deles heller enn å gå utenfor når skriften er satt veldig stor. */
+    overflow-wrap: anywhere;
   }
 
   button,
@@ -42,8 +58,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  /* Overskriften får fokus ved sidebytte, så den leses opp. Den skal ikke ha ramme. */
+  h1[tabindex="-1"]:focus {
+    outline: none;
   }
 
   /* Lås bakgrunnen når en dialog (meny, bilde) er åpen. */
@@ -65,6 +86,7 @@
     min-height: 3.25rem;
     align-items: center;
     justify-content: center;
+    text-align: center;
     border-radius: 999px;
     background-color: var(--color-rose);
     padding-inline: 2rem;

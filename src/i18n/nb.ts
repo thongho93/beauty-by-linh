@@ -47,6 +47,10 @@ export const nb = {
   },
 
   nav: {
+    skip: "Hopp til innhold",
+    snow: "Snøfall",
+    snowOff: "Slå av snøen",
+    snowOn: "Slå på snøen",
     home: "Hjem",
     extensions: "Vippeextensions",
     lift: "Vippeløft",
@@ -205,6 +209,7 @@ export const nb = {
     previous: "Forrige omtaler",
     next: "Neste omtaler",
     all: (count: number) => `Les alle ${count} på Timma`,
+    allGoogle: (count: number) => `Les alle ${count} på Google`,
     quote: (text: string) => `«${text}»`,
     /** Sier fra når omtalene er oversatt. Tom på norsk, som er originalspråket. */
     translated: "",
@@ -308,6 +313,7 @@ export const nb = {
       { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "6 kr/time" },
     ],
     route: "Veibeskrivelse",
+    more: "Åpningstider og kontakt",
     map: {
       title: "Kart over hvor salongen ligger",
       show: "Vis kart",

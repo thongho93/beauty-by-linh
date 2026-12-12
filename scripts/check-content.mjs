@@ -206,6 +206,44 @@ if (salon) {
   }
 }
 
+const google = await read("google.json");
+if (google) {
+  const where = (field) => `Omtaler fra Google → ${field}`;
+  check(
+    isWhole(google.antallOmtaler, 0, 100000),
+    where("Antall omtaler"),
+    "må være et helt tall",
+    google.antallOmtaler,
+  );
+  check(
+    /^(?:[1-4](?:[.,]\d)?|5(?:[.,]0)?)$/.test(String(google.snittKarakter ?? "").trim()),
+    where("Snittkarakter"),
+    "må være et tall fra 1 til 5, for eksempel 5,0 eller 4,9",
+    google.snittKarakter,
+  );
+  check(
+    /^https:\/\/\S+$/.test(google.lenke ?? ""),
+    where("Lenke"),
+    "må starte med https://",
+    google.lenke,
+  );
+  // Et tomt sitatfelt i skjemaet kan lagres uten selve listen.
+  for (const [index, quote] of (google.sitater ?? []).entries()) {
+    for (const [key, label] of [
+      ["navn", "Navn"],
+      ["norsk", "Sitat på norsk"],
+      ["engelsk", "Sitat på engelsk"],
+    ]) {
+      check(
+        isText(quote?.[key]),
+        where(`sitat ${index + 1} → ${label}`),
+        "kan ikke være tomt",
+        quote?.[key],
+      );
+    }
+  }
+}
+
 const galleryStyles = ["Klassisk", "Klassisk pluss", "Volum", "Mix / wispy", "Mega volum"];
 const eyeColours = [
   "Brune",
@@ -403,7 +441,7 @@ if (banner) {
     banner.stil,
   );
   check(
-    ["ingen", "bestill", "egen", ...pages].includes(banner.lenke),
+    ["ingen", "bestill", "gavekort", "egen", ...pages].includes(banner.lenke),
     where("Lenke til"),
     "er ikke et av valgene i skjemaet",
     banner.lenke,

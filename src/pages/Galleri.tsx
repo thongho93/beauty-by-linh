@@ -4,6 +4,7 @@ import Clip from "@/components/ui/Clip";
 import Photo from "@/components/ui/Photo";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 import { business } from "@/data/siteContent";
+import { useEdgeFade } from "@/hooks/useEdgeFade";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useI18n } from "@/i18n";
@@ -45,6 +46,7 @@ export default function Galleri() {
     item.alt[lang] || t.gallery.describe(t.gallery.eyes[item.eyes], item.loft);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const strip = useRef<HTMLUListElement>(null);
+  const filterRow = useEdgeFade<HTMLDivElement>(lang);
 
   usePageMeta("galleri");
 
@@ -96,14 +98,18 @@ export default function Galleri() {
     // innholdet, så overskriften og filtrene ikke hopper når et filter gir færre bilder.
     <section
       onKeyDown={handleKeyDown}
-      className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] min-[950px]:max-w-7xl gap-y-3 px-5 py-4 min-[950px]:grid-cols-[auto_minmax(0,27.5rem)] min-[950px]:grid-rows-[auto_1fr] min-[950px]:justify-center min-[950px]:gap-x-10 min-[950px]:gap-y-6 min-[950px]:min-h-[calc(100svh_-_4rem)] min-[950px]:pt-[max(1.5rem,calc((100svh_-_44rem)/2))] min-[950px]:pb-6"
+      className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] min-[59.375rem]:max-w-7xl gap-y-3 px-5 py-4 min-[59.375rem]:grid-cols-[auto_minmax(0,27.5rem)] min-[59.375rem]:grid-rows-[auto_1fr] min-[59.375rem]:justify-center min-[59.375rem]:gap-x-10 min-[59.375rem]:gap-y-6 min-[59.375rem]:min-h-[calc(100svh_-_4rem)] min-[59.375rem]:pt-[max(1.5rem,calc((100svh_-_44rem)/2))] min-[59.375rem]:pb-6"
     >
-      <div className="min-[950px]:col-start-2 min-[950px]:row-start-1">
-        <h1 className="heading text-[1.75rem] min-[950px]:text-[3.25rem]">
-          {t.gallery.heading[0]} <br className="hidden min-[950px]:inline" />
+      <div className="min-[59.375rem]:col-start-2 min-[59.375rem]:row-start-1">
+        <h1 className="heading text-[1.75rem] min-[59.375rem]:text-[3.25rem]">
+          {t.gallery.heading[0]} <br className="hidden min-[59.375rem]:inline" />
           {t.gallery.heading[1]}
         </h1>
-        <div className="-mx-5 mt-1 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] min-[950px]:mx-0 min-[950px]:mt-3 min-[950px]:flex-wrap min-[950px]:gap-x-6 min-[950px]:overflow-visible min-[950px]:px-0">
+        {/* På mobil rulles filtrene sidelengs. Kanten tones ut når det er flere å se. */}
+        <div
+          ref={filterRow}
+          className="-mx-5 mt-1 flex scroll-px-10 gap-6 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_var(--fade-left,0px),black_calc(100%-var(--fade-right,0px)),transparent)] px-5 [scrollbar-width:none] min-[59.375rem]:mx-0 min-[59.375rem]:mt-3 min-[59.375rem]:flex-wrap min-[59.375rem]:gap-x-6 min-[59.375rem]:overflow-visible min-[59.375rem]:px-0"
+        >
           {filters.map((option) => (
             <button
               key={option.key}
@@ -113,7 +119,7 @@ export default function Galleri() {
                 setFilter(option);
                 setIndex(0);
               }}
-              className="group min-h-11 shrink-0 text-sm whitespace-nowrap text-mist hover:text-ivory aria-pressed:text-ivory"
+              className="group min-h-11 min-w-6 shrink-0 text-sm whitespace-nowrap text-mist hover:text-ivory aria-pressed:text-ivory"
             >
               <span className="border-b border-transparent pb-1.5 group-aria-pressed:border-rose">
                 {filterName(option.key)}
@@ -127,7 +133,7 @@ export default function Galleri() {
       <ul
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="-mx-5 h-[clamp(14rem,100svh-23.5rem,80vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/3] md:max-[950px]:h-[min(50svh,34rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/3] min-[950px]:h-auto min-[950px]:w-[min(48rem,max(52vw,100vw-33rem),(100svh-9rem)*1.33)] min-[950px]:min-w-96 min-[950px]:self-start"
+        className="-mx-5 h-[clamp(14rem,100svh-23.5rem,80vw)] md:max-[59.375rem]:mx-auto md:max-[59.375rem]:aspect-[4/3] md:max-[59.375rem]:h-[min(50svh,34rem)] min-[59.375rem]:col-start-1 min-[59.375rem]:row-span-2 min-[59.375rem]:row-start-1 min-[59.375rem]:mx-0 min-[59.375rem]:aspect-[4/3] min-[59.375rem]:h-auto min-[59.375rem]:w-[min(48rem,max(52vw,100vw-33rem),(100svh-9rem)*1.33)] min-[59.375rem]:min-w-96 min-[59.375rem]:self-start"
       >
         {items.map((item, i) => {
           const fit = item.height > item.width ? "object-cover" : "object-contain";
@@ -148,7 +154,7 @@ export default function Galleri() {
               ) : (
                 <Photo
                   photo={{ ...item, alt: describe(item) }}
-                  sizes="(min-width: 950px) 768px, 100vw"
+                  sizes="(min-width: 59.375rem) 768px, 100vw"
                   loading={near ? "eager" : "lazy"}
                   className={`h-full w-full ${fit}`}
                 />
@@ -158,12 +164,12 @@ export default function Galleri() {
         })}
       </ul>
 
-      <div className="min-w-0 min-[950px]:col-start-2 min-[950px]:row-start-2">
+      <div className="min-w-0 min-[59.375rem]:col-start-2 min-[59.375rem]:row-start-2">
         <div
           aria-live="polite"
-          className="flex items-baseline justify-between gap-4 min-[950px]:block"
+          className="flex items-baseline justify-between gap-4 min-[59.375rem]:block"
         >
-          <p className="font-display text-2xl min-[950px]:text-[1.75rem]">
+          <p className="font-display text-2xl min-[59.375rem]:text-[1.75rem]">
             {t.gallery.eyes[current.eyes]}
           </p>
           <p className="text-sm text-mist">
@@ -174,7 +180,7 @@ export default function Galleri() {
         <ul
           ref={strip}
           aria-label={t.gallery.choose}
-          className="relative -mx-5 mt-2 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] min-[950px]:mx-0 min-[950px]:mt-5 min-[950px]:grid min-[950px]:grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] min-[950px]:overflow-visible min-[950px]:p-0"
+          className="relative -mx-5 mt-2 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] min-[59.375rem]:mx-0 min-[59.375rem]:mt-5 min-[59.375rem]:grid min-[59.375rem]:grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] min-[59.375rem]:overflow-visible min-[59.375rem]:p-0"
         >
           {items.map((item, i) => (
             <li key={item.src} className="shrink-0">
@@ -183,7 +189,7 @@ export default function Galleri() {
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? "true" : undefined}
                 aria-label={describe(item)}
-                className="relative block w-16 border border-transparent p-0.5 opacity-75 transition-[opacity,border-color] hover:opacity-100 focus-visible:opacity-100 aria-current:border-rose aria-current:opacity-100 min-[950px]:w-full"
+                className="relative block w-16 border border-transparent p-0.5 opacity-75 transition-[opacity,border-color] hover:opacity-100 focus-visible:opacity-100 aria-current:border-rose aria-current:opacity-100 min-[59.375rem]:w-full"
               >
                 <img
                   src={item.thumb}
@@ -205,9 +211,9 @@ export default function Galleri() {
           ))}
         </ul>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 min-[950px]:mt-6">
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 min-[59.375rem]:mt-6">
           {/* Mobil og nettbrett har allerede bestillingslinjen nederst. */}
-          <BookingLink className="btn-primary hidden min-[950px]:inline-flex">
+          <BookingLink className="btn-primary hidden min-[59.375rem]:inline-flex">
             {t.common.book}
           </BookingLink>
           <a

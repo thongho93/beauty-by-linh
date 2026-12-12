@@ -20,7 +20,7 @@ export default function BookingLink({
 }) {
   const { timmaLanguage } = useI18n();
   // Samme bredde som toppmenyen bytter til laptopvisning.
-  const newTab = useMediaQuery("(min-width: 950px)");
+  const newTab = useMediaQuery("(min-width: 59.375rem)");
 
   return (
     <a

@@ -21,7 +21,7 @@ export default function LanguageSwitch() {
             lang={code}
             aria-label={languages[code].name}
             aria-current={code === lang ? "true" : undefined}
-            className="grid h-11 w-10 place-items-center text-sm text-mist hover:text-rose aria-current:font-semibold aria-current:text-ivory"
+            className="grid h-11 w-[min(2.5rem,12.5vw)] place-items-center text-sm text-mist hover:text-rose aria-current:font-semibold aria-current:text-ivory"
           >
             {languages[code].short}
           </Link>

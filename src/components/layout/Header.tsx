@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
 import InstallGuide from "@/components/layout/InstallGuide";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import SnowToggle from "@/components/layout/SnowToggle";
 import { navItems } from "@/components/layout/navItems";
 import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
@@ -30,35 +31,41 @@ export default function Header() {
   const { t, path } = useI18n();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-night/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-12">
+    <header className="sticky top-0 z-30 border-b border-line bg-night/90 backdrop-blur-md short:static">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between px-5 lg:px-12">
         <Logo />
 
         <nav
           aria-label={t.nav.mainMenu}
-          className="hidden items-center gap-5 whitespace-nowrap min-[950px]:flex lg:gap-8"
+          className="hidden items-center gap-5 whitespace-nowrap min-[59.375rem]:flex lg:gap-8"
         >
           {navItems.map((item) => (
             <NavLink
               key={item.page}
               to={path(item.page)}
-              className={({ isActive }) => `py-3 hover:text-rose ${isActive ? "text-rose" : ""}`}
+              className={({ isActive }) =>
+                `py-3 hover:text-rose ${isActive ? "text-rose underline underline-offset-8" : ""}`
+              }
             >
               {t.nav[item.label]}
             </NavLink>
           ))}
-          <LanguageSwitch />
+          <div className="flex items-center gap-1">
+            <SnowToggle />
+            <LanguageSwitch />
+          </div>
           <BookingLink className="btn-primary min-h-11 px-5 lg:px-6">{t.common.book}</BookingLink>
         </nav>
 
-        <div className="flex items-center gap-2 min-[950px]:hidden">
+        <div className="ml-auto flex items-center gap-1 min-[59.375rem]:hidden">
+          <SnowToggle />
           <LanguageSwitch />
           <button
             type="button"
             aria-label={t.nav.openMenu}
             aria-expanded={open}
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center"
+            className="grid h-11 w-[min(2.75rem,14vw)] place-items-center"
           >
             <svg
               width="24"

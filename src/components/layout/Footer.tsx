@@ -64,8 +64,8 @@ export default function Footer() {
   useOpenOnLink();
 
   return (
-    <footer className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] min-[950px]:pb-0">
-      {showContact ? <ContactSection /> : null}
+    <footer className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] short:pb-0 min-[59.375rem]:pb-0">
+      {showContact ? <ContactSection compact /> : null}
 
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-6 lg:px-12">
         <div className="flex flex-col gap-8 md:flex-row md:justify-between">
@@ -84,7 +84,8 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t.footer.menu}>
-            <ul className="grid grid-cols-2 gap-x-8 md:grid-cols-[repeat(3,auto)] md:gap-x-12">
+            {/* To kolonner, men bare én når skriften er så stor at to ikke får plass. */}
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,38vw),1fr))] gap-x-8 wrap-anywhere md:grid-cols-[repeat(3,auto)] md:gap-x-12">
               {links.map((link) => (
                 <li key={link.page}>
                   <Link to={path(link.page)} className={linkClass}>
@@ -118,7 +119,7 @@ export default function Footer() {
         </div>
 
         {/* Årstallet kan ha skiftet siden siden ble bygget. Innrykket gir plass til samtykke-ikonet. */}
-        <p suppressHydrationWarning className="mt-6 pl-12 text-sm text-mist min-[950px]:pl-6">
+        <p suppressHydrationWarning className="mt-6 pl-12 text-sm text-mist min-[59.375rem]:pl-6">
           © {new Date().getFullYear()} {business.name}
         </p>
       </div>

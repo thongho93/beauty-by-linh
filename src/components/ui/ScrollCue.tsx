@@ -17,7 +17,7 @@ export default function ScrollCue({ targetId, label }: { targetId: string; label
     <a
       href={`#${targetId}`}
       onClick={scroll}
-      className="flex min-h-11 flex-col items-center justify-center self-center px-6 pb-2 text-sm text-mist hover:text-ivory min-[950px]:pb-5"
+      className="flex min-h-11 flex-col items-center justify-center self-center px-6 pb-2 text-sm text-mist hover:text-ivory min-[59.375rem]:pb-5"
     >
       {label}
       <svg
