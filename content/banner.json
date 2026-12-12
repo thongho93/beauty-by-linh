@@ -3,8 +3,8 @@
   "stil": "jul",
   "sno": true,
   "tekst": {
-    "norsk": "God jul fra Linh! Vi har åpent frem til 23. desember.",
-    "engelsk": "Merry Christmas from Linh! We are open until 23 December."
+    "norsk": "God jul fra Linh! Vi har åpent frem til 24. desember.",
+    "engelsk": "Merry Christmas from Linh! We are open until 24 December."
   },
   "lenke": "bestill",
   "lenkeTekst": {
@@ -12,5 +12,5 @@
     "engelsk": "See available times"
   },
   "visFra": "2026-12-11",
-  "visTil": "2026-12-23"
+  "visTil": "2026-12-24"
 }
