@@ -55,16 +55,16 @@ export default function StyleShowcase() {
     <Photo
       key={item.src}
       photo={{ ...item, alt: describe(item) }}
-      sizes="(min-width: 768px) 360px, 100vw"
+      sizes="(min-width: 768px) 488px, 100vw"
       loading="lazy"
       className={`absolute inset-0 h-full w-full object-cover ${className}`}
     />
   );
 
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_24rem] md:items-center md:gap-16">
+    <div className="grid gap-8 md:grid-cols-[minmax(19rem,1fr)_minmax(0,32rem)] md:items-center md:gap-10 lg:gap-16">
       {/* På mobil står bildet øverst, så man ser det skifte når man velger under. */}
-      <div ref={frame} className="reveal mx-auto w-full max-w-sm md:order-2">
+      <div ref={frame} className="reveal mx-auto w-full max-w-sm md:order-2 md:max-w-none">
         <div className="rounded-[2rem] border border-rose/60 p-3">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[1.4rem] bg-night-raised">
             {previous && previous !== image ? photo(previous, "") : null}

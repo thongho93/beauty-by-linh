@@ -121,7 +121,7 @@ export const nb = {
     ...texts.home,
     newSetFrom: `Nytt sett fra ${lowestNewSetPrice}.`,
     whatToDo: "Hva vil du gjøre?",
-    allMedia: "Se alle bilder og videoer",
+    allMedia: "Se flere bilder og videoer",
     seeMore: "Les mer",
     scrollDown: "Se mer",
     chooseStyle: "Velg stil",
