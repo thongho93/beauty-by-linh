@@ -27,7 +27,7 @@
   "antallOmtaler": 329,
   "snittKarakter": "5,0",
   "avbestilling": {
-    "norsk": "Avbestilling må gjøres senest 24 timer før avtalt tid. Avbestillinger som gjøres etter dette, og tider som ikke avbestilles, belastes med 50 % av bookingprisen.",
-    "engelsk": "Cancellations must be made no later than 24 hours before the agreed time. Cancellations made after this time, and appointments that are not cancelled, are charged 50% of the booking price."
+    "norsk": "Avbestilling (eller endring) må skje 24 timer før avtale i salongens åpningstider. Ved kansellering under 24 timer blir det et gebyr på 50% av beløpet og 100% ved \"no show\".",
+    "engelsk": "Cancellations (or changes) must be made 24 hours before the appointment, within the salon's opening hours. Cancellations with less than 24 hours' notice are charged a fee of 50% of the amount, and 100% for a \"no show\"."
   }
 }
