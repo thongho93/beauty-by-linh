@@ -114,6 +114,7 @@ export const nb = {
     whatToDo: "Hva vil du gjøre?",
     allMedia: "Se alle bilder og videoer",
     seeMore: "Les mer",
+    scrollDown: "Se mer",
   },
 
   homeFaq: {

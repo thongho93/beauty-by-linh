@@ -117,6 +117,19 @@
   }
 }
 
+/* Pilen nederst i heroen nikker tre ganger og blir så stående stille. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue {
+    animation: scroll-cue 1.8s ease-in-out 1.5s 3;
+  }
+}
+
+@keyframes scroll-cue {
+  50% {
+    translate: 0 0.3rem;
+  }
+}
+
 /* Rolig overgang når man bytter bilde i galleriet. */
 @media (prefers-reduced-motion: no-preference) {
   .studio-fade {

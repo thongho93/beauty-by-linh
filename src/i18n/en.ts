@@ -112,6 +112,7 @@ export const en: Dictionary = {
     whatToDo: "What would you like?",
     allMedia: "See all photos and videos",
     seeMore: "Read more",
+    scrollDown: "See more",
   },
 
   homeFaq: {

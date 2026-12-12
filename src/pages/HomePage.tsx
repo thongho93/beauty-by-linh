@@ -5,6 +5,7 @@ import FaqList from "@/components/ui/FaqList";
 import GiftCard from "@/components/ui/GiftCard";
 import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
+import ScrollCue from "@/components/ui/ScrollCue";
 import ServiceShowcase from "@/components/ui/ServiceShowcase";
 import { photos } from "@/data/siteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -70,9 +71,11 @@ export default function HomePage() {
             </BookingLink>
           </div>
         </section>
+        <ScrollCue targetId="tjenester" label={t.home.scrollDown} />
       </div>
 
-      <section className="bg-powder text-ink">
+      {/* scroll-mt: toppen ligger fast over siden. */}
+      <section id="tjenester" className="scroll-mt-16 bg-powder text-ink">
         <div className="mx-auto max-w-5xl px-5 py-14">
           <h2 className="heading mb-10">{t.home.whatToDo}</h2>
           <ServiceShowcase />
