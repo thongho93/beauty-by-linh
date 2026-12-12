@@ -85,6 +85,38 @@
   }
 }
 
+/* Innhold som glir rolig opp når man ruller til det, se useReveal. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .reveal {
+    transition:
+      opacity 1s ease-out,
+      translate 1s ease-out;
+  }
+
+  [data-reveal="hidden"] .reveal {
+    opacity: 0;
+    translate: 0 2rem;
+    transition: none;
+  }
+
+  [data-reveal="shown"] .reveal-late {
+    transition-delay: 200ms;
+  }
+}
+
+/* Bildene øverst zoomer én gang, veldig rolig, og blir stående. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom {
+    animation: hero-zoom 10s cubic-bezier(0.3, 0.3, 0.4, 1) both;
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    scale: 1.07;
+  }
+}
+
 /* Rolig overgang når man bytter bilde i galleriet. */
 @media (prefers-reduced-motion: no-preference) {
   .studio-fade {

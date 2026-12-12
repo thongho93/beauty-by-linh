@@ -112,6 +112,7 @@ export const nb = {
     newSetFrom: `Nytt sett fra ${lowestNewSetPrice}.`,
     whatToDo: "Hva vil du gjøre?",
     allMedia: "Se alle bilder og videoer",
+    seeMore: "Les mer",
   },
 
   homeFaq: {

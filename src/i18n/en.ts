@@ -110,6 +110,7 @@ export const en: Dictionary = {
     newSetFrom: `New set from ${lowestNewSetPrice}.`,
     whatToDo: "What would you like?",
     allMedia: "See all photos and videos",
+    seeMore: "Read more",
   },
 
   homeFaq: {
