@@ -31,7 +31,8 @@ const choices = services
   }))
   .filter(({ service, images }) => images.length > 0 && isVisible(service));
 
-const first = choices.find(({ style }) => style === "volum") ?? choices[0];
+// Den første i listen, Classic, er valgt når siden åpnes.
+const first = choices[0];
 
 /** Velg en stil og se hvordan den ser ut. Bildet toner over til det nye. */
 export default function StyleShowcase() {
