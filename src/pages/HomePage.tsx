@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import BookingLink from "@/components/booking/BookingLink";
 import Banner from "@/components/ui/Banner";
 import FaqList from "@/components/ui/FaqList";
@@ -7,12 +6,13 @@ import Photo from "@/components/ui/Photo";
 import Reviews from "@/components/ui/Reviews";
 import ScrollCue from "@/components/ui/ScrollCue";
 import ServiceShowcase from "@/components/ui/ServiceShowcase";
+import StyleShowcase from "@/components/ui/StyleShowcase";
 import { photos } from "@/data/siteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useI18n } from "@/i18n";
 
 export default function HomePage() {
-  const { t, path } = useI18n();
+  const { t } = useI18n();
   usePageMeta("home");
 
   return (
@@ -83,39 +83,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Smalere enn seksjonen over, i samme bredde som spørsmålene nederst, så bildene ikke tar hele skjermen. */}
-      <section className="mx-auto w-full max-w-3xl px-5 py-14">
-        <h2 className="heading mb-6">{t.gallery.heading.join(" ")}</h2>
-        {/* Andre bilder enn øverst på siden, i utsnitt som viser hele øyet. */}
-        <div className="grid grid-cols-2 gap-1">
-          <Photo
-            photo={photos.brownAiry}
-            sizes="(min-width: 768px) 364px, 100vw"
-            loading="lazy"
-            className="col-span-2 aspect-[3/2] w-full object-cover md:col-span-1"
-          />
-          <Photo
-            photo={photos.brownWinged}
-            sizes="(min-width: 768px) 364px, 1px"
-            loading="lazy"
-            className="hidden aspect-[3/2] w-full object-cover md:block"
-          />
-          <Photo
-            photo={photos.bothBrown}
-            sizes="(min-width: 768px) 728px, 100vw"
-            loading="lazy"
-            className="col-span-2 h-auto w-full"
-          />
-          <Photo
-            photo={photos.naturalCurl}
-            sizes="(min-width: 768px) 728px, 1px"
-            loading="lazy"
-            className="col-span-2 hidden h-auto w-full md:block"
-          />
-        </div>
-        <Link to={path("galleri")} className="text-link mt-3">
-          {t.home.allMedia}
-        </Link>
+      <section className="mx-auto w-full max-w-5xl px-5 py-14">
+        <h2 className="heading mb-8">{t.gallery.heading.join(" ")}</h2>
+        <StyleShowcase />
       </section>
 
       <Reviews />

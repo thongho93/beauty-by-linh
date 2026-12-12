@@ -1,7 +1,7 @@
 // All norsk tekst. Denne filen er malen: de andre språkene må ha nøyaktig de samme feltene.
 // Overskrifter, innledninger, spørsmål og svar og behandlingsbeskrivelser ligger i
 // content/sider og endres i skjemaene. De hentes inn via pageTexts().
-import { pageTexts, withHomeFaqs, withTintFaq } from "@/data/pageTexts";
+import { pageTexts, withHomeFaqs } from "@/data/pageTexts";
 import {
   business,
   cancellation,
@@ -22,6 +22,15 @@ const formatDuration = (minutes: number) =>
   [minutes >= 60 ? `${Math.floor(minutes / 60)} t` : "", minutes % 60 ? `${minutes % 60} min` : ""]
     .filter(Boolean)
     .join(" ");
+
+const removalFaq = isVisible("removal")
+  ? [
+      {
+        q: "Hva om jeg vil fjerne extensions?",
+        a: `La oss fjerne dem, så du ikke river ut dine egne vipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`,
+      },
+    ]
+  : [];
 
 export const nb = {
   common: {
@@ -115,6 +124,7 @@ export const nb = {
     allMedia: "Se alle bilder og videoer",
     seeMore: "Les mer",
     scrollDown: "Se mer",
+    chooseStyle: "Velg stil",
   },
 
   homeFaq: {
@@ -128,14 +138,7 @@ export const nb = {
             },
           ]
         : [],
-      isVisible("removal")
-        ? [
-            {
-              q: "Hva om jeg vil fjerne extensions?",
-              a: `La oss fjerne dem, så du ikke river ut dine egne vipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`,
-            },
-          ]
-        : [],
+      removalFaq,
     ),
   },
 
@@ -152,6 +155,7 @@ export const nb = {
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
     refillPolicy: texts.prices.refillPolicy,
+    faqs: texts.prices.faqs,
     categories: texts.prices.categories,
     items: priceTexts("nb"),
     duration: formatDuration,
@@ -170,24 +174,17 @@ export const nb = {
     ...texts.styles,
   },
 
-  extensionsPage: texts.extensionsPage,
+  extensionsPage: {
+    ...texts.extensionsPage,
+    faqs: [...texts.extensionsPage.faqs, ...removalFaq, ...texts.extensionsPage.closingFaqs],
+  },
 
   /** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
   liftPage: {
     heading: texts.liftPage.heading,
     intro: texts.liftPage.intro,
     seeExtensions: "Vil du heller ha mer lengde og fylde? Se vippeextensions",
-    faqs: withTintFaq(
-      texts.liftPage.faqs,
-      isVisible("lift") && isVisible("liftTint")
-        ? [
-            {
-              q: "Kan jeg få farget vippene samtidig?",
-              a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
-            },
-          ]
-        : [],
-    ),
+    faqs: texts.liftPage.faqs,
   },
 
   /** Beløp, levering og gyldighet slik Timmas gavekortbutikk oppgir det. */
@@ -283,13 +280,10 @@ export const nb = {
 
   /** Beskrivelser av bildene, for skjermlesere og søk. */
   alt: {
-    brownWinged: "Brunt øye med vippeextensions som er lengst ytterst, satt av Linh",
     blueDense: "Blått øye med tette, buede vippeextensions",
     brownFull: "Brunt øye med lange, fyldige vippeextensions",
-    brownAiry: "Brunt øye med lange, luftige vippeextensions",
     naturalCurl: "Brune øyne med naturlige vipper bøyd oppover",
     photo1215: "Blågrå øyne med buede vippeextensions",
-    photo2528: "Brune øyne med vippeextensions som er lengst ytterst",
   },
 
   contact: {

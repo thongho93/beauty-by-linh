@@ -184,6 +184,9 @@ content:
             fields:
               - { name: sporsmal, component: tekst, label: Spørsmål }
               - { name: svar, component: langtekst, label: Svar }
+              - { name: paaVippeextensions, label: Vis også på Vippeextensions, type: boolean }
+              - { name: paaVippeloft, label: Vis også på Vippeløft, type: boolean }
+              - { name: paaPriser, label: Vis også på Priser, type: boolean }
       - name: vippeextensions
         label: Vippeextensions
         type: file
@@ -209,7 +212,7 @@ content:
               - { name: tekst, component: langtekst, label: Beskrivelse }
           - name: sporsmal
             label: Vanlige spørsmål
-            description: Spørsmålet om påfyll fra andre salonger legges til sist av seg selv. Det endres under Priser.
+            description: Spørsmål fra forsiden som er huket av, kommer etter disse. Spørsmålene om fjerning, påfyll fra andre salonger og gavekort legges til sist av seg selv.
             type: object
             list:
               min: 1
@@ -270,7 +273,7 @@ content:
           - { name: innledning, component: langtekst, label: Innledning }
           - name: sporsmal
             label: Vanlige spørsmål
-            description: Spørsmålet om farging, med pris, legges inn etter nummer to av seg selv.
+            description: Spørsmål fra forsiden som er huket av, kommer etter disse, og spørsmålet om gavekort står sist.
             type: object
             list:
               min: 1

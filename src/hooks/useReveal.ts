@@ -19,7 +19,8 @@ export function useReveal<T extends Element>() {
         element.setAttribute("data-reveal", "shown");
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      // Venter til elementet er godt inne på skjermen, så man rekker å se at det kommer.
+      { rootMargin: "0px 0px -25% 0px" },
     );
     observer.observe(element);
 

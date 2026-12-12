@@ -64,7 +64,9 @@
       "svar": {
         "norsk": "Kom uten øyesminke og mascara. Du trenger ikke ta ut kontaktlinser. Unngå kaffe og te like før timen. Koffein kan gjøre deg urolig, og da er det vanskeligere å ligge helt i ro mens vi jobber tett på øynene. Du ligger med lukkede øyne under hele behandlingen.",
         "engelsk": "Come without eye make-up or mascara. You don't need to take out your contact lenses. Skip coffee and tea right before your appointment. Caffeine can make you restless, and then it's harder to lie completely still while we work close to your eyes. Your eyes stay closed throughout the treatment."
-      }
+      },
+      "paaVippeloft": true,
+      "paaPriser": true
     },
     {
       "sporsmal": {
@@ -74,7 +76,10 @@
       "svar": {
         "norsk": "De fleste kjenner ingenting annet enn at øynene er lukket.",
         "engelsk": "Most people feel nothing other than having their eyes closed."
-      }
+      },
+      "paaVippeextensions": true,
+      "paaVippeloft": true,
+      "paaPriser": true
     },
     {
       "sporsmal": {
@@ -84,7 +89,10 @@
       "svar": {
         "norsk": "Etter vippeextensions holder du vippene tørre de første 24 timene, og unngår damp, badstue og svømming de første 48 timene. Etter vippeløft kan du leve som vanlig.",
         "engelsk": "After lash extensions, keep your lashes dry for the first 24 hours and avoid steam, sauna and swimming for the first 48 hours. After a lash lift you can carry on as normal."
-      }
+      },
+      "paaVippeextensions": true,
+      "paaVippeloft": true,
+      "paaPriser": true
     },
     {
       "sporsmal": {
@@ -94,7 +102,10 @@
       "svar": {
         "norsk": "Vent og snakk med oss først hvis du har øyeinfeksjon, betent øyelokk, veldig tørre øyne eller er allergisk mot lim eller fargestoff. Er du usikker, send oss en melding før du bestiller.",
         "engelsk": "Wait and talk to us first if you have an eye infection, an inflamed eyelid, very dry eyes, or an allergy to lash glue or tint. If you're unsure, send us a message before you book."
-      }
+      },
+      "paaVippeextensions": true,
+      "paaVippeloft": true,
+      "paaPriser": true
     },
     {
       "sporsmal": {
@@ -104,7 +115,9 @@
       "svar": {
         "norsk": "Vippeløft bøyer dine egne vipper oppover, uten extensions og uten påfyll. Med vippeextensions festes det nye vipper på dine egne, som gir mer lengde og fylde, og de trenger jevnlig påfyll.",
         "engelsk": "A lash lift curls your own lashes upwards, without extensions and without refills. With lash extensions, new lashes are attached to your own for more length and volume, and they need regular refills."
-      }
+      },
+      "paaVippeextensions": true,
+      "paaPriser": true
     },
     {
       "sporsmal": {
@@ -114,7 +127,9 @@
       "svar": {
         "norsk": "Vi anbefaler ikke mascara på extensions. Olje i ansiktsprodukter og sminkefjerner løser opp limet, så bruk oljefrie produkter rundt øynene. Etter vippeløft kan du bruke mascara og produkter som vanlig.",
         "engelsk": "We don't recommend mascara on extensions. Oil in face products and make-up remover breaks down the glue, so use oil-free products around your eyes. After a lash lift you can use mascara and products as normal."
-      }
+      },
+      "paaVippeextensions": true,
+      "paaPriser": true
     }
   ]
 }
