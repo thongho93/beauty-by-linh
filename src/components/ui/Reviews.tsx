@@ -1,24 +1,53 @@
 import { useRef } from "react";
 import Stars from "@/components/ui/Stars";
-import { expectations, ratingCount, ratingScore, reviews } from "@/data/siteContent";
+import { expectations, googleReviews, ratingCount, ratingScore, reviews } from "@/data/siteContent";
 import { useReviewsUrl } from "@/hooks/useReviewsUrl";
 import { useI18n } from "@/i18n";
 
-function Source({ name, service }: { name: string; service: string }) {
-  return (
-    <figcaption className="text-sm">
-      <strong>{name}</strong>, {service}
-    </figcaption>
-  );
+type Card = {
+  id: string;
+  name: string;
+  title: string | null;
+  service: string | null;
+  text: string;
+  source: "Timma" | "Google";
+};
+
+/** Google-sitatene flettes inn mellom dem fra Timma, så begge synes med en gang. */
+function interleave(first: Card[], second: Card[]) {
+  const length = Math.max(first.length, second.length);
+  return Array.from({ length }, (_, i) => [first[i], second[i]])
+    .flat()
+    .filter(Boolean);
 }
 
 /** Sidelengs rad: man sveiper på mobil og bruker pilene med mus. */
 function ReviewRow() {
-  const { t } = useI18n();
-  const cards = [
-    ...expectations.map(({ id, name }) => ({ id, name, ...t.reviews.expectations[id] })),
-    ...reviews.map(({ id, name }) => ({ id, name, title: null, ...t.reviews.list[id] })),
+  const { t, timmaLanguage } = useI18n();
+  const timma: Card[] = [
+    ...expectations.map(({ id, name }) => ({
+      id,
+      name,
+      source: "Timma" as const,
+      ...t.reviews.expectations[id],
+    })),
+    ...reviews.map(({ id, name }) => ({
+      id,
+      name,
+      title: null,
+      source: "Timma" as const,
+      ...t.reviews.list[id],
+    })),
   ];
+  const google: Card[] = googleReviews.quotes.map((quote, index) => ({
+    id: `google-${index}`,
+    name: quote.navn,
+    title: null,
+    service: null,
+    text: timmaLanguage === "en" ? quote.engelsk : quote.norsk,
+    source: "Google",
+  }));
+  const cards = interleave(timma, googleReviews.count > 0 ? google : []);
   const list = useRef<HTMLUListElement>(null);
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({ left: direction * list.current.clientWidth * 0.8 });
@@ -31,16 +60,22 @@ function ReviewRow() {
         aria-label={t.reviews.more}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 motion-reduce:scroll-auto"
       >
-        {cards.map(({ id, name, title, service, text }) => (
+        {cards.map(({ id, name, title, service, text, source }) => (
           <li key={id} className="flex w-[82%] shrink-0 snap-start sm:w-80">
             <figure className="flex flex-1 flex-col gap-3 rounded-2xl bg-powder-raised p-5 text-ink">
               {title ? <h3 className="font-semibold">{title}</h3> : null}
               <blockquote className="text-[0.95rem] leading-relaxed">
                 {t.reviews.quote(text)}
               </blockquote>
-              <div className="mt-auto">
-                <Source name={name} service={service} />
-              </div>
+              <figcaption className="mt-auto flex items-end justify-between gap-3 text-sm">
+                <span>
+                  <strong>{name}</strong>
+                  {service ? `, ${service}` : null}
+                </span>
+                <span className="shrink-0 rounded-full border border-powder-line px-2.5 py-0.5 text-xs">
+                  {source}
+                </span>
+              </figcaption>
             </figure>
           </li>
         ))}
@@ -72,16 +107,25 @@ function ReviewRow() {
   );
 }
 
-/** Karakteren er også lenken til alle omtalene på Timma. */
-function AllReviewsLink() {
+/** Karakterene er også lenkene til alle omtalene hos kilden. */
+function AllReviewsLinks() {
   const { t, timmaLanguage } = useI18n();
   const reviewsUrl = useReviewsUrl();
   return (
-    <Rating
-      href={reviewsUrl}
-      score={ratingScore[timmaLanguage]}
-      label={t.reviews.all(ratingCount)}
-    />
+    <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
+      <Rating
+        href={reviewsUrl}
+        score={ratingScore[timmaLanguage]}
+        label={t.reviews.all(ratingCount)}
+      />
+      {googleReviews.count > 0 ? (
+        <Rating
+          href={googleReviews.url}
+          score={googleReviews.score[timmaLanguage]}
+          label={t.reviews.allGoogle(googleReviews.count)}
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -104,7 +148,7 @@ export default function Reviews() {
   return (
     <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
       <div className="mx-auto max-w-6xl px-5 py-8 md:py-10 lg:px-12">
-        {/* Fra laptop står overskrift, karakter og merker på én linje. */}
+        {/* Fra laptop står overskrift, karakterer og merker på én linje. */}
         <div className="flex flex-col gap-5 min-[950px]:flex-row min-[950px]:items-center min-[950px]:justify-between min-[950px]:gap-6">
           <div className="min-w-0">
             <h2
@@ -116,7 +160,7 @@ export default function Reviews() {
             <p className="mt-1 max-w-md text-sm leading-snug">{t.reviews.intro}</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 min-[950px]:shrink-0 min-[950px]:flex-nowrap min-[950px]:gap-6">
-            <AllReviewsLink />
+            <AllReviewsLinks />
             <div className="flex items-center gap-2 md:gap-3">
               <img
                 src="/img/timma-2025.webp"

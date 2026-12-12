@@ -478,6 +478,41 @@ content:
           - { name: norsk, label: Tekst på norsk, type: text, required: true }
           - { name: engelsk, label: Tekst på engelsk, type: text, required: true }
 
+  - name: google
+    label: Omtaler fra Google
+    description: Vises ved siden av Timma i omtale-seksjonen. Ingenting hentes fra Google av seg selv, så oppdater tallet og sitatene her.
+    type: file
+    path: content/google.json
+    fields:
+      - name: antallOmtaler
+        label: Antall omtaler på Google
+        description: Sett til 0 for å skjule Google på nettsiden.
+        type: number
+        required: true
+        options: { min: 0 }
+      - name: snittKarakter
+        label: Snittkarakter på Google
+        description: Skriv for eksempel 5,0 eller 4,9.
+        type: string
+        required: true
+      - name: lenke
+        label: Lenke til omtalene på Google
+        description: Finn salongen i Google Maps, åpne «Anmeldelser» og kopier adressen.
+        type: string
+        required: true
+      - name: sitater
+        label: Sitater
+        description: Spør kunden før du siterer, og gjengi teksten uendret. Bruk fornavn og første bokstav i etternavnet.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{navn}"
+        fields:
+          - { name: navn, label: Navn, type: string, required: true }
+          - { name: norsk, label: Sitat på norsk, type: text, required: true }
+          - { name: engelsk, label: Sitat på engelsk, type: text, required: true }
+
   - name: galleri
     label: Galleriet
     type: file

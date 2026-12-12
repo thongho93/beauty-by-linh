@@ -205,6 +205,7 @@ export const nb = {
     previous: "Forrige omtaler",
     next: "Neste omtaler",
     all: (count: number) => `Les alle ${count} på Timma`,
+    allGoogle: (count: number) => `Les alle ${count} på Google`,
     quote: (text: string) => `«${text}»`,
     /** Sier fra når omtalene er oversatt. Tom på norsk, som er originalspråket. */
     translated: "",

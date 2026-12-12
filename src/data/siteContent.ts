@@ -6,6 +6,7 @@ import type { PageKey } from "@/i18n/routes";
 import liftContent from "../../content/priser/loft-og-farge.json";
 import newSetContent from "../../content/priser/nytt-sett.json";
 import refillContent from "../../content/priser/pafyll.json";
+import google from "../../content/google.json";
 import salon from "../../content/salong.json";
 
 export type ServiceId =
@@ -124,6 +125,17 @@ export const ratingCount = salon.antallOmtaler;
 export const ratingScore: Record<TimmaLanguage, string> = {
   nb: salon.snittKarakter.replace(".", ","),
   en: salon.snittKarakter.replace(",", "."),
+};
+
+/** Google-tallene og sitatene skrives inn i skjemaet. Ingenting hentes fra Google. */
+export const googleReviews = {
+  count: google.antallOmtaler,
+  score: {
+    nb: google.snittKarakter.replace(".", ","),
+    en: google.snittKarakter.replace(",", "."),
+  },
+  url: google.lenke,
+  quotes: (google.sitater ?? []) as { navn: string; norsk: string; engelsk: string }[],
 };
 
 export const cancellation: Record<TimmaLanguage, string> = {

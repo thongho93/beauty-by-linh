@@ -201,6 +201,7 @@ export const en: Dictionary = {
     previous: "Previous reviews",
     next: "Next reviews",
     all: (count: number) => `Read all ${count} on Timma`,
+    allGoogle: (count: number) => `Read all ${count} on Google`,
     quote: (text) => `“${text}”`,
     translated: "Customer reviews, translated from Norwegian.",
     expectations: {
