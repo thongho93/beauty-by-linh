@@ -355,6 +355,23 @@ for (const [file, { label, shape }] of Object.entries(pageFiles)) {
   if (data) checkShape(data, shape, label);
 }
 
+// Avhukingene som viser et spørsmål fra forsiden på flere sider.
+const home = await read("sider/forside.json");
+for (const [index, item] of (home?.sporsmal ?? []).entries()) {
+  for (const [key, label] of [
+    ["paaVippeextensions", "Vis også på Vippeextensions"],
+    ["paaVippeloft", "Vis også på Vippeløft"],
+    ["paaPriser", "Vis også på Priser"],
+  ]) {
+    check(
+      isOptionalBoolean(item?.[key]),
+      `Forsiden → spørsmål ${index + 1} → ${label}`,
+      "må være av eller på",
+      item?.[key],
+    );
+  }
+}
+
 const banner = await read("banner.json");
 if (banner) {
   const where = (field) => `Banner → ${field}`;

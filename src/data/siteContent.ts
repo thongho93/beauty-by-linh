@@ -163,12 +163,9 @@ export type PhotoInfo = ImageFile & { altKey: AltKey };
 // Bildene på forsiden og løftsiden er en del av designet. Galleriet har sin egen liste.
 
 export const photos = {
-  brownWinged: { src: "/img/instagram/1", width: 1280, height: 603, altKey: "brownWinged" },
   blueDense: { src: "/img/instagram/2", width: 1225, height: 606, altKey: "blueDense" },
   brownFull: { src: "/img/instagram/3", width: 1185, height: 678, altKey: "brownFull" },
-  brownAiry: { src: "/img/instagram/4", width: 1183, height: 697, altKey: "brownAiry" },
   naturalCurl: { src: "/img/instagram/5", width: 1283, height: 417, altKey: "naturalCurl" },
-  bothBrown: { src: "/img/galleri/2528", width: 1020, height: 334, altKey: "photo2528" },
   bothGrey: { src: "/img/galleri/1215", width: 1062, height: 391, altKey: "photo1215" },
 } satisfies Record<string, PhotoInfo>;
 

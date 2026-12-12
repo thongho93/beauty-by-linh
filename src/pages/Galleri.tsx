@@ -92,9 +92,11 @@ export default function Galleri() {
   };
 
   return (
+    // Laptop: fyller skjermen under toppen. Luften øverst regnes ut fra skjermhøyden, ikke
+    // innholdet, så overskriften og filtrene ikke hopper når et filter gir færre bilder.
     <section
       onKeyDown={handleKeyDown}
-      className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-y-3 px-5 py-4 min-[950px]:grid-cols-[auto_minmax(0,27.5rem)] min-[950px]:grid-rows-[auto_1fr] min-[950px]:justify-center min-[950px]:gap-x-10 min-[950px]:gap-y-6 min-[950px]:py-10"
+      className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] min-[950px]:max-w-7xl gap-y-3 px-5 py-4 min-[950px]:grid-cols-[auto_minmax(0,27.5rem)] min-[950px]:grid-rows-[auto_1fr] min-[950px]:justify-center min-[950px]:gap-x-10 min-[950px]:gap-y-6 min-[950px]:min-h-[calc(100svh_-_4rem)] min-[950px]:pt-[max(1.5rem,calc((100svh_-_44rem)/2))] min-[950px]:pb-6"
     >
       <div className="min-[950px]:col-start-2 min-[950px]:row-start-1">
         <h1 className="heading text-[1.75rem] min-[950px]:text-[3.25rem]">
@@ -125,7 +127,7 @@ export default function Galleri() {
       <ul
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="-mx-5 h-[clamp(14rem,100svh-23.5rem,80vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/3] md:max-[950px]:h-[min(50svh,34rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/3] min-[950px]:h-auto min-[950px]:w-[min(36rem,52vw,(100svh-10rem)*1.33)] min-[950px]:min-w-96 min-[950px]:self-start"
+        className="-mx-5 h-[clamp(14rem,100svh-23.5rem,80vw)] md:max-[950px]:mx-auto md:max-[950px]:aspect-[4/3] md:max-[950px]:h-[min(50svh,34rem)] min-[950px]:col-start-1 min-[950px]:row-span-2 min-[950px]:row-start-1 min-[950px]:mx-0 min-[950px]:aspect-[4/3] min-[950px]:h-auto min-[950px]:w-[min(48rem,max(52vw,100vw-33rem),(100svh-9rem)*1.33)] min-[950px]:min-w-96 min-[950px]:self-start"
       >
         {items.map((item, i) => {
           const fit = item.height > item.width ? "object-cover" : "object-contain";
@@ -146,7 +148,7 @@ export default function Galleri() {
               ) : (
                 <Photo
                   photo={{ ...item, alt: describe(item) }}
-                  sizes="(min-width: 950px) 576px, 100vw"
+                  sizes="(min-width: 950px) 768px, 100vw"
                   loading={near ? "eager" : "lazy"}
                   className={`h-full w-full ${fit}`}
                 />

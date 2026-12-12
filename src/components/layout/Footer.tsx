@@ -117,8 +117,8 @@ export default function Footer() {
           </Fold>
         </div>
 
-        {/* Årstallet kan ha skiftet siden siden ble bygget. */}
-        <p suppressHydrationWarning className="mt-6 text-sm text-mist">
+        {/* Årstallet kan ha skiftet siden siden ble bygget. Innrykket gir plass til samtykke-ikonet. */}
+        <p suppressHydrationWarning className="mt-6 pl-12 text-sm text-mist min-[950px]:pl-6">
           © {new Date().getFullYear()} {business.name}
         </p>
       </div>

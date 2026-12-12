@@ -10,6 +10,10 @@ import vippeloft from "../../content/sider/vippeloft.json";
 
 type Pair = { norsk: string; engelsk: string };
 
+/** Sidene et spørsmål fra forsiden også kan vises på. Velges i skjemaet. */
+type SharedPage = "paaVippeextensions" | "paaVippeloft" | "paaPriser";
+type HomeQuestion = { sporsmal: Pair; svar: Pair } & Partial<Record<SharedPage, boolean>>;
+
 export const pageTexts = (language: TimmaLanguage) => {
   const pick = (text: Pair) => (language === "en" ? text.engelsk : text.norsk);
   const faq = (item: { sporsmal: Pair; svar: Pair }) => ({
@@ -31,6 +35,9 @@ export const pageTexts = (language: TimmaLanguage) => {
     title: pick(item.tittel),
     intro: pick(item.innledning),
   });
+
+  const shared = (page: SharedPage) =>
+    (forside.sporsmal as HomeQuestion[]).filter((item) => item[page]).map(faq);
 
   return {
     home: { heading: pick(forside.overskrift), intro: pick(forside.innledning) },
@@ -58,22 +65,20 @@ export const pageTexts = (language: TimmaLanguage) => {
         title: pick(step.tittel),
         text: pick(step.tekst),
       })),
-      /** Siste spørsmål er påfyll fra andre salonger. Det deles med prissiden. */
-      faqs: [
-        ...vippeextensions.sporsmal.map(faq),
-        faq(priser.paafyllFraAndre),
-        faq(priser.gavekort),
-      ],
+      faqs: [...vippeextensions.sporsmal.map(faq), ...shared("paaVippeextensions")],
+      /** Kommer etter spørsmålet om fjerning. Begge deles med prissiden. */
+      closingFaqs: [faq(priser.paafyllFraAndre), faq(priser.gavekort)],
     },
     liftPage: {
       heading: pick(vippeloft.overskrift),
       intro: pick(vippeloft.innledning),
-      /** Spørsmålet om farging har pris og legges inn i nb.ts og en.ts etter nummer to. */
-      faqs: [...vippeloft.sporsmal.map(faq), faq(priser.gavekort)],
+      faqs: [...vippeloft.sporsmal.map(faq), ...shared("paaVippeloft"), faq(priser.gavekort)],
     },
     prices: {
       heading: pick(priser.overskrift),
       refillPolicy: pick(priser.paafyllFraAndre.svar),
+      /** Påfyll fra andre salonger står alt under «Godt å vite», så det gjentas ikke her. */
+      faqs: [...shared("paaPriser"), faq(priser.gavekort)],
       categories: {
         nytt: category(priser.kategorier.nytt),
         pafyll: category(priser.kategorier.pafyll),
@@ -94,10 +99,3 @@ export const withHomeFaqs = <T extends { q: string; a: string }>(
   timeFaq: T[],
   removalFaq: T[],
 ) => [...faqs.slice(0, 2), ...timeFaq, ...faqs.slice(2), ...removalFaq];
-
-/** Setter inn spørsmålet om farging (som har pris) etter de to første spørsmålene om løft. */
-export const withTintFaq = <T extends { q: string; a: string }>(faqs: T[], tintFaq: T[]) => [
-  ...faqs.slice(0, 2),
-  ...tintFaq,
-  ...faqs.slice(2),
-];

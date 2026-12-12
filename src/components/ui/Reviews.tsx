@@ -15,30 +15,37 @@ function Source({ name, service }: { name: string; service: string }) {
 /** Sidelengs rad: man sveiper på mobil og bruker pilene med mus. */
 function ReviewRow() {
   const { t } = useI18n();
+  const cards = [
+    ...expectations.map(({ id, name }) => ({ id, name, ...t.reviews.expectations[id] })),
+    ...reviews.map(({ id, name }) => ({ id, name, title: null, ...t.reviews.list[id] })),
+  ];
   const list = useRef<HTMLUListElement>(null);
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({ left: direction * list.current.clientWidth * 0.8 });
 
   return (
-    <div className="mt-8 md:mt-12">
+    <div className="mt-6 md:mt-8">
       <ul
         ref={list}
         tabIndex={0}
         aria-label={t.reviews.more}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 motion-reduce:scroll-auto"
       >
-        {reviews.map(({ id, name }) => (
+        {cards.map(({ id, name, title, service, text }) => (
           <li key={id} className="flex w-[82%] shrink-0 snap-start sm:w-80">
-            <figure className="flex flex-1 flex-col justify-between gap-5 rounded-2xl bg-powder-raised p-6 text-ink">
-              <blockquote className="leading-relaxed">
-                {t.reviews.quote(t.reviews.list[id].text)}
+            <figure className="flex flex-1 flex-col gap-3 rounded-2xl bg-powder-raised p-5 text-ink">
+              {title ? <h3 className="font-semibold">{title}</h3> : null}
+              <blockquote className="text-[0.95rem] leading-relaxed">
+                {t.reviews.quote(text)}
               </blockquote>
-              <Source name={name} service={t.reviews.list[id].service} />
+              <div className="mt-auto">
+                <Source name={name} service={service} />
+              </div>
             </figure>
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-4">
+      <div className="mt-3 flex items-center justify-between gap-4">
         <AllReviewsLink />
         <div className="hidden gap-2 sm:flex">
           {([-1, 1] as const).map((direction) => (
@@ -47,7 +54,7 @@ function ReviewRow() {
               type="button"
               aria-label={direction < 0 ? t.reviews.previous : t.reviews.next}
               onClick={() => scroll(direction)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
             >
               <svg
                 width="20"
@@ -85,41 +92,39 @@ export default function Reviews() {
 
   return (
     <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
-      <div className="mx-auto max-w-6xl px-5 py-12 md:py-20 lg:px-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-6xl px-5 py-8 md:py-10 lg:px-12">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
           <h2
             id="omtaler"
-            className="font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] leading-[1.06] md:max-w-md"
+            className="font-display text-[clamp(2rem,1.5rem+1.8vw,2.75rem)] leading-[1.1]"
           >
             {t.reviews.heading}
           </h2>
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-6 md:justify-start md:gap-x-10">
+          <div className="flex items-center justify-between gap-4 md:gap-8">
             <a
               href={reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-5"
+              className="flex items-center gap-3"
             >
-              <span className="font-display text-[clamp(5.5rem,3rem+9vw,10rem)] leading-[0.8]">
+              <span className="font-display text-5xl leading-none md:text-6xl">
                 {ratingScore[timmaLanguage]}
               </span>
-              <span className="flex flex-col gap-2 text-lg leading-tight">
-                <Stars className="h-6 w-[135px] fill-rose-ink" />
-                <span>
-                  {count}
-                  <br />
-                  {source}
+              <span className="flex flex-col gap-1 leading-tight">
+                <Stars className="h-4 w-[90px] fill-rose-ink" />
+                <span className="text-sm">
+                  {count} {source}
                 </span>
               </span>
             </a>
-            <div className="flex items-center gap-4 md:gap-6">
+            <div className="flex items-center gap-2 md:gap-3">
               <img
                 src="/img/timma-2025.webp"
                 alt={t.reviews.badge2025}
                 width={297}
                 height={398}
                 loading="lazy"
-                className="h-32 w-auto md:h-40"
+                className="h-16 w-auto md:h-20"
               />
               <img
                 src="/img/timma-2026.webp"
@@ -127,30 +132,13 @@ export default function Reviews() {
                 width={300}
                 height={398}
                 loading="lazy"
-                className="h-32 w-auto md:h-40"
+                className="h-16 w-auto md:h-20"
               />
             </div>
           </div>
         </div>
 
-        {t.reviews.translated ? <p className="mt-6 text-sm">{t.reviews.translated}</p> : null}
-
-        <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
-          {expectations.map(({ id, name }) => {
-            const { title, service, text } = t.reviews.expectations[id];
-            return (
-              <li key={id} className="border-t border-rose-ink pt-4 md:pt-5">
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <figure className="mt-3 flex flex-col gap-3">
-                  <blockquote className="font-display text-xl leading-snug md:text-2xl">
-                    {t.reviews.quote(text)}
-                  </blockquote>
-                  <Source name={name} service={service} />
-                </figure>
-              </li>
-            );
-          })}
-        </ul>
+        {t.reviews.translated ? <p className="mt-3 text-sm">{t.reviews.translated}</p> : null}
 
         <ReviewRow />
       </div>

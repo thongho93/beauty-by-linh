@@ -1,33 +1,92 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import CloseButton from "@/components/ui/CloseButton";
+import FloatingButton from "@/components/ui/FloatingButton";
+import { useHydrated } from "@/hooks/useHydrated";
+import { useScrolledPast } from "@/hooks/useScrolledPast";
 import { useI18n } from "@/i18n";
-import { applyConsent, isAsking, setConsent, subscribe } from "@/lib/analytics";
+import {
+  applyConsent,
+  askAgain,
+  closeAsk,
+  getConsent,
+  isAsking,
+  setConsent,
+  subscribe,
+} from "@/lib/analytics";
 
 // Begge valgene skal se like ut, så det er like lett å si nei.
 const choiceClass =
   "min-h-12 flex-1 rounded-full border border-ink font-semibold hover:bg-ink hover:text-ivory";
 
-/** Spør om analyse og kart. Ligger over bestillingslinjen, så den fortsatt kan brukes. */
+// Over bestillingslinjen på mobil og nettbrett, så den fortsatt kan brukes.
+const aboveBar = "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]";
+
+/** Lite ikon nede til venstre som åpner valget igjen. */
+function SettingsButton({ label }: { label: string }) {
+  // På mobil fyller heroen hele skjermen. Ikonet venter til man har rullet, så det ikke dekker teksten.
+  const scrolled = useScrolledPast(() => 80);
+
+  return (
+    <FloatingButton
+      side="left"
+      label={label}
+      onClick={askAgain}
+      className={scrolled ? "" : "max-[950px]:invisible"}
+    >
+      <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z" />
+      <path
+        d="M8.5 9.5h.01M8 15h.01M13 12.5h.01M15 17h.01"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </FloatingButton>
+  );
+}
+
+/** Spør om analyse og kart. Når man har svart, ligger valget bak ikonet nede til venstre. */
 export default function ConsentBanner() {
   const text = useI18n().t.consent;
   // Aldri med i den forhåndsrendrede HTML-en: den vet ikke hva man har valgt.
   const asking = useSyncExternalStore(subscribe, isAsking, () => false);
+  const choice = useSyncExternalStore(subscribe, getConsent, () => null);
+  const hydrated = useHydrated();
+  const panel = useRef<HTMLElement>(null);
+  const reopened = asking && choice !== null;
 
   useEffect(applyConsent, []);
 
-  if (!asking) return null;
+  // Har man åpnet valget selv, flyttes fokus dit, så Escape og tastaturet virker.
+  useEffect(() => {
+    if (reopened) panel.current?.focus();
+  }, [reopened]);
+
+  if (!asking) return hydrated ? <SettingsButton label={text.settings} /> : null;
 
   return (
     <section
+      ref={panel}
+      tabIndex={-1}
       aria-label={text.label}
-      className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-30 rounded-2xl border border-powder-line bg-powder-raised p-5 text-ink shadow-2xl sm:left-auto sm:w-96 min-[950px]:bottom-6 min-[950px]:right-6"
+      onKeyDown={(event) => {
+        if (reopened && event.key === "Escape") closeAsk();
+      }}
+      // Første gang står det til høyre, så det ikke dekker knappen i heroen.
+      // Åpnet fra ikonet står det til venstre, der man trykket.
+      className={`fixed inset-x-3 z-30 rounded-2xl border border-powder-line bg-powder-raised p-5 text-ink shadow-2xl sm:w-96 min-[950px]:bottom-6 ${aboveBar} ${reopened ? "sm:right-auto min-[950px]:left-6" : "sm:left-auto min-[950px]:right-6"}`}
     >
-      <p className="text-lg font-semibold">{text.title}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-lg font-semibold">{text.title}</p>
+        {reopened ? (
+          <CloseButton onClick={closeAsk} label={text.close} className="-mt-2 -mr-2" />
+        ) : null}
+      </div>
       <p className="mt-1 text-sm leading-relaxed">
         {text.text}{" "}
         <a href="#personvern" className="underline underline-offset-4">
           {text.more}
         </a>
       </p>
+      {reopened ? <p className="mt-3 text-sm font-semibold">{text.current[choice]}</p> : null}
       <div className="mt-4 flex gap-3">
         <button type="button" onClick={() => setConsent("denied")} className={choiceClass}>
           {text.reject}

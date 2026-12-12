@@ -1,5 +1,5 @@
 // All English text. Typen sørger for at ingenting fra nb.ts mangler.
-import { pageTexts, withHomeFaqs, withTintFaq } from "@/data/pageTexts";
+import { pageTexts, withHomeFaqs } from "@/data/pageTexts";
 import {
   business,
   cancellation,
@@ -21,6 +21,15 @@ const formatDuration = (minutes: number) =>
   [minutes >= 60 ? `${Math.floor(minutes / 60)} h` : "", minutes % 60 ? `${minutes % 60} min` : ""]
     .filter(Boolean)
     .join(" ");
+
+const removalFaq = isVisible("removal")
+  ? [
+      {
+        q: "What if I want my extensions removed?",
+        a: `Let us remove them, so you don't pull out your own lashes. Removal costs ${price.removal} and takes about ${formatDuration(minutesOf("removal"))}.`,
+      },
+    ]
+  : [];
 
 export const en: Dictionary = {
   common: {
@@ -45,6 +54,7 @@ export const en: Dictionary = {
     contact: "Contact",
     mainMenu: "Main menu",
     menu: "Menu",
+    toTop: "Back to top",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     logo: "Lashes by Linh, to the front page",
@@ -109,7 +119,10 @@ export const en: Dictionary = {
     ...texts.home,
     newSetFrom: `New set from ${lowestNewSetPrice}.`,
     whatToDo: "What would you like?",
-    allMedia: "See all photos and videos",
+    allMedia: "See more photos and videos",
+    seeMore: "Read more",
+    scrollDown: "See more",
+    chooseStyle: "Choose a style",
   },
 
   homeFaq: {
@@ -123,14 +136,7 @@ export const en: Dictionary = {
             },
           ]
         : [],
-      isVisible("removal")
-        ? [
-            {
-              q: "What if I want my extensions removed?",
-              a: `Let us remove them, so you don't pull out your own lashes. Removal costs ${price.removal} and takes about ${formatDuration(minutesOf("removal"))}.`,
-            },
-          ]
-        : [],
+      removalFaq,
     ),
   },
 
@@ -147,6 +153,7 @@ export const en: Dictionary = {
     viaTimma: "You book and pay through Timma.",
     deposit: "Pay deposit",
     refillPolicy: texts.prices.refillPolicy,
+    faqs: texts.prices.faqs,
     categories: texts.prices.categories,
     items: priceTexts("en"),
     duration: formatDuration,
@@ -165,23 +172,16 @@ export const en: Dictionary = {
     ...texts.styles,
   },
 
-  extensionsPage: texts.extensionsPage,
+  extensionsPage: {
+    ...texts.extensionsPage,
+    faqs: [...texts.extensionsPage.faqs, ...removalFaq, ...texts.extensionsPage.closingFaqs],
+  },
 
   liftPage: {
     heading: texts.liftPage.heading,
     intro: texts.liftPage.intro,
     seeExtensions: "Would you rather have more length and volume? See lash extensions",
-    faqs: withTintFaq(
-      texts.liftPage.faqs,
-      isVisible("lift") && isVisible("liftTint")
-        ? [
-            {
-              q: "Can I have my lashes tinted at the same time?",
-              a: `Yes. A lash lift with tint costs ${price.liftTint}, compared with ${price.lift} without.`,
-            },
-          ]
-        : [],
-    ),
+    faqs: texts.liftPage.faqs,
   },
 
   giftCard: {
@@ -270,13 +270,10 @@ export const en: Dictionary = {
   },
 
   alt: {
-    brownWinged: "Brown eye with lash extensions longest at the outer corner, applied by Linh",
     blueDense: "Blue eye with dense, curled lash extensions",
     brownFull: "Brown eye with long, full lash extensions",
-    brownAiry: "Brown eye with long, airy lash extensions",
     naturalCurl: "Brown eyes with natural lashes curled upwards",
     photo1215: "Blue-grey eyes with curled lash extensions",
-    photo2528: "Brown eyes with lash extensions longest at the outer corners",
   },
 
   contact: {
@@ -333,6 +330,12 @@ export const en: Dictionary = {
   },
 
   consent: {
+    settings: "Change your cookie choice",
+    close: "Close without changing",
+    current: {
+      granted: "You have currently accepted.",
+      denied: "You have currently declined.",
+    },
     label: "Cookie consent",
     title: "Cookie consent",
     text: "We would like to use cookies from Google to analyse website traffic (Google Analytics) and to show a map to the salon (Google Maps). They are only stored if you give your consent.",
