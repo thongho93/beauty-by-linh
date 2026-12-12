@@ -90,6 +90,7 @@ export const pageTexts = (language: TimmaLanguage) => {
     galleryHeading: [pick(overskrifter.galleriLinje1), pick(overskrifter.galleriLinje2)],
     contactHeading: pick(overskrifter.kontakt),
     reviewsHeading: pick(overskrifter.omtaler),
+    reviewsIntro: pick(overskrifter.omtalerTekst),
   };
 };
 

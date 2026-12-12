@@ -198,13 +198,13 @@ export const nb = {
 
   reviews: {
     heading: texts.reviewsHeading,
-    count: (count: number) => [`${count} omtaler`, "på Timma"],
+    intro: texts.reviewsIntro,
     badge: "Toppvurdert på Timma 2026 av våre kunder",
     badge2025: "Toppvurdert på Timma 2025 av våre kunder",
     more: "Flere omtaler",
     previous: "Forrige omtaler",
     next: "Neste omtaler",
-    all: "Les alle på Timma",
+    all: (count: number) => `Les alle ${count} på Timma`,
     quote: (text: string) => `«${text}»`,
     /** Sier fra når omtalene er oversatt. Tom på norsk, som er originalspråket. */
     translated: "",
@@ -288,23 +288,25 @@ export const nb = {
 
   contact: {
     heading: texts.contactHeading,
-    addressTitle: "Adresse",
     hoursTitle: "Åpningstider",
-    travelTitle: "Reisevei",
     contactTitle: "Kontakt",
     days: { mon: "Mandag", fri: "Fredag", sat: "Lørdag", sun: "Søndag" },
     /** For eksempel «Mandag–lørdag». */
     dayRange: (from: string, to: string) => (from === to ? from : `${from}–${to.toLowerCase()}`),
     closed: "Stengt",
     openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
-    openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */
     directions: [
       { mode: "T-bane", stop: "Hellerud, linje 2 og 3", walk: "6 min" },
+      { mode: "T-bane", stop: "Høyenhall, linje 1 og 4", walk: "6 min" },
       { mode: "Buss", stop: "Klosterheim, 66 og 76", walk: "8 min" },
       { mode: "Tog", stop: "Bryn stasjon, L1", walk: "11 min" },
     ],
-    walkNote: "Tidene er omtrentlig gangtid til salongen.",
+    walkNote: "Omtrentlig gangtid til salongen",
+    parking: [
+      { mode: "Parkering", stop: "Gateparkering i nærheten", walk: "Gratis" },
+      { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "6 kr/time" },
+    ],
     route: "Veibeskrivelse",
     map: {
       title: "Kart over hvor salongen ligger",

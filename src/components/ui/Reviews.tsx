@@ -45,78 +45,78 @@ function ReviewRow() {
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex items-center justify-between gap-4">
-        <AllReviewsLink />
-        <div className="hidden gap-2 sm:flex">
-          {([-1, 1] as const).map((direction) => (
-            <button
-              key={direction}
-              type="button"
-              aria-label={direction < 0 ? t.reviews.previous : t.reviews.next}
-              onClick={() => scroll(direction)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
+      <div className="mt-3 hidden justify-end gap-2 sm:flex">
+        {([-1, 1] as const).map((direction) => (
+          <button
+            key={direction}
+            type="button"
+            aria-label={direction < 0 ? t.reviews.previous : t.reviews.next}
+            onClick={() => scroll(direction)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-rose-ink hover:bg-powder-raised"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
-              >
-                <path d={direction < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
-              </svg>
-            </button>
-          ))}
-        </div>
+              <path d={direction < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+            </svg>
+          </button>
+        ))}
       </div>
     </div>
   );
 }
 
+/** Karakteren er også lenken til alle omtalene på Timma. */
 function AllReviewsLink() {
-  const { t } = useI18n();
+  const { t, timmaLanguage } = useI18n();
   const reviewsUrl = useReviewsUrl();
   return (
-    <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-      {t.reviews.all}
+    <Rating
+      href={reviewsUrl}
+      score={ratingScore[timmaLanguage]}
+      label={t.reviews.all(ratingCount)}
+    />
+  );
+}
+
+/** Snittet stort, med stjerner og lenketeksten ved siden av. */
+function Rating({ href, score, label }: { href: string; score: string; label: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+      <span className="font-display text-3xl leading-none">{score}</span>
+      <span className="flex flex-col gap-1 leading-tight">
+        <Stars className="h-4 w-[90px] fill-rose-ink" />
+        <span className="text-sm whitespace-nowrap underline underline-offset-4">{label}</span>
+      </span>
     </a>
   );
 }
 
 export default function Reviews() {
-  const { t, timmaLanguage } = useI18n();
-  const reviewsUrl = useReviewsUrl();
-  const [count, source] = t.reviews.count(ratingCount);
+  const { t } = useI18n();
 
   return (
     <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
       <div className="mx-auto max-w-6xl px-5 py-8 md:py-10 lg:px-12">
-        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
-          <h2
-            id="omtaler"
-            className="font-display text-[clamp(2rem,1.5rem+1.8vw,2.75rem)] leading-[1.1]"
-          >
-            {t.reviews.heading}
-          </h2>
-          <div className="flex items-center justify-between gap-4 md:gap-8">
-            <a
-              href={reviewsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3"
+        {/* Fra laptop står overskrift, karakter og merker på én linje. */}
+        <div className="flex flex-col gap-5 min-[950px]:flex-row min-[950px]:items-center min-[950px]:justify-between min-[950px]:gap-6">
+          <div className="min-w-0">
+            <h2
+              id="omtaler"
+              className="font-display text-[clamp(2rem,1.5rem+1.8vw,2.75rem)] leading-[1.1] min-[950px]:text-[2.125rem] min-[950px]:whitespace-nowrap min-[1280px]:text-[2.5rem]"
             >
-              <span className="font-display text-5xl leading-none md:text-6xl">
-                {ratingScore[timmaLanguage]}
-              </span>
-              <span className="flex flex-col gap-1 leading-tight">
-                <Stars className="h-4 w-[90px] fill-rose-ink" />
-                <span className="text-sm">
-                  {count} {source}
-                </span>
-              </span>
-            </a>
+              {t.reviews.heading}
+            </h2>
+            <p className="mt-1 max-w-md text-sm leading-snug">{t.reviews.intro}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 min-[950px]:shrink-0 min-[950px]:flex-nowrap min-[950px]:gap-6">
+            <AllReviewsLink />
             <div className="flex items-center gap-2 md:gap-3">
               <img
                 src="/img/timma-2025.webp"
@@ -124,7 +124,7 @@ export default function Reviews() {
                 width={297}
                 height={398}
                 loading="lazy"
-                className="h-16 w-auto md:h-20"
+                className="h-18 w-auto md:h-22"
               />
               <img
                 src="/img/timma-2026.webp"
@@ -132,7 +132,7 @@ export default function Reviews() {
                 width={300}
                 height={398}
                 loading="lazy"
-                className="h-16 w-auto md:h-20"
+                className="h-18 w-auto md:h-22"
               />
             </div>
           </div>

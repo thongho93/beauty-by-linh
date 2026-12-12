@@ -328,7 +328,13 @@ const pageFiles = {
   },
   "sider/overskrifter.json": {
     label: "Andre overskrifter",
-    shape: { galleriLinje1: par, galleriLinje2: par, kontakt: par, omtaler: par },
+    shape: {
+      galleriLinje1: par,
+      galleriLinje2: par,
+      kontakt: par,
+      omtaler: par,
+      omtalerTekst: par,
+    },
   },
 };
 

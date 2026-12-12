@@ -14,8 +14,23 @@ export default function FaqList({ items }: { items: { q: string; a: string }[] }
         {columns.map((column, index) => (
           <div key={index}>
             {column.map((faq) => (
-              <details key={faq.q} className="border-t border-line">
-                <summary className="flex min-h-14 items-center py-3 text-lg">{faq.q}</summary>
+              <details key={faq.q} className="group border-t border-line">
+                <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  {/* Viser at spørsmålet kan åpnes, og snur seg når det er åpent. */}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                    className="shrink-0 text-rose transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
                 <p className="pb-5 leading-relaxed text-mist">{faq.a}</p>
               </details>
             ))}

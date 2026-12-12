@@ -339,6 +339,7 @@ content:
           - { name: galleriLinje2, component: tekst, label: Galleri, andre linje }
           - { name: kontakt, component: tekst, label: Kontakt }
           - { name: omtaler, component: tekst, label: Omtaler (over kundeomtalene) }
+          - { name: omtalerTekst, component: langtekst, label: "Omtaler, linjen under overskriften" }
 
   - name: banner
     label: Banner på forsiden

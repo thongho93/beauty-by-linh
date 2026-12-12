@@ -194,13 +194,13 @@ export const en: Dictionary = {
 
   reviews: {
     heading: texts.reviewsHeading,
-    count: (count) => [`${count} reviews`, "on Timma"],
+    intro: texts.reviewsIntro,
     badge: "Top rated on Timma 2026 by our customers",
     badge2025: "Top rated on Timma 2025 by our customers",
     more: "More reviews",
     previous: "Previous reviews",
     next: "Next reviews",
-    all: "Read them all on Timma",
+    all: (count: number) => `Read all ${count} on Timma`,
     quote: (text) => `“${text}”`,
     translated: "Customer reviews, translated from Norwegian.",
     expectations: {
@@ -278,21 +278,23 @@ export const en: Dictionary = {
 
   contact: {
     heading: texts.contactHeading,
-    addressTitle: "Address",
     hoursTitle: "Opening hours",
-    travelTitle: "Getting here",
     contactTitle: "Contact",
     days: { mon: "Monday", fri: "Friday", sat: "Saturday", sun: "Sunday" },
     dayRange: (from, to) => (from === to ? from : `${from}–${to}`),
     closed: "Closed",
     openingHoursNote: "Opening hours are a guide only and may vary.",
-    openingHoursLink: "See available times on Timma",
     directions: [
       { mode: "Metro", stop: "Hellerud, lines 2 and 3", walk: "6 min" },
+      { mode: "Metro", stop: "Høyenhall, lines 1 and 4", walk: "6 min" },
       { mode: "Bus", stop: "Klosterheim, 66 and 76", walk: "8 min" },
       { mode: "Train", stop: "Bryn station, L1", walk: "11 min" },
     ],
-    walkNote: "Times are approximate walking time to the salon.",
+    walkNote: "Approximate walking time to the salon",
+    parking: [
+      { mode: "Parking", stop: "Street parking nearby", walk: "Free" },
+      { mode: "Parking", stop: "Garage on site, arranged with Linh", walk: "6 kr/hour" },
+    ],
     route: "Directions",
     map: {
       title: "Map showing where the salon is",
