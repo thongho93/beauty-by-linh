@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import Tooltip from "@/components/ui/Tooltip";
-import { bannerContent } from "@/data/banner";
+import { hasSnow } from "@/data/banner";
 import { useI18n } from "@/i18n";
 import { getSnow, getSnowOnServer, subscribeSnow, toggleSnow } from "@/lib/snow";
 
@@ -8,7 +8,7 @@ import { getSnow, getSnowOnServer, subscribeSnow, toggleSnow } from "@/lib/snow"
 export default function SnowToggle() {
   const { t } = useI18n();
   const { available, off } = useSyncExternalStore(subscribeSnow, getSnow, getSnowOnServer);
-  if (!bannerContent.sno) return null;
+  if (!hasSnow) return null;
 
   return (
     <button

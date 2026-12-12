@@ -12,5 +12,20 @@
     "engelsk": "Buy a gift card"
   },
   "visFra": "2026-12-11",
-  "visTil": "2026-12-24"
+  "visTil": "2026-12-24",
+  "neste": {
+    "aktiv": true,
+    "stil": "nyttar",
+    "tekst": {
+      "norsk": "Godt nytt år fra Linh! Takk for året som har gått.",
+      "engelsk": "Happy New Year from Linh! Thank you for the past year."
+    },
+    "lenke": "bestill",
+    "lenkeTekst": {
+      "norsk": "Se ledige timer",
+      "engelsk": "See available times"
+    },
+    "visFra": "2026-12-27",
+    "visTil": "2027-01-05"
+  }
 }
