@@ -366,7 +366,7 @@ content:
             - { value: jul, label: Jul }
       - name: sno
         label: Snøfall på hele nettsiden
-        description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under). Bare du kan slå den av og på, her.
+        description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under). Du slår den av og på her. Besøkende kan i tillegg slå den av for seg selv med snøfnugg-knappen øverst på siden.
         type: boolean
         default: false
       - name: tekst
@@ -386,6 +386,7 @@ content:
           values:
             - { value: ingen, label: Ingen lenke }
             - { value: bestill, label: Bestill time hos Timma }
+            - { value: gavekort, label: Kjøp gavekort hos Timma }
             - { value: priser, label: Priser }
             - { value: galleri, label: Galleri }
             - { value: kontakt, label: Kontakt }

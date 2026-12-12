@@ -46,6 +46,10 @@ export const en: Dictionary = {
   },
 
   nav: {
+    skip: "Skip to content",
+    snow: "Snowfall",
+    snowOff: "Turn off the snow",
+    snowOn: "Turn on the snow",
     home: "Home",
     extensions: "Lash extensions",
     lift: "Lash lift",
@@ -296,6 +300,7 @@ export const en: Dictionary = {
       { mode: "Parking", stop: "Street parking nearby", walk: "Free" },
       { mode: "Parking", stop: "Garage on site, arranged with Linh", walk: "6 kr/hour" },
     ],
+    more: "Opening hours and contact",
     route: "Directions",
     map: {
       title: "Map showing where the salon is",

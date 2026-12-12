@@ -63,36 +63,7 @@ export default function StyleShowcase() {
   );
 
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(19rem,1fr)_minmax(0,32rem)] md:items-center md:gap-10 lg:gap-16">
-      {/* På mobil står bildet øverst, så man ser det skifte når man velger under. */}
-      <div ref={frame} className="reveal mx-auto w-full max-w-sm md:order-2 md:max-w-none">
-        <div className="rounded-[2rem] border border-rose/60 p-3">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[1.4rem] bg-night-raised">
-            {previous && previous !== image ? photo(previous, "") : null}
-            {photo(image, previous ? "style-fade" : "")}
-          </div>
-        </div>
-        <ul className="mt-3 flex min-h-14 justify-center gap-2">
-          {choice.images.map((item) => (
-            <li key={item.src}>
-              <button
-                type="button"
-                aria-pressed={item === image}
-                onClick={() => show(item)}
-                className="h-14 w-14 overflow-hidden rounded-lg border border-transparent opacity-50 transition-opacity hover:opacity-100 aria-pressed:border-rose aria-pressed:opacity-100"
-              >
-                <img
-                  src={item.thumb}
-                  alt={describe(item)}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(19rem,1fr)_minmax(0,32rem)] md:items-center md:gap-10 lg:gap-16">
       <div>
         <ul aria-label={t.home.chooseStyle}>
           {choices.map((option) => (
@@ -121,6 +92,41 @@ export default function StyleShowcase() {
             {t.home.allMedia}
           </Link>
         </div>
+      </div>
+
+      {/* På mobil står bildet øverst, så man ser det skifte når man velger under. I koden står det
+          etter valgene, så Tab går til valgene først. */}
+      <div
+        ref={frame}
+        className="reveal order-first mx-auto w-full max-w-sm md:order-none md:max-w-none"
+      >
+        <div className="rounded-[2rem] border border-rose/60 p-3">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[1.4rem] bg-night-raised">
+            {previous && previous !== image ? photo(previous, "") : null}
+            {photo(image, previous ? "style-fade" : "")}
+          </div>
+        </div>
+        <ul className="mt-3 flex min-h-14 justify-center gap-2">
+          {choice.images.map((item) => (
+            <li key={item.src}>
+              <button
+                type="button"
+                aria-pressed={item === image}
+                onClick={() => show(item)}
+                className="h-14 w-14 overflow-hidden rounded-lg border border-transparent opacity-50 transition-opacity hover:opacity-100 aria-pressed:border-rose aria-pressed:opacity-100"
+              >
+                <img
+                  src={item.thumb}
+                  alt={describe(item)}
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

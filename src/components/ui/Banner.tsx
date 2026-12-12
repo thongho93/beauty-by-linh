@@ -9,6 +9,7 @@ import {
   todayInNorway,
   type BannerStyle,
 } from "@/data/banner";
+import { timma } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
 import { routes, type PageKey } from "@/i18n/routes";
 
@@ -42,12 +43,24 @@ function Snowflake({ className }: { className: string }) {
 }
 
 function BannerLink({ className }: { className: string }) {
-  const { lang, path } = useI18n();
+  const { lang, path, timmaLanguage } = useI18n();
   const text = lang === "en" ? banner.lenkeTekst.engelsk : banner.lenkeTekst.norsk;
   if (banner.lenke === "ingen" || !text) return null;
 
   if (banner.lenke === "bestill") {
     return <BookingLink className={className}>{text}</BookingLink>;
+  }
+  if (banner.lenke === "gavekort") {
+    return (
+      <a
+        href={timma[timmaLanguage].giftCard}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {text}
+      </a>
+    );
   }
   if (banner.lenke === "egen") {
     return banner.lenkeAdresse ? (
@@ -101,10 +114,10 @@ export default function Banner() {
     <aside data-banner aria-label={t.banner.label} className={`border-b ${style.strip}`}>
       <div className="mx-auto flex min-h-12 max-w-7xl items-center gap-3 px-5 py-1 lg:px-12">
         {banner.stil === "jul" ? <Snowflake className={style.link} /> : null}
-        <p className="flex-1 text-sm leading-snug min-[950px]:text-center min-[950px]:text-base">
+        <p className="min-w-0 flex-1 wrap-anywhere text-sm leading-snug min-[59.375rem]:text-center min-[59.375rem]:text-base">
           {lang === "en" ? banner.tekst.engelsk : banner.tekst.norsk}{" "}
           <BannerLink
-            className={`${style.link} whitespace-nowrap font-semibold underline underline-offset-4`}
+            className={`${style.link} inline-block font-semibold underline underline-offset-4`}
           />
         </p>
         <CloseButton onClick={close} label={t.banner.close} className="-mr-3" />

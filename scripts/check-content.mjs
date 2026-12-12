@@ -441,7 +441,7 @@ if (banner) {
     banner.stil,
   );
   check(
-    ["ingen", "bestill", "egen", ...pages].includes(banner.lenke),
+    ["ingen", "bestill", "gavekort", "egen", ...pages].includes(banner.lenke),
     where("Lenke til"),
     "er ikke et av valgene i skjemaet",
     banner.lenke,

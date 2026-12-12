@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import SalonMap from "@/components/layout/SalonMap";
 import { openingRows } from "@/data/openingHours";
 import { business } from "@/data/siteContent";
@@ -137,22 +138,28 @@ function MessagePanel({ heading: Title }: { heading: "h2" | "h3" }) {
   );
 }
 
-/** Hvor salongen ligger øverst, med kartet ved siden av. Under: åpningstider og kontakt. */
+/**
+ * Hvor salongen ligger øverst, med kartet ved siden av. Under: åpningstider og kontakt. Den korte
+ * utgaven (nederst på de andre sidene) stopper etter kartet og lenker til kontaktsiden.
+ */
 export default function ContactSection({
   heading: Heading = "h2",
   className = "",
+  compact = false,
 }: {
   heading?: "h1" | "h2";
   className?: string;
+  compact?: boolean;
 }) {
-  const text = useI18n().t.contact;
+  const { t, path } = useI18n();
+  const text = t.contact;
   const Subheading = Heading === "h1" ? "h2" : "h3";
   const arrival = [...text.directions, ...text.parking];
 
   return (
     <section id="kontakt" className={`scroll-mt-16 bg-powder text-ink ${className}`}>
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-14">
           <div className="flex flex-col items-start">
             <Heading className="heading">{text.heading}</Heading>
             <address className="mt-4 text-xl leading-snug not-italic">
@@ -165,12 +172,9 @@ export default function ContactSection({
             {/* Faste kolonner, så alt står rett under hverandre med én ting på hver linje. */}
             <ul className="w-full divide-y divide-powder-line border-y border-powder-line">
               {arrival.map((row, index) => (
-                <li
-                  key={row.stop}
-                  className="grid grid-cols-[5.5rem_1fr_auto] items-baseline gap-x-2 py-3"
-                >
+                <li key={row.stop} className="flex flex-wrap items-baseline gap-x-2 py-3">
                   {/* Samme navn som linjen over vises ikke igjen, men leses fortsatt opp. */}
-                  <span>
+                  <span className="w-[5.5rem] shrink-0">
                     <span
                       className={
                         arrival[index - 1]?.mode === row.mode ? "sr-only" : "font-semibold"
@@ -179,63 +183,75 @@ export default function ContactSection({
                       {row.mode}
                     </span>
                   </span>
-                  <span className="text-ink-soft">{row.stop}</span>
-                  <span className="text-right tabular-nums">{row.walk}</span>
+                  {/* Med stor skrift går teksten og tiden ned under navnet. */}
+                  <span className="flex min-w-0 grow basis-[11rem] flex-wrap items-baseline justify-between gap-x-2">
+                    <span className="flex-1 text-ink-soft">{row.stop}</span>
+                    <span className="ml-auto text-right tabular-nums">{row.walk}</span>
+                  </span>
                 </li>
               ))}
             </ul>
 
-            <a
-              href={business.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-ink px-8 font-semibold text-ivory"
-            >
-              {text.route}
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={business.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 max-w-full items-center rounded-full bg-ink px-[min(2rem,8vw)] text-center font-semibold text-ivory"
+              >
+                {text.route}
+              </a>
+              {compact ? (
+                <Link to={path("kontakt")} className="text-link">
+                  {text.more}
+                </Link>
+              ) : null}
+            </div>
           </div>
 
           <SalonMap />
         </div>
 
-        <div className="mt-12 grid items-start gap-8 border-t border-powder-line pt-10 md:grid-cols-2 lg:gap-14">
-          <div className="flex flex-col gap-8">
-            <div>
-              <Subheading className="mb-3 text-lg font-semibold">{text.hoursTitle}</Subheading>
-              <ul className="leading-relaxed">
-                {openingRows.map((row) => (
-                  <li key={row.from} className="flex justify-between gap-4">
-                    <span>{text.dayRange(text.days[row.from], text.days[row.to])}</span>
-                    <span className="tabular-nums">{row.hours ?? text.closed}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-sm text-ink-soft">{text.openingHoursNote}</p>
-            </div>
+        {compact ? null : (
+          <div className="mt-12 grid grid-cols-1 items-start gap-8 border-t border-powder-line pt-10 md:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col gap-8">
+              <div>
+                <Subheading className="mb-3 text-lg font-semibold">{text.hoursTitle}</Subheading>
+                <ul className="leading-relaxed">
+                  {openingRows.map((row) => (
+                    <li key={row.from} className="flex justify-between gap-4">
+                      <span>{text.dayRange(text.days[row.from], text.days[row.to])}</span>
+                      <span className="tabular-nums">{row.hours ?? text.closed}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-sm text-ink-soft">{text.openingHoursNote}</p>
+              </div>
 
-            <div>
-              <Subheading className="mb-3 text-lg font-semibold">{text.contactTitle}</Subheading>
-              <div className="flex flex-wrap gap-2">
-                <a href={`tel:${business.phoneHref}`} className={pillClass}>
-                  {text.call(business.phone)}
-                </a>
-                <a href={`sms:${business.phoneHref}`} className={pillClass}>
-                  {text.sms}
-                </a>
-                <a
-                  href={business.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pillClass}
-                >
-                  Instagram
-                </a>
+              <div>
+                <Subheading className="mb-3 text-lg font-semibold">{text.contactTitle}</Subheading>
+                <div className="flex flex-wrap gap-2">
+                  <a href={`tel:${business.phoneHref}`} className={pillClass}>
+                    {text.call(business.phone)}
+                  </a>
+                  <a href={`sms:${business.phoneHref}`} className={pillClass}>
+                    {text.sms}
+                  </a>
+                  <a
+                    href={business.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={pillClass}
+                  >
+                    Instagram
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <MessagePanel heading={Subheading} />
-        </div>
+            <MessagePanel heading={Subheading} />
+          </div>
+        )}
       </div>
     </section>
   );

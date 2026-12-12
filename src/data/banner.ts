@@ -4,7 +4,7 @@ import banner from "../../content/banner.json";
 import type { PageKey } from "@/i18n/routes";
 
 export type BannerStyle = "rolig" | "rosa" | "lys" | "jul";
-export type BannerLink = "ingen" | "bestill" | "egen" | PageKey;
+export type BannerLink = "ingen" | "bestill" | "gavekort" | "egen" | PageKey;
 
 type Pair = { norsk: string; engelsk: string };
 

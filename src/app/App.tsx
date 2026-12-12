@@ -1,4 +1,4 @@
-import { useEffect, type ReactElement } from "react";
+import { useEffect, useRef, type ReactElement } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { langs } from "@/i18n/languages";
@@ -26,10 +26,24 @@ function ScrollToHash() {
   const { pathname, hash } = useLocation();
   // Samme side på et annet språk regnes ikke som ny side, så man blir stående der man var.
   const page = matchPath(pathname).page ?? pathname;
+  const previous = useRef(page);
 
   useEffect(() => {
+    const changed = previous.current !== page;
+    previous.current = page;
+
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
+      // Skjermlesere og tastatur får med seg at siden er byttet. Venter til mobilmenyen er
+      // lukket, ellers setter den fokus tilbake på menyknappen.
+      if (changed) {
+        window.setTimeout(() => {
+          const heading = document.querySelector<HTMLElement>("main h1");
+          if (!heading) return;
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        });
+      }
       return;
     }
 

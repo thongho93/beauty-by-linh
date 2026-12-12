@@ -132,11 +132,16 @@ function AllReviewsLinks() {
 /** Snittet stort, med stjerner og lenketeksten ved siden av. */
 function Rating({ href, score, label }: { href: string; score: string; label: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-w-0 items-center gap-2"
+    >
       <span className="font-display text-3xl leading-none">{score}</span>
-      <span className="flex flex-col gap-1 leading-tight">
+      <span className="flex min-w-0 flex-col gap-1 leading-tight">
         <Stars className="h-4 w-[90px] fill-rose-ink" />
-        <span className="text-sm whitespace-nowrap underline underline-offset-4">{label}</span>
+        <span className="text-sm underline underline-offset-4">{label}</span>
       </span>
     </a>
   );
@@ -149,17 +154,17 @@ export default function Reviews() {
     <section aria-labelledby="omtaler" className="bg-rose text-rose-ink">
       <div className="mx-auto max-w-6xl px-5 py-8 md:py-10 lg:px-12">
         {/* Fra laptop står overskrift, karakterer og merker på én linje. */}
-        <div className="flex flex-col gap-5 min-[950px]:flex-row min-[950px]:items-center min-[950px]:justify-between min-[950px]:gap-6">
+        <div className="flex flex-col gap-5 min-[59.375rem]:flex-row min-[59.375rem]:items-center min-[59.375rem]:justify-between min-[59.375rem]:gap-6">
           <div className="min-w-0">
             <h2
               id="omtaler"
-              className="font-display text-[clamp(2rem,1.5rem+1.8vw,2.75rem)] leading-[1.1] min-[950px]:text-[2.125rem] min-[950px]:whitespace-nowrap min-[1280px]:text-[2.5rem]"
+              className="font-display text-[clamp(2rem,1.5rem+1.8vw,2.75rem)] leading-[1.1] min-[59.375rem]:text-[2.125rem] min-[59.375rem]:whitespace-nowrap min-[80rem]:text-[2.5rem]"
             >
               {t.reviews.heading}
             </h2>
             <p className="mt-1 max-w-md text-sm leading-snug">{t.reviews.intro}</p>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-4 min-[950px]:shrink-0 min-[950px]:flex-nowrap min-[950px]:gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 min-[59.375rem]:shrink-0 min-[59.375rem]:flex-nowrap min-[59.375rem]:gap-6">
             <AllReviewsLinks />
             <div className="flex items-center gap-2 md:gap-3">
               <img

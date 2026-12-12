@@ -19,7 +19,7 @@ const choiceClass =
   "min-h-12 flex-1 rounded-full border border-ink font-semibold hover:bg-ink hover:text-ivory";
 
 // Over bestillingslinjen på mobil og nettbrett, så den fortsatt kan brukes.
-const aboveBar = "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]";
+const aboveBar = "bottom-[calc(5.75rem+env(safe-area-inset-bottom))] short:bottom-3";
 
 /** Lite ikon nede til venstre som åpner valget igjen. */
 function SettingsButton({ label }: { label: string }) {
@@ -31,7 +31,7 @@ function SettingsButton({ label }: { label: string }) {
       side="left"
       label={label}
       onClick={askAgain}
-      className={scrolled ? "" : "max-[950px]:invisible"}
+      className={scrolled ? "" : "max-[59.375rem]:invisible"}
     >
       <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z" />
       <path
@@ -72,7 +72,7 @@ export default function ConsentBanner() {
       }}
       // Første gang står det til høyre, så det ikke dekker knappen i heroen.
       // Åpnet fra ikonet står det til venstre, der man trykket.
-      className={`fixed inset-x-3 z-30 rounded-2xl border border-powder-line bg-powder-raised p-5 text-ink shadow-2xl sm:w-96 min-[950px]:bottom-6 ${aboveBar} ${reopened ? "sm:right-auto min-[950px]:left-6" : "sm:left-auto min-[950px]:right-6"}`}
+      className={`fixed inset-x-3 z-30 max-h-[calc(100svh-6.5rem)] overflow-y-auto short:max-h-[calc(100svh-1.5rem)] rounded-2xl border border-powder-line bg-powder-raised p-5 text-ink shadow-2xl sm:w-96 min-[59.375rem]:bottom-6 ${aboveBar} ${reopened ? "sm:right-auto min-[59.375rem]:left-6" : "sm:left-auto min-[59.375rem]:right-6"}`}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-lg font-semibold">{text.title}</p>

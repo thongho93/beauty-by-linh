@@ -1,27 +1,55 @@
-// Om snøfallet skal gå akkurat nå. Det slås av og på i Pages CMS (banner-skjemaet), ikke av
-// besøkende. Selve tegningen ligger i snowCanvas.ts og lastes først når den trengs.
+// Om snøfallet skal gå akkurat nå. Eieren slår det på i Pages CMS (banner-skjemaet), og
+// besøkende kan slå det av for seg selv med knappen i toppmenyen. Selve tegningen ligger i
+// snowCanvas.ts og lastes først når den trengs.
 import { snowEnabled, todayInNorway } from "@/data/banner";
 
-const listeners = new Set<() => void>();
-let running = false;
+const offKey = "snofall-av";
 
-function set(next: boolean) {
-  if (next === running) return;
-  running = next;
+/** available: det kan snø i dag. off: den besøkende har slått det av. */
+type State = { available: boolean; off: boolean };
+
+const listeners = new Set<() => void>();
+const server: State = { available: false, off: false };
+let state: State = server;
+
+function set(next: State) {
+  if (next.available === state.available && next.off === state.off) return;
+  state = next;
   listeners.forEach((listener) => listener());
+}
+
+function readOff() {
+  try {
+    return localStorage.getItem(offKey) === "ja";
+  } catch {
+    return false;
+  }
 }
 
 /**
  * Sjekker innstillingene og datoene i nettleseren. Besøkende som har bedt om mindre bevegelse
- * får ikke snø.
+ * får ikke snø, og da vises heller ikke knappen.
  */
 export function initSnow() {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const update = () => set(snowEnabled(todayInNorway()) && !motion.matches);
+  const update = () =>
+    set({ available: snowEnabled(todayInNorway()) && !motion.matches, off: readOff() });
 
   update();
   motion.addEventListener("change", update);
   return () => motion.removeEventListener("change", update);
+}
+
+/** Slår snøen av eller på, og husker valget til neste besøk. */
+export function toggleSnow() {
+  const off = !state.off;
+  try {
+    if (off) localStorage.setItem(offKey, "ja");
+    else localStorage.removeItem(offKey);
+  } catch {
+    // Nettleseren tillater ikke lagring: valget gjelder til siden lukkes.
+  }
+  set({ ...state, off });
 }
 
 export function subscribeSnow(listener: () => void) {
@@ -31,5 +59,5 @@ export function subscribeSnow(listener: () => void) {
   };
 }
 
-export const getSnow = () => running;
-export const getSnowOnServer = () => false;
+export const getSnow = () => state;
+export const getSnowOnServer = () => server;

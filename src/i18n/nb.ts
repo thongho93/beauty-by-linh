@@ -47,6 +47,10 @@ export const nb = {
   },
 
   nav: {
+    skip: "Hopp til innhold",
+    snow: "Snøfall",
+    snowOff: "Slå av snøen",
+    snowOn: "Slå på snøen",
     home: "Hjem",
     extensions: "Vippeextensions",
     lift: "Vippeløft",
@@ -309,6 +313,7 @@ export const nb = {
       { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "6 kr/time" },
     ],
     route: "Veibeskrivelse",
+    more: "Åpningstider og kontakt",
     map: {
       title: "Kart over hvor salongen ligger",
       show: "Vis kart",
