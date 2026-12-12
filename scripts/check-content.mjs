@@ -328,7 +328,13 @@ const pageFiles = {
   },
   "sider/overskrifter.json": {
     label: "Andre overskrifter",
-    shape: { galleriLinje1: par, galleriLinje2: par, kontakt: par, omtaler: par },
+    shape: {
+      galleriLinje1: par,
+      galleriLinje2: par,
+      kontakt: par,
+      omtaler: par,
+      omtalerTekst: par,
+    },
   },
 };
 
@@ -353,6 +359,23 @@ function checkShape(value, shape, where) {
 for (const [file, { label, shape }] of Object.entries(pageFiles)) {
   const data = await read(file);
   if (data) checkShape(data, shape, label);
+}
+
+// Avhukingene som viser et spørsmål fra forsiden på flere sider.
+const home = await read("sider/forside.json");
+for (const [index, item] of (home?.sporsmal ?? []).entries()) {
+  for (const [key, label] of [
+    ["paaVippeextensions", "Vis også på Vippeextensions"],
+    ["paaVippeloft", "Vis også på Vippeløft"],
+    ["paaPriser", "Vis også på Priser"],
+  ]) {
+    check(
+      isOptionalBoolean(item?.[key]),
+      `Forsiden → spørsmål ${index + 1} → ${label}`,
+      "må være av eller på",
+      item?.[key],
+    );
+  }
 }
 
 const banner = await read("banner.json");

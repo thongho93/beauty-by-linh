@@ -1,7 +1,7 @@
 // All norsk tekst. Denne filen er malen: de andre språkene må ha nøyaktig de samme feltene.
 // Overskrifter, innledninger, spørsmål og svar og behandlingsbeskrivelser ligger i
 // content/sider og endres i skjemaene. De hentes inn via pageTexts().
-import { pageTexts, withHomeFaqs, withTintFaq } from "@/data/pageTexts";
+import { pageTexts, withHomeFaqs } from "@/data/pageTexts";
 import {
   business,
   cancellation,
@@ -22,6 +22,15 @@ const formatDuration = (minutes: number) =>
   [minutes >= 60 ? `${Math.floor(minutes / 60)} t` : "", minutes % 60 ? `${minutes % 60} min` : ""]
     .filter(Boolean)
     .join(" ");
+
+const removalFaq = isVisible("removal")
+  ? [
+      {
+        q: "Hva om jeg vil fjerne extensions?",
+        a: `La oss fjerne dem, så du ikke river ut dine egne vipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`,
+      },
+    ]
+  : [];
 
 export const nb = {
   common: {
@@ -46,6 +55,7 @@ export const nb = {
     contact: "Kontakt",
     mainMenu: "Hovedmeny",
     menu: "Meny",
+    toTop: "Til toppen",
     openMenu: "Åpne meny",
     closeMenu: "Lukk meny",
     logo: "Lashes by Linh, til forsiden",
@@ -111,7 +121,10 @@ export const nb = {
     ...texts.home,
     newSetFrom: `Nytt sett fra ${lowestNewSetPrice}.`,
     whatToDo: "Hva vil du gjøre?",
-    allMedia: "Se alle bilder og videoer",
+    allMedia: "Se flere bilder og videoer",
+    seeMore: "Les mer",
+    scrollDown: "Se mer",
+    chooseStyle: "Velg stil",
   },
 
   homeFaq: {
@@ -125,14 +138,7 @@ export const nb = {
             },
           ]
         : [],
-      isVisible("removal")
-        ? [
-            {
-              q: "Hva om jeg vil fjerne extensions?",
-              a: `La oss fjerne dem, så du ikke river ut dine egne vipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`,
-            },
-          ]
-        : [],
+      removalFaq,
     ),
   },
 
@@ -149,6 +155,7 @@ export const nb = {
     viaTimma: "Du bestiller og betaler gjennom Timma.",
     deposit: "Betal depositum",
     refillPolicy: texts.prices.refillPolicy,
+    faqs: texts.prices.faqs,
     categories: texts.prices.categories,
     items: priceTexts("nb"),
     duration: formatDuration,
@@ -167,24 +174,17 @@ export const nb = {
     ...texts.styles,
   },
 
-  extensionsPage: texts.extensionsPage,
+  extensionsPage: {
+    ...texts.extensionsPage,
+    faqs: [...texts.extensionsPage.faqs, ...removalFaq, ...texts.extensionsPage.closingFaqs],
+  },
 
   /** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
   liftPage: {
     heading: texts.liftPage.heading,
     intro: texts.liftPage.intro,
     seeExtensions: "Vil du heller ha mer lengde og fylde? Se vippeextensions",
-    faqs: withTintFaq(
-      texts.liftPage.faqs,
-      isVisible("lift") && isVisible("liftTint")
-        ? [
-            {
-              q: "Kan jeg få farget vippene samtidig?",
-              a: `Ja. Vippeløft med farging koster ${price.liftTint}, mot ${price.lift} uten farge.`,
-            },
-          ]
-        : [],
-    ),
+    faqs: texts.liftPage.faqs,
   },
 
   /** Beløp, levering og gyldighet slik Timmas gavekortbutikk oppgir det. */
@@ -198,13 +198,13 @@ export const nb = {
 
   reviews: {
     heading: texts.reviewsHeading,
-    count: (count: number) => [`${count} omtaler`, "på Timma"],
+    intro: texts.reviewsIntro,
     badge: "Toppvurdert på Timma 2026 av våre kunder",
     badge2025: "Toppvurdert på Timma 2025 av våre kunder",
     more: "Flere omtaler",
     previous: "Forrige omtaler",
     next: "Neste omtaler",
-    all: "Les alle på Timma",
+    all: (count: number) => `Les alle ${count} på Timma`,
     quote: (text: string) => `«${text}»`,
     /** Sier fra når omtalene er oversatt. Tom på norsk, som er originalspråket. */
     translated: "",
@@ -280,34 +280,33 @@ export const nb = {
 
   /** Beskrivelser av bildene, for skjermlesere og søk. */
   alt: {
-    brownWinged: "Brunt øye med vippeextensions som er lengst ytterst, satt av Linh",
     blueDense: "Blått øye med tette, buede vippeextensions",
     brownFull: "Brunt øye med lange, fyldige vippeextensions",
-    brownAiry: "Brunt øye med lange, luftige vippeextensions",
     naturalCurl: "Brune øyne med naturlige vipper bøyd oppover",
     photo1215: "Blågrå øyne med buede vippeextensions",
-    photo2528: "Brune øyne med vippeextensions som er lengst ytterst",
   },
 
   contact: {
     heading: texts.contactHeading,
-    addressTitle: "Adresse",
     hoursTitle: "Åpningstider",
-    travelTitle: "Reisevei",
     contactTitle: "Kontakt",
     days: { mon: "Mandag", fri: "Fredag", sat: "Lørdag", sun: "Søndag" },
     /** For eksempel «Mandag–lørdag». */
     dayRange: (from: string, to: string) => (from === to ? from : `${from}–${to.toLowerCase()}`),
     closed: "Stengt",
     openingHoursNote: "Åpningstidene er veiledende og kan avvike.",
-    openingHoursLink: "Se ledige timer på Timma",
     /** Gangtid og linjer hentet fra Entur 7. desember 2026. */
     directions: [
       { mode: "T-bane", stop: "Hellerud, linje 2 og 3", walk: "6 min" },
+      { mode: "T-bane", stop: "Høyenhall, linje 1 og 4", walk: "6 min" },
       { mode: "Buss", stop: "Klosterheim, 66 og 76", walk: "8 min" },
       { mode: "Tog", stop: "Bryn stasjon, L1", walk: "11 min" },
     ],
-    walkNote: "Tidene er omtrentlig gangtid til salongen.",
+    walkNote: "Omtrentlig gangtid til salongen",
+    parking: [
+      { mode: "Parkering", stop: "Gateparkering i nærheten", walk: "Gratis" },
+      { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "6 kr/time" },
+    ],
     route: "Veibeskrivelse",
     map: {
       title: "Kart over hvor salongen ligger",
@@ -346,6 +345,12 @@ export const nb = {
   },
 
   consent: {
+    settings: "Endre valget om informasjonskapsler",
+    close: "Lukk uten å endre",
+    current: {
+      granted: "Nå har du godtatt.",
+      denied: "Nå har du avslått.",
+    },
     label: "Samtykke til informasjonskapsler",
     title: "Samtykke til informasjonskapsler",
     text: "Vi ønsker å bruke informasjonskapsler fra Google for å analysere trafikken på nettsiden (Google Analytics) og vise kart til salongen (Google Maps). Disse lagres kun dersom du samtykker.",

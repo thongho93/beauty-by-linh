@@ -85,6 +85,61 @@
   }
 }
 
+/* Innhold som glir rolig opp når man ruller til det, se useReveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal] {
+    transition:
+      opacity 1.45s ease-in-out,
+      translate 1.45s ease-in-out;
+  }
+
+  .reveal[data-reveal="hidden"] {
+    opacity: 0;
+    translate: 0 3rem;
+    transition: none;
+  }
+}
+
+/* Bildene øverst zoomer én gang, veldig rolig, og blir stående. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom {
+    animation: hero-zoom 10s cubic-bezier(0.3, 0.3, 0.4, 1) both;
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    scale: 1.07;
+  }
+}
+
+/* Pilen nederst i heroen nikker tre ganger og blir så stående stille. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue {
+    animation: scroll-cue 1.8s ease-in-out 1.5s 3;
+  }
+}
+
+@keyframes scroll-cue {
+  50% {
+    translate: 0 0.3rem;
+  }
+}
+
+/* Bildet toner inn over det forrige når man velger en annen stil på forsiden. */
+@media (prefers-reduced-motion: no-preference) {
+  .style-fade {
+    animation: style-fade 900ms ease-out both;
+  }
+}
+
+@keyframes style-fade {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
 /* Rolig overgang når man bytter bilde i galleriet. */
 @media (prefers-reduced-motion: no-preference) {
   .studio-fade {

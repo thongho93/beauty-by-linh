@@ -1,5 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
-import BookingLink from "@/components/booking/BookingLink";
+import { useState, type FormEvent } from "react";
 import SalonMap from "@/components/layout/SalonMap";
 import { openingRows } from "@/data/openingHours";
 import { business } from "@/data/siteContent";
@@ -101,13 +100,13 @@ function ContactForm() {
  * To kolonner: skjemaet står alltid åpent. Mobil: det åpnes med ett trykk.
  * Valget gjøres med CSS, så det er riktig allerede i den forhåndsrendrede HTML-en.
  */
-function MessagePanel() {
+function MessagePanel({ heading: Title }: { heading: "h2" | "h3" }) {
   const [open, setOpen] = useState(false);
   const title = useI18n().t.contact.formTitle;
 
   return (
     <div className="rounded-2xl border border-powder-line bg-powder-raised px-5 py-2 md:p-7">
-      <h2 className="text-lg font-semibold">
+      <Title className="text-lg font-semibold">
         <button
           type="button"
           aria-expanded={open}
@@ -130,7 +129,7 @@ function MessagePanel() {
           </svg>
         </button>
         <span className="hidden items-center md:flex">{title}</span>
-      </h2>
+      </Title>
       <div id="kontaktskjema" className={open ? "block" : "hidden md:block"}>
         <ContactForm />
       </div>
@@ -138,17 +137,7 @@ function MessagePanel() {
   );
 }
 
-/** En rad i faktalisten: hva det gjelder til venstre, innholdet til høyre. */
-function Row({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-2 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-4 md:grid-cols-1 md:gap-2 lg:grid-cols-[8.5rem_1fr] lg:gap-4">
-      <dt className="font-semibold">{title}</dt>
-      <dd className="leading-relaxed">{children}</dd>
-    </div>
-  );
-}
-
-/** Adresse, reisevei, kontaktskjema og kart. Egen side på /kontakt, ellers nederst på hver side. */
+/** Hvor salongen ligger øverst, med kartet ved siden av. Under: åpningstider og kontakt. */
 export default function ContactSection({
   heading: Heading = "h2",
   className = "",
@@ -157,32 +146,63 @@ export default function ContactSection({
   className?: string;
 }) {
   const text = useI18n().t.contact;
+  const Subheading = Heading === "h1" ? "h2" : "h3";
+  const arrival = [...text.directions, ...text.parking];
 
   return (
     <section id="kontakt" className={`scroll-mt-16 bg-powder text-ink ${className}`}>
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-12">
-        <Heading className="heading">{text.heading}</Heading>
+        <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col items-start">
+            <Heading className="heading">{text.heading}</Heading>
+            <address className="mt-4 text-xl leading-snug not-italic">
+              {business.street}
+              <br />
+              {business.city}
+            </address>
 
-        <div className="mt-8 grid items-start gap-8 md:grid-cols-2 lg:gap-14">
-          <dl className="divide-y divide-powder-line border-y border-powder-line">
-            <Row title={text.addressTitle}>
-              <address className="not-italic">
-                {business.street}
-                <br />
-                {business.city}
-              </address>
-              <a
-                href={business.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-3 ${pillClass}`}
-              >
-                {text.route}
-              </a>
-            </Row>
+            <p className="mt-7 mb-2 text-sm text-ink-soft">{text.walkNote}</p>
+            {/* Faste kolonner, så alt står rett under hverandre med én ting på hver linje. */}
+            <ul className="w-full divide-y divide-powder-line border-y border-powder-line">
+              {arrival.map((row, index) => (
+                <li
+                  key={row.stop}
+                  className="grid grid-cols-[5.5rem_1fr_auto] items-baseline gap-x-2 py-3"
+                >
+                  {/* Samme navn som linjen over vises ikke igjen, men leses fortsatt opp. */}
+                  <span>
+                    <span
+                      className={
+                        arrival[index - 1]?.mode === row.mode ? "sr-only" : "font-semibold"
+                      }
+                    >
+                      {row.mode}
+                    </span>
+                  </span>
+                  <span className="text-ink-soft">{row.stop}</span>
+                  <span className="text-right tabular-nums">{row.walk}</span>
+                </li>
+              ))}
+            </ul>
 
-            <Row title={text.hoursTitle}>
-              <ul>
+            <a
+              href={business.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-ink px-8 font-semibold text-ivory"
+            >
+              {text.route}
+            </a>
+          </div>
+
+          <SalonMap />
+        </div>
+
+        <div className="mt-12 grid items-start gap-8 border-t border-powder-line pt-10 md:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col gap-8">
+            <div>
+              <Subheading className="mb-3 text-lg font-semibold">{text.hoursTitle}</Subheading>
+              <ul className="leading-relaxed">
                 {openingRows.map((row) => (
                   <li key={row.from} className="flex justify-between gap-4">
                     <span>{text.dayRange(text.days[row.from], text.days[row.to])}</span>
@@ -191,25 +211,10 @@ export default function ContactSection({
                 ))}
               </ul>
               <p className="mt-2 text-sm text-ink-soft">{text.openingHoursNote}</p>
-              <BookingLink className="text-link text-sm">{text.openingHoursLink}</BookingLink>
-            </Row>
+            </div>
 
-            <Row title={text.travelTitle}>
-              <ul className="space-y-3">
-                {text.directions.map((direction) => (
-                  <li key={direction.mode} className="flex justify-between gap-4">
-                    <span>
-                      {direction.mode}
-                      <span className="block text-sm text-ink-soft">{direction.stop}</span>
-                    </span>
-                    <span className="shrink-0 tabular-nums">{direction.walk}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-sm text-ink-soft">{text.walkNote}</p>
-            </Row>
-
-            <Row title={text.contactTitle}>
+            <div>
+              <Subheading className="mb-3 text-lg font-semibold">{text.contactTitle}</Subheading>
               <div className="flex flex-wrap gap-2">
                 <a href={`tel:${business.phoneHref}`} className={pillClass}>
                   {text.call(business.phone)}
@@ -226,12 +231,10 @@ export default function ContactSection({
                   Instagram
                 </a>
               </div>
-            </Row>
-          </dl>
+            </div>
+          </div>
 
-          <MessagePanel />
-
-          <SalonMap />
+          <MessagePanel heading={Subheading} />
         </div>
       </div>
     </section>

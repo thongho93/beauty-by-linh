@@ -125,12 +125,13 @@ for (const [language, text] of Object.entries(salon.avbestilling)) {
   }
 }
 
-// Gavekort: hvert beløp Timma tilbyr skal stå i teksten, og ingen andre.
-const giftCard = (await readJson("sider/priser.json")).gavekort.tekst;
+// Gavekort: hvert beløp Timma tilbyr skal stå i teksten eller svaret, og ingen andre.
+const { tekst, svar } = (await readJson("sider/priser.json")).gavekort;
 const normalised = (text) => text.replace(/(\d)[\s ,](?=\d{3}(?!\d))/g, "$1");
 const timmaAmounts = (data.giftCardShopValueOptions ?? []).map((amount) => amount / 100);
 if (timmaAmounts.length > 0) {
-  for (const [language, text] of Object.entries(giftCard)) {
+  for (const language of Object.keys(svar)) {
+    const text = `${tekst[language]} ${svar[language]}`;
     checked += 1;
     const written = [...normalised(text).matchAll(/(?<![\d.])(\d{3,4})(?![\d%])/g)].map((m) =>
       Number(m[1]),

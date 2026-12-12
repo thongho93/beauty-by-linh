@@ -25,7 +25,8 @@ let unsaved: Consent | null = null;
 let unsavedMap = false;
 let loaded = false;
 
-function readConsent(): Consent | null {
+/** Valget som gjelder nå, eller null før man har svart. */
+export function getConsent(): Consent | null {
   try {
     const value = localStorage.getItem(storageKey);
     return value === "granted" || value === "denied" ? value : unsaved;
@@ -46,11 +47,11 @@ export function subscribe(listener: () => void) {
 }
 
 export function isAsking() {
-  return askingAgain || readConsent() === null;
+  return askingAgain || getConsent() === null;
 }
 
 export function isMapAllowed() {
-  if (unsavedMap || readConsent() === "granted") return true;
+  if (unsavedMap || getConsent() === "granted") return true;
   try {
     return localStorage.getItem(mapKey) === "ja";
   } catch {
@@ -73,6 +74,12 @@ export function askAgain() {
   notify();
 }
 
+/** Lukker vinduet igjen uten å endre valget. */
+export function closeAsk() {
+  askingAgain = false;
+  notify();
+}
+
 // gtag.js forstår bare «arguments», ikke en vanlig liste. Parameteren finnes for typesjekken.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function gtag(..._args: unknown[]) {
@@ -87,7 +94,7 @@ function setSending(allowed: boolean) {
 }
 
 function track(name: EventName) {
-  if (loaded && readConsent() === "granted") gtag("event", name);
+  if (loaded && getConsent() === "granted") gtag("event", name);
 }
 
 function trackBookingClick(event: MouseEvent) {
@@ -115,7 +122,7 @@ function removeCookies() {
 
 /** Gjør det valget sier. Trygg å kalle flere ganger. */
 export function applyConsent() {
-  const granted = readConsent() === "granted";
+  const granted = getConsent() === "granted";
   setSending(granted);
 
   if (!granted) {

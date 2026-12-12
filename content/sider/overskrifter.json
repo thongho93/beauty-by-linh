@@ -12,7 +12,11 @@
     "engelsk": "Where to find me"
   },
   "omtaler": {
-    "norsk": "Dette kan du forvente",
-    "engelsk": "What you can expect"
+    "norsk": "Dette sier kundene",
+    "engelsk": "What our clients say"
+  },
+  "omtalerTekst": {
+    "norsk": "Ekte omtaler fra kunder som har fått vippeextensions eller vippeløft hos Linh.",
+    "engelsk": "Real reviews from clients who have had lash extensions or a lash lift with Linh."
   }
 }
