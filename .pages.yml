@@ -343,7 +343,7 @@ content:
 
   - name: banner
     label: Banner på forsiden
-    description: En tynn melding under menyen på forsiden. Bruk den til rabatter, stengte dager og hilsener.
+    description: En melding under menyen på forsiden. Bruk den til rabatter, stengte dager og hilsener. Neste melding kan legges klar nederst.
     type: file
     path: content/banner.json
     fields:
@@ -354,7 +354,7 @@ content:
         default: false
       - name: stil
         label: Stil
-        description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet, Jul er vinrød med gull.
+        description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet, Jul er vinrød med granbar, Nyttår er mørkeblå med fyrverkeri.
         type: select
         required: true
         default: rolig
@@ -364,6 +364,7 @@ content:
             - { value: rosa, label: Rosa }
             - { value: lys, label: Lys }
             - { value: jul, label: Jul }
+            - { value: nyttar, label: Nyttår }
       - name: sno
         label: Snøfall på hele nettsiden
         description: Rolig snø som faller over alle sidene. Bruker de samme datoene som banneren (se under). Du slår den av og på her. Besøkende kan i tillegg slå den av for seg selv med snøfnugg-knappen øverst på siden.
@@ -414,6 +415,74 @@ content:
         description: Valgfri. Etter denne dagen skjules banneren og snøen av seg selv.
         type: date
         options: { format: yyyy-MM-dd }
+      - name: neste
+        label: Neste melding
+        description: Tar over av seg selv når meldingen over ikke lenger vises, for eksempel nyttår etter jul.
+        type: object
+        fields:
+          - name: aktiv
+            label: Vis meldingen
+            description: Slå av for å skjule den uten å slette teksten.
+            type: boolean
+            default: false
+          - name: stil
+            label: Stil
+            description: Rolig er mørk som resten av siden, Rosa fremhever mer, Lys er dempet, Jul er vinrød med granbar, Nyttår er mørkeblå med fyrverkeri.
+            type: select
+            required: true
+            default: rolig
+            options:
+              values:
+                - { value: rolig, label: Rolig }
+                - { value: rosa, label: Rosa }
+                - { value: lys, label: Lys }
+                - { value: jul, label: Jul }
+                - { value: nyttar, label: Nyttår }
+          - name: tekst
+            label: Meldingen
+            description: Høyst 120 tegn per språk. Korte setninger vises best på mobil.
+            type: object
+            fields:
+              - { name: norsk, label: Norsk, type: string }
+              - { name: engelsk, label: Engelsk, type: string }
+          - name: lenke
+            label: Lenke til
+            description: Valgfri lenke etter teksten.
+            type: select
+            required: true
+            default: ingen
+            options:
+              values:
+                - { value: ingen, label: Ingen lenke }
+                - { value: bestill, label: Bestill time hos Timma }
+                - { value: gavekort, label: Kjøp gavekort hos Timma }
+                - { value: priser, label: Priser }
+                - { value: galleri, label: Galleri }
+                - { value: kontakt, label: Kontakt }
+                - { value: vippeextensions, label: Vippeextensions }
+                - { value: vippeloft, label: Vippeløft }
+                - { value: egen, label: Egen adresse (under) }
+          - name: lenkeAdresse
+            label: Egen adresse
+            description: Bare når du velger «Egen adresse». Må starte med https://.
+            type: string
+          - name: lenkeTekst
+            label: Tekst på lenken
+            description: For eksempel «Se ledige timer». Høyst 40 tegn.
+            type: object
+            fields:
+              - { name: norsk, label: Norsk, type: string }
+              - { name: engelsk, label: Engelsk, type: string }
+          - name: visFra
+            label: Vis fra og med
+            description: Valgfri. Tom betyr at den tar over så snart banneren over er borte.
+            type: date
+            options: { format: yyyy-MM-dd }
+          - name: visTil
+            label: Vis til og med
+            description: Valgfri. Etter denne dagen skjules den av seg selv.
+            type: date
+            options: { format: yyyy-MM-dd }
 
   - name: salong
     label: Åpningstider og kontakt

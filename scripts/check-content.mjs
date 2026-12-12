@@ -416,28 +416,22 @@ for (const [index, item] of (home?.sporsmal ?? []).entries()) {
   }
 }
 
-const banner = await read("banner.json");
-if (banner) {
-  const where = (field) => `Banner → ${field}`;
-  const pages = ["priser", "galleri", "kontakt", "vippeextensions", "vippeloft"];
-  const isDate = (value) =>
-    typeof value === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) &&
-    new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
-  const filled = (value) => typeof value === "string" && value.trim() !== "";
+const pages = ["priser", "galleri", "kontakt", "vippeextensions", "vippeloft"];
+const isDate = (value) =>
+  typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) &&
+  new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+const filled = (value) => typeof value === "string" && value.trim() !== "";
 
+/** Reglene som gjelder både banneren og meldingen som står klar etter den. */
+function checkBanner(banner, name) {
+  const where = (field) => `${name} → ${field}`;
   check(typeof banner.aktiv === "boolean", where("På"), "må være av eller på", banner.aktiv);
   check(
-    banner.sno === undefined || typeof banner.sno === "boolean",
-    where("Snøfall"),
-    "må være av eller på",
-    banner.sno,
-  );
-  check(
-    ["rolig", "rosa", "lys", "jul"].includes(banner.stil),
+    ["rolig", "rosa", "lys", "jul", "nyttar"].includes(banner.stil),
     where("Stil"),
-    "må være Rolig, Rosa, Lys eller Jul",
+    "må være Rolig, Rosa, Lys, Jul eller Nyttår",
     banner.stil,
   );
   check(
@@ -497,6 +491,19 @@ if (banner) {
     "må starte med https:// når «Egen adresse» er valgt",
     banner.lenkeAdresse,
   );
+}
+
+const banner = await read("banner.json");
+if (banner) {
+  checkBanner(banner, "Banner");
+  check(
+    banner.sno === undefined || typeof banner.sno === "boolean",
+    "Banner → Snøfall",
+    "må være av eller på",
+    banner.sno,
+  );
+  // En tom «neste melding» er lov. Skjemaet lagrer den slik når ingenting er fylt ut.
+  if (banner.neste?.aktiv) checkBanner(banner.neste, "Banner → Neste melding");
 }
 
 if (errors.length) {
