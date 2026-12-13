@@ -310,7 +310,7 @@ export const nb = {
     walkNote: "Omtrentlig gangtid til salongen",
     parking: [
       { mode: "Parkering", stop: "Gateparkering i nærheten", walk: "Gratis" },
-      { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "6 kr/time" },
+      { mode: "Parkering", stop: "Garasje på stedet, avtales med Linh", walk: "30 kr/besøk" },
     ],
     route: "Veibeskrivelse",
     more: "Åpningstider og kontakt",

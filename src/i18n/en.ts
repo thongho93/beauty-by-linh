@@ -298,7 +298,7 @@ export const en: Dictionary = {
     walkNote: "Approximate walking time to the salon",
     parking: [
       { mode: "Parking", stop: "Street parking nearby", walk: "Free" },
-      { mode: "Parking", stop: "Garage on site, arranged with Linh", walk: "6 kr/hour" },
+      { mode: "Parking", stop: "Garage on site, arranged with Linh", walk: "30 kr/visit" },
     ],
     more: "Opening hours and contact",
     route: "Directions",
