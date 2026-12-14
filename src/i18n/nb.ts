@@ -3,6 +3,7 @@
 // content/sider og endres i skjemaene. De hentes inn via pageTexts().
 import { pageTexts, withHomeFaqs } from "@/data/pageTexts";
 import {
+  barOffers,
   business,
   cancellation,
   isVisible,
@@ -86,21 +87,21 @@ export const nb = {
   /** Tittel og beskrivelse i søketreff og når siden deles. */
   meta: {
     home: {
-      title: "Lashes by Linh | Vippeextensions og vippeløft på Bryn, Oslo",
-      description: `Vippeextensions fra ${lowestNewSetPrice} og vippeløft fra ${lowestLiftPrice} hos Linh på ${business.street}, Bryn i Oslo. Se priser og bestill time.`,
+      title: "Lashes by Linh | Øyevipper, vippeextensions og vippeløft i Oslo",
+      description: `Øyevipper hos Linh på ${business.street}, Bryn i Oslo: vippeextensions fra ${lowestNewSetPrice} og vippeløft fra ${lowestLiftPrice}. Se priser og bestill time.`,
     },
     tjenester: {
       title: "Vippebehandlinger på Bryn i Oslo | Lashes by Linh",
       description:
-        "Vippeextensions, vippeløft og farging av vipper hos Linh på Bryn i Oslo. Se hva som passer deg, hva det koster og hvor lenge det holder.",
+        "Vippeextensions, vippeløft og farging av øyevipper hos Linh på Bryn i Oslo. Se hva som passer deg, hva det koster og hvor lenge det holder.",
     },
     vippeextensions: {
-      title: `Vippeextensions i Oslo fra ${lowestNewSetPrice} | Lashes by Linh`,
-      description: `Klassisk, klassisk pluss, volum, mix/wispy eller mega volum. Nytt sett fra ${lowestNewSetPrice} på Bryn i Oslo. Se forskjellen og bestill time.`,
+      title: `Vippeextensions og øyevipper i Oslo fra ${lowestNewSetPrice} | Lashes by Linh`,
+      description: `Klassisk, klassisk pluss, volum, mix/wispy eller mega volum. Nytt sett fra ${lowestNewSetPrice} på Bryn i Oslo, med påfyll og fjerning. Se forskjellen og bestill time.`,
     },
     vippeloft: {
       title: `Vippeløft i Oslo fra ${lowestLiftPrice} | Lashes by Linh`,
-      description: `Vippeløft (vippebøy) med eller uten farging på Bryn i Oslo, fra ${lowestLiftPrice}. Åpent blikk med dine egne vipper i omtrent 4–8 uker. Bestill time.`,
+      description: `Vippeløft (vippebøy) med eller uten farging på Bryn i Oslo, fra ${lowestLiftPrice}. Åpent blikk med dine egne øyevipper i omtrent 4–8 uker. Bestill time.`,
     },
     priser: {
       title: "Priser på vippeextensions og vippeløft i Oslo | Lashes by Linh",
@@ -111,9 +112,9 @@ export const nb = {
       description: `${business.street}, ${business.city}. Reisevei med T-bane, buss og tog, og telefon eller SMS til Lashes by Linh.`,
     },
     galleri: {
-      title: "Bilder av vippeextensions og vippeløft | Lashes by Linh",
+      title: "Bilder av øyevipper, vippeextensions og vippeløft | Lashes by Linh",
       description:
-        "Bilder og korte videoer av vippeextensions og vippeløft utført av Linh på Bryn i Oslo. Se stiler fra naturlig til fyldig og finn din favoritt.",
+        "Bilder og korte videoer av øyevipper med vippeextensions og vippeløft utført av Linh på Bryn i Oslo. Se stiler fra naturlig til fyldig og finn din favoritt.",
     },
     notFound: {
       title: "Siden finnes ikke | Lashes by Linh",
@@ -174,6 +175,8 @@ export const nb = {
     timeLabel: "Tid",
     time: (duration: string) => `ca. ${duration}`,
     book: (name: string) => `Bestill ${name.toLowerCase()}`,
+    /** Overskriften over hver stil. Alle stilene ligger i siden, så søkemotorene leser dem. */
+    heading: (name: string) => `${name} vippeextensions`,
     drawing: (name: string) => `Tegning av ${name}: extensions i rosa, egne vipper i hvitt`,
     ...texts.styles,
   },
@@ -181,6 +184,15 @@ export const nb = {
   extensionsPage: {
     ...texts.extensionsPage,
     faqs: [...texts.extensionsPage.faqs, ...removalFaq, ...texts.extensionsPage.closingFaqs],
+    stylesHeading: "Velg stil på øyevippene dine",
+    refillHeading: "Påfyll av vippeextensions",
+    refill: `Vippene dine vokser og faller av naturlig, så settet trenger påfyll. Vi anbefaler påfyll innen 3 uker (mega volum innen 2–3 uker). Påfyll koster fra ${barOffers.pafyll.price}, og det gjelder bare vipper satt hos oss.`,
+    removalHeading: "Fjerning av vippeextensions",
+    removal: isVisible("removal")
+      ? `Skal extensions av? La oss fjerne dem skånsomt, så du ikke river ut dine egne øyevipper. Fjerning koster ${price.removal} og tar omtrent ${formatDuration(minutesOf("removal"))}.`
+      : "",
+    localHeading: "Vippeextensions på Bryn, enkelt å nå fra hele Oslo",
+    local: `Salongen ligger i ${business.street} på Bryn. Det er kort vei å gå fra Hellerud og Høyenhall T-bane, og det går buss og tog (Bryn stasjon) i nærheten. Gateparkering i nærheten er gratis, og garasje på stedet kan avtales med Linh. Se reisevei og åpningstider under.`,
   },
 
   /** Fakta om varighet og tid er hentet fra tjenestene hos Timma. */
@@ -286,7 +298,7 @@ export const nb = {
   /** Beskrivelser av bildene, for skjermlesere og søk. */
   alt: {
     blueDense: "Blått øye med tette, buede vippeextensions",
-    brownFull: "Brunt øye med lange, fyldige vippeextensions",
+    brownFull: "Brunt øye med lange, fyldige øyevipper",
     naturalCurl: "Brune øyne med naturlige vipper bøyd oppover",
     photo1215: "Blågrå øyne med buede vippeextensions",
   },

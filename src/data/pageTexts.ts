@@ -25,11 +25,18 @@ export const pageTexts = (language: TimmaLanguage) => {
     summary: pick(item.sammendrag),
     description: pick(item.beskrivelse),
   });
-  const style = (item: { navn: Pair; beskrivelse: Pair; passerFor: Pair; uttrykk: Pair }) => ({
+  const style = (item: {
+    navn: Pair;
+    beskrivelse: Pair;
+    passerFor: Pair;
+    uttrykk: Pair;
+    utdyping: Pair;
+  }) => ({
     name: pick(item.navn),
     description: pick(item.beskrivelse),
     suits: pick(item.passerFor),
     look: pick(item.uttrykk),
+    more: pick(item.utdyping),
   });
   const category = (item: { tittel: Pair; innledning: Pair }) => ({
     title: pick(item.tittel),

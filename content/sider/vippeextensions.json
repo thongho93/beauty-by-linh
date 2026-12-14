@@ -4,8 +4,8 @@
     "engelsk": "Lash extensions in Oslo"
   },
   "innledning": {
-    "norsk": "Hvor fyldig vil du ha det? Trykk på en stil for å se forskjellen. Usikker? Vi finner den riktige sammen når du kommer.",
-    "engelsk": "How full would you like them? Tap a style to see the difference. Not sure? We will find the right one together when you arrive."
+    "norsk": "Vil du ha vippeextensions i Oslo? Hos Linh på Bryn finner du alt fra naturlige øyevipper til mega volum. Trykk på en stil for å se forskjellen. Usikker? Vi finner den riktige sammen når du kommer.",
+    "engelsk": "Looking for eyelash extensions in Oslo? With Linh in Bryn you can choose anything from natural lashes to mega volume. Tap a style to see the difference. Not sure? We will find the right one together when you arrive."
   },
   "forTimenOverskrift": {
     "norsk": "Før timen",
@@ -96,6 +96,10 @@
       "uttrykk": {
         "norsk": "Naturlig, som en fin påføring av maskara",
         "engelsk": "Natural, like a neat coat of mascara"
+      },
+      "utdyping": {
+        "norsk": "Klassisk passer godt som første sett vippeextensions. Hver av dine egne øyevipper får én extension, så vippene blir lengre og får tydeligere linje uten at det ser pyntet ut. Vi anbefaler påfyll innen 3 uker.",
+        "engelsk": "Classic is a good first set of lash extensions. Each of your own eyelashes gets one extension, so your lashes look longer and more defined without looking done up. We recommend an infill within 3 weeks."
       }
     },
     "pluss": {
@@ -114,6 +118,10 @@
       "uttrykk": {
         "norsk": "Naturlig, men tydeligere",
         "engelsk": "Natural, but more noticeable"
+      },
+      "utdyping": {
+        "norsk": "Klassisk pluss er for deg som vil ha litt mer fylde enn klassisk, men fortsatt et rolig uttrykk. Det gir et tydeligere resultat på øyevippene dine uten å bli dramatisk. Vi anbefaler påfyll innen 3 uker.",
+        "engelsk": "Classic Plus is for you who want a little more fullness than classic, but still a calm look. It gives your eyelashes a more noticeable result without becoming dramatic. We recommend an infill within 3 weeks."
       }
     },
     "volum": {
@@ -132,6 +140,10 @@
       "uttrykk": {
         "norsk": "Fyldig og myk",
         "engelsk": "Full and soft"
+      },
+      "utdyping": {
+        "norsk": "Volumvipper bygges av tynne vifter på 2–8 extensions per vippe. Resultatet er fyldig og mykt, og passer deg som vil ha tydelig fylde uten harde linjer. Vi anbefaler påfyll innen 3 uker.",
+        "engelsk": "Volume lashes are built from fine fans of 2–8 extensions per lash. The result is full and soft, for you who want clear fullness without hard lines. We recommend an infill within 3 weeks."
       }
     },
     "mix": {
@@ -150,6 +162,10 @@
       "uttrykk": {
         "norsk": "Luftig og strukturert",
         "engelsk": "Airy and defined"
+      },
+      "utdyping": {
+        "norsk": "Mix / wispy kombinerer enkle vipper og vifter. Det gir et luftig uttrykk med tydelige spisser som åpner blikket, og passer deg som vil ha struktur fremfor maksimal fylde. Vi anbefaler påfyll innen 3 uker.",
+        "engelsk": "Mix / wispy combines single lashes and fans. It gives an airy look with clear spikes that open up the eyes, for you who want definition rather than maximum fullness. We recommend an infill within 3 weeks."
       }
     },
     "mega": {
@@ -168,6 +184,10 @@
       "uttrykk": {
         "norsk": "Svært fyldig",
         "engelsk": "Very full"
+      },
+      "utdyping": {
+        "norsk": "Mega volum er det fyldigste og mest dramatiske uttrykket, med opptil 20 ultratynne extensions per vippe. Vi anbefaler påfyll innen 2–3 uker.",
+        "engelsk": "Mega volume is the fullest and most dramatic look, with up to 20 ultra-fine extensions per lash. We recommend an infill within 2–3 weeks."
       }
     }
   }
