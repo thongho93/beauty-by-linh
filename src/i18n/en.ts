@@ -1,6 +1,7 @@
 // All English text. Typen sørger for at ingenting fra nb.ts mangler.
 import { pageTexts, withHomeFaqs } from "@/data/pageTexts";
 import {
+  barOffers,
   business,
   cancellation,
   isVisible,
@@ -84,8 +85,8 @@ export const en: Dictionary = {
 
   meta: {
     home: {
-      title: "Lashes by Linh | Lash extensions and lash lift in Bryn, Oslo",
-      description: `Lash extensions from ${lowestNewSetPrice} and lash lift from ${lowestLiftPrice} with Linh at ${business.street}, Bryn in Oslo. See prices and book a time.`,
+      title: "Lashes by Linh | Eyelash extensions and lash lift in Bryn, Oslo",
+      description: `Eyelash extensions from ${lowestNewSetPrice} and lash lift from ${lowestLiftPrice} with Linh at ${business.street}, Bryn in Oslo. See prices and book a time.`,
     },
     tjenester: {
       title: "Lash treatments in Bryn, Oslo | Lashes by Linh",
@@ -93,8 +94,8 @@ export const en: Dictionary = {
         "Lash extensions, lash lift and lash tint with Linh in Bryn, Oslo. See what suits you best, what it costs and how long it lasts.",
     },
     vippeextensions: {
-      title: `Lash extensions in Oslo from ${lowestNewSetPrice} | Lashes by Linh`,
-      description: `Classic, Classic Plus, volume, mix/wispy or mega volume. New set from ${lowestNewSetPrice} in Bryn, Oslo. See the difference and book a time.`,
+      title: `Eyelash extensions in Oslo from ${lowestNewSetPrice} | Lashes by Linh`,
+      description: `Classic, Classic Plus, volume, mix/wispy or mega volume. New set from ${lowestNewSetPrice} in Bryn, Oslo, with infill and removal. See the difference and book a time.`,
     },
     vippeloft: {
       title: `Lash lift in Oslo from ${lowestLiftPrice} | Lashes by Linh`,
@@ -109,7 +110,7 @@ export const en: Dictionary = {
       description: `${business.street}, ${business.city}. How to get there by metro, bus and train, and how to call or text Lashes by Linh.`,
     },
     galleri: {
-      title: "Lash extension and lash lift photos | Lashes by Linh",
+      title: "Eyelash extension and lash lift photos | Lashes by Linh",
       description:
         "Photos and short videos of lash extensions and lash lifts by Linh in Bryn, Oslo. See styles from natural to full and find your favourite.",
     },
@@ -172,6 +173,7 @@ export const en: Dictionary = {
     timeLabel: "Time",
     time: (duration) => `about ${duration}`,
     book: (name) => `Book ${name.toLowerCase()}`,
+    heading: (name) => `${name} lash extensions`,
     drawing: (name) => `Drawing of ${name}: extensions in pink, your own lashes in white`,
     ...texts.styles,
   },
@@ -179,6 +181,15 @@ export const en: Dictionary = {
   extensionsPage: {
     ...texts.extensionsPage,
     faqs: [...texts.extensionsPage.faqs, ...removalFaq, ...texts.extensionsPage.closingFaqs],
+    stylesHeading: "Choose a style for your eyelashes",
+    refillHeading: "Lash extension infill",
+    refill: `Your lashes grow and shed naturally, so the set needs infills. We recommend an infill within 3 weeks (mega volume within 2–3 weeks). Infills cost from ${barOffers.pafyll.price}, and only apply to lashes done here.`,
+    removalHeading: "Lash extension removal",
+    removal: isVisible("removal")
+      ? `Want your extensions off? Let us remove them gently, so you don't pull out your own eyelashes. Removal costs ${price.removal} and takes about ${formatDuration(minutesOf("removal"))}.`
+      : "",
+    localHeading: "Lash extensions in Bryn, easy to reach from all of Oslo",
+    local: `The salon is at ${business.street} in Bryn. It is a short walk from Hellerud and Høyenhall metro stations, with buses and trains (Bryn station) nearby. Street parking nearby is free, and a garage on site can be arranged with Linh. See directions and opening hours below.`,
   },
 
   liftPage: {
@@ -276,7 +287,7 @@ export const en: Dictionary = {
 
   alt: {
     blueDense: "Blue eye with dense, curled lash extensions",
-    brownFull: "Brown eye with long, full lash extensions",
+    brownFull: "Brown eye with long, full eyelashes",
     naturalCurl: "Brown eyes with natural lashes curled upwards",
     photo1215: "Blue-grey eyes with curled lash extensions",
   },

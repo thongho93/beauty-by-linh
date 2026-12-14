@@ -344,7 +344,7 @@ const pageFiles = {
       stiler: Object.fromEntries(
         ["klassisk", "pluss", "volum", "mix", "mega"].map((id) => [
           id,
-          { navn: par, beskrivelse: par, passerFor: par, uttrykk: par },
+          { navn: par, beskrivelse: par, passerFor: par, uttrykk: par, utdyping: par },
         ]),
       ),
     },

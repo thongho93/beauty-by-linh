@@ -232,6 +232,7 @@ content:
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
                   - { name: passerFor, component: langtekst, label: Passer for }
                   - { name: uttrykk, component: tekst, label: Uttrykk }
+                  - { name: utdyping, component: langtekst, label: Utdyping (vises under stilens navn på siden) }
               - name: pluss
                 label: Klassisk pluss
                 type: object
@@ -240,6 +241,7 @@ content:
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
                   - { name: passerFor, component: langtekst, label: Passer for }
                   - { name: uttrykk, component: tekst, label: Uttrykk }
+                  - { name: utdyping, component: langtekst, label: Utdyping (vises under stilens navn på siden) }
               - name: volum
                 label: Volum
                 type: object
@@ -248,6 +250,7 @@ content:
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
                   - { name: passerFor, component: langtekst, label: Passer for }
                   - { name: uttrykk, component: tekst, label: Uttrykk }
+                  - { name: utdyping, component: langtekst, label: Utdyping (vises under stilens navn på siden) }
               - name: mix
                 label: Mix / wispy
                 type: object
@@ -256,6 +259,7 @@ content:
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
                   - { name: passerFor, component: langtekst, label: Passer for }
                   - { name: uttrykk, component: tekst, label: Uttrykk }
+                  - { name: utdyping, component: langtekst, label: Utdyping (vises under stilens navn på siden) }
               - name: mega
                 label: Mega volum
                 type: object
@@ -264,6 +268,7 @@ content:
                   - { name: beskrivelse, component: langtekst, label: Beskrivelse }
                   - { name: passerFor, component: langtekst, label: Passer for }
                   - { name: uttrykk, component: tekst, label: Uttrykk }
+                  - { name: utdyping, component: langtekst, label: Utdyping (vises under stilens navn på siden) }
       - name: vippeloft
         label: Vippeløft
         type: file
