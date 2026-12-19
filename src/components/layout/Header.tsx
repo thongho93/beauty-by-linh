@@ -7,7 +7,11 @@ import SnowToggle from "@/components/layout/SnowToggle";
 import { navItems } from "@/components/layout/navItems";
 import CloseButton from "@/components/ui/CloseButton";
 import Modal from "@/components/ui/Modal";
+import { business } from "@/data/siteContent";
 import { useI18n } from "@/i18n";
+
+const contactLinkClass =
+  "inline-flex min-h-12 items-center justify-center rounded-full border border-ivory/40 px-5 font-semibold hover:border-rose hover:text-rose";
 
 function Logo() {
   const { t, path } = useI18n();
@@ -106,6 +110,14 @@ export default function Header() {
           <BookingLink onClick={close} className="btn-primary mt-8">
             {t.common.book}
           </BookingLink>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <a href={`tel:${business.phoneHref}`} className={contactLinkClass}>
+              {t.contact.call(business.phone)}
+            </a>
+            <a href={`sms:${business.phoneHref}`} className={contactLinkClass}>
+              {t.contact.sms}
+            </a>
+          </div>
           <InstallGuide />
         </nav>
       </Modal>

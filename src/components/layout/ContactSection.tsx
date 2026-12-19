@@ -83,6 +83,7 @@ function ContactForm() {
         {text.message}
         <textarea name="message" rows={4} required className={fieldClass} />
       </label>
+      <p className="text-sm text-ink-soft">{text.responseNote}</p>
       <button
         type="submit"
         disabled={isSubmitting}
@@ -167,6 +168,18 @@ export default function ContactSection({
               <br />
               {business.city}
             </address>
+
+            {/* Den korte utgaven står nederst på alle sider, så ring og SMS er alltid ett trykk unna. */}
+            {compact ? (
+              <div className="mt-5 flex flex-wrap gap-2">
+                <a href={`tel:${business.phoneHref}`} className={pillClass}>
+                  {text.call(business.phone)}
+                </a>
+                <a href={`sms:${business.phoneHref}`} className={pillClass}>
+                  {text.sms}
+                </a>
+              </div>
+            ) : null}
 
             <p className="mt-7 mb-2 text-sm text-ink-soft">{text.walkNote}</p>
             {/* Faste kolonner, så alt står rett under hverandre med én ting på hver linje. */}
