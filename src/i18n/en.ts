@@ -358,6 +358,8 @@ export const en: Dictionary = {
     },
     label: "Cookie consent",
     title: "Cookie consent",
+    short:
+      "We would like to use Google cookies for statistics (Analytics) and a map (Maps), only if you consent.",
     text: "We would like to use cookies from Google to analyse website traffic (Google Analytics) and to show a map to the salon (Google Maps). They are only stored if you give your consent.",
     more: "Read more about privacy",
     accept: "Accept",

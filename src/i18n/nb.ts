@@ -372,6 +372,8 @@ export const nb = {
     },
     label: "Samtykke til informasjonskapsler",
     title: "Samtykke til informasjonskapsler",
+    short:
+      "Vi vil bruke informasjonskapsler fra Google til statistikk (Analytics) og kart (Maps), bare hvis du samtykker.",
     text: "Vi ønsker å bruke informasjonskapsler fra Google for å analysere trafikken på nettsiden (Google Analytics) og vise kart til salongen (Google Maps). Disse lagres kun dersom du samtykker.",
     more: "Les mer om personvern",
     accept: "Godta",

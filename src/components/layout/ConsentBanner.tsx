@@ -16,7 +16,7 @@ import {
 
 // Begge valgene skal se like ut, så det er like lett å si nei.
 const choiceClass =
-  "min-h-12 flex-1 rounded-full border border-ink font-semibold hover:bg-ink hover:text-ivory";
+  "min-h-11 flex-1 rounded-full border border-ink font-semibold hover:bg-ink hover:text-ivory sm:min-h-12";
 
 // Over bestillingslinjen på mobil og nettbrett, så den fortsatt kan brukes.
 const aboveBar = "bottom-[calc(5.75rem+env(safe-area-inset-bottom))] short:bottom-3";
@@ -72,22 +72,24 @@ export default function ConsentBanner() {
       }}
       // Første gang står det til høyre, så det ikke dekker knappen i heroen.
       // Åpnet fra ikonet står det til venstre, der man trykket.
-      className={`fixed inset-x-3 z-30 max-h-[calc(100svh-6.5rem)] overflow-y-auto short:max-h-[calc(100svh-1.5rem)] rounded-2xl border border-powder-line bg-powder-raised p-5 text-ink shadow-2xl sm:w-96 min-[59.375rem]:bottom-6 ${aboveBar} ${reopened ? "sm:right-auto min-[59.375rem]:left-6" : "sm:left-auto min-[59.375rem]:right-6"}`}
+      className={`fixed inset-x-3 z-30 max-h-[calc(100svh-6.5rem)] overflow-y-auto short:max-h-[calc(100svh-1.5rem)] rounded-2xl border border-powder-line bg-powder-raised p-4 text-ink sm:p-5 shadow-2xl sm:w-96 min-[59.375rem]:bottom-6 ${aboveBar} ${reopened ? "sm:right-auto min-[59.375rem]:left-6" : "sm:left-auto min-[59.375rem]:right-6"}`}
     >
-      <div className="flex items-start justify-between gap-3">
+      {/* På mobil er første gang en smal stripe uten overskrift: boksen har allerede et navn. */}
+      <div className={`flex items-start justify-between gap-3 ${reopened ? "" : "max-sm:hidden"}`}>
         <p className="text-lg font-semibold">{text.title}</p>
         {reopened ? (
           <CloseButton onClick={closeAsk} label={text.close} className="-mt-2 -mr-2" />
         ) : null}
       </div>
-      <p className="mt-1 text-sm leading-relaxed">
-        {text.text}{" "}
+      <p className={`text-sm leading-relaxed ${reopened ? "mt-1" : "sm:mt-1"}`}>
+        <span className="sm:hidden">{text.short}</span>
+        <span className="max-sm:hidden">{text.text}</span>{" "}
         <a href="#personvern" className="underline underline-offset-4">
           {text.more}
         </a>
       </p>
       {reopened ? <p className="mt-3 text-sm font-semibold">{text.current[choice]}</p> : null}
-      <div className="mt-4 flex gap-3">
+      <div className="mt-3 flex gap-3 sm:mt-4">
         <button type="button" onClick={() => setConsent("denied")} className={choiceClass}>
           {text.reject}
         </button>
