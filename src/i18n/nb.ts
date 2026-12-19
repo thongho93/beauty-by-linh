@@ -340,7 +340,8 @@ export const nb = {
     send: "Send melding",
     sending: "Sender…",
     missing: "Fyll ut navn, e-post og melding.",
-    sent: "Takk! Meldingen er sendt. Vi svarer fortløpende.",
+    responseNote: "Vi svarer vanligvis innen ett døgn. Haster det, ring eller send SMS.",
+    sent: "Takk! Meldingen er sendt. Vi svarer vanligvis innen ett døgn.",
     failed: (phone: string) =>
       `Meldingen ble ikke sendt fra nettsiden. Vi prøver å åpne e-postprogrammet ditt. Skjer det ingenting, send SMS til ${phone}.`,
     mailSubject: (name: string) => `Henvendelse fra ${name}`,
