@@ -12,7 +12,7 @@ type Props = Omit<
   sizes: string;
 };
 
-export default function Photo({ photo, ...props }: Props) {
+export default function Photo({ photo, className = "", ...props }: Props) {
   const { t } = useI18n();
 
   return (
@@ -22,6 +22,8 @@ export default function Photo({ photo, ...props }: Props) {
       width={photo.width}
       height={photo.height}
       alt={"altKey" in photo ? t.alt[photo.altKey] : photo.alt}
+      // Myk farge til bildet er lastet, så det ikke blir tomme hull når man blar raskt.
+      className={`bg-mist/20 ${className}`}
       {...props}
     />
   );

@@ -12,7 +12,7 @@ function toTop(event: MouseEvent) {
   }
 }
 
-/** Dukker opp nede til høyre når man har rullet et stykke ned. */
+/** Dukker opp nede til høyre når man har rullet et stykke ned, på laptop og større. */
 export default function BackToTop() {
   const label = useI18n().t.nav.toTop;
   const visible = useScrolledPast(() => window.innerHeight / 2);
@@ -20,7 +20,8 @@ export default function BackToTop() {
   if (!visible) return null;
 
   return (
-    <FloatingButton side="right" label={label} onClick={toTop}>
+    // Bare på store skjermer: på mobil er det allerede bestillingslinjen og samtykkeikonet nederst.
+    <FloatingButton side="right" label={label} onClick={toTop} className="max-[59.375rem]:hidden">
       <path d="m6 15 6-6 6 6" />
     </FloatingButton>
   );
