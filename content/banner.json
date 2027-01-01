@@ -1,31 +1,31 @@
 {
   "aktiv": true,
-  "stil": "jul",
-  "sno": true,
+  "stil": "nyttar",
+  "sno": false,
   "tekst": {
-    "norsk": "God jul fra Linh! Vi har åpent frem til 24. desember. 🎄",
-    "engelsk": "Merry Christmas from Linh! We are open until 24 December."
+    "norsk": "Godt nytt år fra Linh! Takk for året som har gått.",
+    "engelsk": "Happy New Year from Linh! Thank you for the past year."
   },
-  "lenke": "gavekort",
+  "lenke": "bestill",
   "lenkeTekst": {
-    "norsk": "Kjøp gavekort",
-    "engelsk": "Buy a gift card"
+    "norsk": "Se ledige timer",
+    "engelsk": "See available times"
   },
-  "visFra": "2026-12-11",
-  "visTil": "2026-12-24",
+  "visFra": "2026-12-27",
+  "visTil": "2027-01-05",
   "neste": {
     "aktiv": true,
-    "stil": "nyttar",
+    "stil": "rosa",
     "tekst": {
-      "norsk": "Godt nytt år fra Linh! Takk for året som har gått.",
-      "engelsk": "Happy New Year from Linh! Thank you for the past year."
+      "norsk": "Salongen holder ferie fra 8. januar til 11. februar. Bestill gjerne time i god tid!",
+      "engelsk": "The salon is on holiday from 8 January to 11 February. Please book well in advance!"
     },
     "lenke": "bestill",
     "lenkeTekst": {
       "norsk": "Se ledige timer",
       "engelsk": "See available times"
     },
-    "visFra": "2026-12-27",
-    "visTil": "2027-01-05"
+    "visFra": "2027-01-06",
+    "visTil": "2027-02-11"
   }
 }
